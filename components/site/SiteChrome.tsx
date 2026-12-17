@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -7,7 +10,8 @@ import { uiStringsFor } from "@/lib/ui-strings";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
-export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
+export function SiteHeader({ config }: ChromeProps) {
+  const currentPath = usePathname();
   const strings = uiStringsFor(config.language);
   return (
     <header className="pet-header">

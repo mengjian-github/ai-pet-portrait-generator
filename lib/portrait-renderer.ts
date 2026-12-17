@@ -1,3 +1,4 @@
+import { maskPixels, type Selection } from './pet-mask';
 export type PortraitStyle = "painted" | "ink" | "pastel";
 export type PortraitFormat = "square" | "portrait";
 export type PortraitFrame = "none" | "classic";
@@ -155,7 +156,7 @@ export function renderPortrait(
   settings: PortraitSettings,
   width: number,
   height: number,
-  options: { original?: boolean; drawName?: boolean } = {},
+  options: { original?: boolean; drawName?: boolean; selection?: Selection; overlay?: boolean } = {},
 ): void {
   const { original = false, drawName = true } = options;
   output.width = width;
@@ -167,6 +168,8 @@ export function renderPortrait(
   paintCrop(context, photo, width, height, settings);
   if (original) return;
 
+  const selected = options.selection && (options.selection.base || options.selection.strokes.length)
+    ? maskPixels(photo,width,height,settings,options.selection) : null;
   const pixels = context.getImageData(0, 0, width, height);
   pixels.data.set(pixelPass(pixels.data, width, height, settings));
   context.putImageData(pixels, 0, 0);
@@ -191,6 +194,11 @@ export function renderPortrait(
       mask.height = height;
       const maskContext = mask.getContext("2d");
       if (maskContext) {
+        if (selected) {
+          const image = maskContext.createImageData(width,height);
+          image.data.set(selected);
+          maskContext.putImageData(image,0,0);
+        } else {
         const focusX = (settings.focusX / 100) * width;
         const focusY = (settings.focusY / 100) * height;
         const radius = Math.max(width, height) * (0.16 + (settings.radius / 100) * 0.58);
@@ -200,13 +208,25 @@ export function renderPortrait(
         gradient.addColorStop(1, "rgba(0,0,0,0)");
         maskContext.fillStyle = gradient;
         maskContext.fillRect(0, 0, width, height);
-        backgroundContext.globalCompositeOperation = "destination-in";
+        }
+        backgroundContext.globalCompositeOperation = "destination-out";
+        if(selected && 'filter' in backgroundContext) backgroundContext.filter = `blur(${width/240}px)`;
         backgroundContext.drawImage(mask, 0, 0);
         context.drawImage(background, 0, 0);
       }
     }
   }
 
+  if (options.overlay && selected) {
+    const tint = context.getImageData(0,0,width,height);
+    for(let i=0;i<selected.length;i+=4){
+      const a=selected[i+3]/570;
+      tint.data[i]*=1-a;
+      tint.data[i+1]=tint.data[i+1]*(1-a)+215*a;
+      tint.data[i+2]=tint.data[i+2]*(1-a)+174*a;
+    }
+    context.putImageData(tint,0,0);
+  }
   if (settings.frame === "classic") {
     const unit = Math.min(width, height);
     const mat = unit * 0.052;
@@ -242,7 +262,7 @@ export function renderPortrait(
     context.lineWidth = Math.max(1.5, width * 0.0012);
     context.strokeRect(plateX, plateY, plateWidth, plateHeight);
     context.fillStyle = "#20251f";
-    context.fillText(name.toUpperCase(), width / 2, plateY + plateHeight / 2 + fontSize * 0.04);
+    context.fillText(name.toUpperCase(), width / 2, plateY + plateHeight / 2 + fontSize * 0.04, plateWidth - fontSize);
     context.restore();
   }
 }

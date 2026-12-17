@@ -1,5 +1,6 @@
 export const uiStrings = {
   en: {
+    letterName: "Your name", letterEmail: "Reply email", letterBody: "Message", letterSend: "Send message", letterSending: "Sending…", letterSuccess: "Message received and saved. Thank you.", letterFailure: "Your message wasn’t saved. Check your details and try again.", letterLimit: "Too many messages. Wait a minute before trying again.",
     skipLink: "Skip to content",
     menu: "Menu",
     navigation: "Main navigation",
@@ -43,6 +44,11 @@ export const uiStrings = {
     before: "Original",
     after: "Portrait",
     previewAria: "Live portrait preview. Click to move the focus point.",
+    small: "This crop is smaller than the PNG. Fine detail may look soft in print.",
+    detecting: "Finding your pet’s outline…",
+    auto: "Pet selected. Use More options to refine the edges.",
+    manual: "Using soft focus. Paint your pet in More options to select it by hand.",
+    add: "Add to pet", remove: "Erase", undo: "Undo stroke", done: "Finish brushing", brush: "Brush size", refine: "Refine edges", brushHint: "Paint over your pet. Green shows what stays sharp, not the exported color.",
     idleNote: "Your portrait appears here after you add a photo.",
     fileTypeError: "Choose a JPEG, PNG or WebP image.",
     fileTooLarge: "That file is over 15 MB. Choose a smaller photo.",
