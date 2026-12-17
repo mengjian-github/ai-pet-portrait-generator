@@ -15,7 +15,7 @@ export function SiteHeader({ config }: ChromeProps) {
   const strings = uiStringsFor(config.language);
   return (
     <div className="pet-header-band ss-lines">
-    <header className="pet-header ss-feature">
+    <header className="pet-header ss-feature" aria-label="Site header">
       <SiteEvents />
       <a className="pet-skip" href="#main-content">{strings.skipLink}</a>
       <div className="pet-header-inner">
@@ -55,7 +55,7 @@ export function SiteHeader({ config }: ChromeProps) {
 export function SiteFooter({ config }: ChromeProps) {
   const strings = uiStringsFor(config.language);
   return (
-    <footer className="pet-footer">
+    <footer className="pet-footer" aria-label="Site footer">
       <div className="pet-footer-inner ss-lines">
         <div className="pet-footer-groups">
           {(config.footerGroups ?? []).map((group) => (

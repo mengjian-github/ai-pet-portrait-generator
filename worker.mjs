@@ -274,7 +274,7 @@ async function sitePost(request, env, contact) {
       if (typeof name !== 'string' || !/^[a-z][a-z0-9_]{1,39}$/.test(name) || ['purchase','refund','checkout_started'].includes(name) || typeof path !== 'string' || !/^\/[a-z0-9_/-]{0,128}$/i.test(path)) return answer(400);
       const props = {};
       for (const [key,value] of Object.entries(data.props || {})) {
-        if (!/^(retry|probe|utm_source|utm_medium|utm_campaign|utm_content|tool|operation|capability|reason|code|duration_ms|format|plan|tier|product|offer|moment|where|experiment|variant|placement|action|step|error|source|result|count|method)$/.test(key)) continue;
+        if (!/^(retry|probe|utm_source|utm_medium|utm_campaign|utm_content|tool|operation|capability|reason|code|duration_ms|format|plan|tier|product|offer|moment|where|experiment|variant|placement|action|step|error|source|result|count|method|entrance)$/.test(key)) continue;
         if (typeof value === 'boolean' || Number.isFinite(value) || (typeof value === 'string' && /^[a-z0-9 ._:/-]{1,80}$/i.test(value))) props[key] = value;
       }
       if (visit || h.get('x-shipsite-probe') === '1') props.probe = 1;

@@ -297,7 +297,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
                 onChange={onFile}
               />
             </label>
-          </div>
+          </div>{" "}
           {error ? (
             <p className="pet-error" role="alert" data-tool-output>
               {error}
@@ -396,6 +396,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
             data-jtbd-action="export"
             data-export
             data-download
+            data-shipsite-export="png"
             aria-disabled={!photo || exporting}
             aria-busy={exporting}
             onClick={exportPng}
