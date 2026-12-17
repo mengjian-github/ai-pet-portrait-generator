@@ -947,6 +947,8 @@
     }
   ],
   "footerNote": "AI Pet Portrait Generator is an independent site run by its owner. Your photo is edited on your own device and never uploaded; the finishes are local photo effects, not redrawn images. Free to use and export.",
+  "contactEmail": "hello@aipetportraitgenerator.net",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-EE54KV5X5D",
     "clarity": "zuhjkzivij",

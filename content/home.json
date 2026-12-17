@@ -127,6 +127,10 @@
       "answer": "Use one photo that already shows them together. Check that both faces fit the crop and brush in a second pet if the editor missed it. You can’t combine separate pictures here."
     },
     {
+      "question": "How can I protect my privacy when sharing a pet portrait?",
+      "answer": "Your photo stays in your browser while you edit. Before posting, open the saved PNG at full size. Look for phone numbers on collar tags, house numbers and faces in reflections. Don’t rely on background softness to hide them. Crop them out or choose another photo, then export and check again. Share the checked PNG, not the original."
+    },
+    {
       "question": "Can I come back to my edits later?",
       "answer": "Save your PNG before leaving. The editor works in your browser and doesn’t keep a gallery of projects. To start again later, choose the original photo. See the [Privacy Policy](/privacy/) for details."
     }
