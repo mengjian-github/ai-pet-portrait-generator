@@ -303,7 +303,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
               {error}
             </p>
           ) : null}
-          <button id="sample" type="button" className="pet-sample" data-use-sample onClick={loadSample}>
+          <button id="sample" type="button" className="pet-sample pet-text-button" data-use-sample onClick={loadSample}>
             {strings.useSample}
           </button>
 
