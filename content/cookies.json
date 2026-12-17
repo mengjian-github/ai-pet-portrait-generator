@@ -8,12 +8,12 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site uses no non-essential cookies, so no consent banner is required. You can choose a photo and export a PNG in the [pet portrait editor](/) without signing in. If we introduce analytics or advertising cookies, we will update this policy first and ask for consent before using them. The live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device. We don’t link one action to another or to you. Browsers sending Do Not Track or Global Privacy Control are not counted."
     },
     {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "body": "AI Pet Portrait Generator is an independent site. The companies behind the browsers and products mentioned here do not operate, sponsor or endorse it. All trademarks belong to their respective owners. For questions about browser data, [contact the operator](/contact/)."
     }
   ],
   "schema": {

@@ -8,22 +8,22 @@
     {
       "id": "photo-permission",
       "title": "Permission to edit photos",
-      "body": "Use the [free dog and cat photo editor](/) only with photos you own or have permission to edit. If someone else took the photo, check that their permission also covers the way you plan to share or print the finished portrait."
+      "body": "Only use the [free dog and cat photo editor](/) with photos you own or have permission to edit. If a photographer took the picture, ask whether you may also print the portrait, give copies away or share it online."
     },
     {
       "id": "sharing-portraits",
       "title": "Sharing your portrait",
-      "body": "Editing a photo does not transfer ownership of the source image to you or grant new rights to share it. Before posting a cat portrait publicly, check whether the pet name or details visible in the image disclose anything you would rather keep private."
+      "body": "Applying a style or exporting a PNG does not transfer ownership of the original or give you additional rights to publish it. Before posting a portrait, check for personal details such as a phone number on a collar tag. Leave Pet name blank if you prefer to share just the picture."
     },
     {
       "id": "printing-portraits",
       "title": "Before you order a print",
-      "body": "Before ordering a memorial print, review the exported high-resolution PNG for details that matter to you, such as fur markings near the crop. If you choose 4:5, confirm that the printer’s preview fits the paper and mat you ordered."
+      "body": "Review the downloaded PNG before placing an order. Check the spelling of the name, the outline of the ears and any markings you want to preserve. Match the square or 4:5 crop to your printer’s preview, allowing for the part a mat will cover."
     },
     {
       "id": "questions-about-terms",
       "title": "Questions about these terms",
-      "body": "For a question about permitted use, write through the [contact form](/contact/) and describe what you plan to do with the portrait. See [Photo Privacy](/privacy/) for how the editor handles your photo."
+      "body": "Use the [contact form](/contact/) to describe how you intend to use the finished portrait. You don’t need to send a photo. The [Privacy Policy](/privacy/) explains what happens to your edits and your message."
     }
   ],
   "schema": {

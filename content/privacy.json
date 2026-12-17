@@ -8,32 +8,32 @@
     {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "The editor uses the photo, pet name and settings you supply to make the portrait you request. The legal basis is performance of that service. If you send a support request, the operator receives the name, reply address and message you submit so they can investigate and respond."
     },
     {
       "id": "processors",
       "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+      "body": "Your browser processes the photo and draws the portrait. No server receives your picture or editing choices. The contact form is separate: Cloudflare hosts the site and stores form submissions for the operator."
     },
     {
       "id": "retention",
       "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+      "body": "The editor holds your working photo in memory only for the current edit. Replacing the photo or closing the tab ends that session. A PNG you save stays on your device until you remove it. Contact messages remain in the support database until deleted by the operator."
     },
     {
       "id": "rights-contact",
       "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "body": "You can [contact the operator](/contact/) to ask what information relates to you or request a correction or deletion. Include the reply address you used for your original message, not your photo. The operator responds within a reasonable time."
     },
     {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "body": "This independent site is not affiliated with, sponsored by or endorsed by the companies whose products it mentions. All trademarks belong to their respective owners."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "The live site counts page views, clicks and task outcomes in aggregate, never file names or contents. These counts use no cookies, device storage or visitor or session identifiers. They are not linked to you or to one another. Browsers that send Do Not Track or Global Privacy Control are excluded."
     }
   ],
   "schema": {

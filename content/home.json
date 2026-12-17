@@ -19,120 +19,116 @@
     {
       "id": "sample-and-photo-choice",
       "title": "Choose a starting photo",
-      "body": "Pick the picture that feels most like your pet. The best starting point for a dog portrait might be a familiar sideways glance rather than a formal pose.",
+      "body": "Choose a picture that captures the look you know best. A dog’s lifted eyebrow or a cat’s sideways glance matters more than a tidy room. To see how the editor handles fur and background detail before you choose, use Try a sample.",
       "items": [
         {
-          "title": "Try the sample first",
-          "body": "Work with the sample to see how much breathing room a portrait needs around the head before choosing a picture of your own."
+          "title": "Look for light in the eyes",
+          "body": "Zoom in on your original. Can you see where the pupil ends and the iris begins? Soft window light from one side often brings out a dark eye without washing out pale fur."
         },
         {
-          "title": "Look at the eyes",
-          "body": "Open the original photo at a larger size and check whether the eyes are in focus. A clear catchlight gives you a small detail to judge the finished portrait by."
-        },
-        {
-          "title": "Make room for ears",
-          "body": "Leave space above upright ears and beside long whiskers; a photo cropped tight against the head leaves little room to move it. Browsers [read camera rotation notes](https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap), so sideways snapshots open upright."
+          "title": "Leave room around the ears",
+          "body": "Start with the tips of both ears and the whole chin in view. Extra space makes it easier to switch from a square picture to a taller print without clipping a whisker."
         }
       ]
     },
     {
       "id": "styles-and-edits",
-      "title": "Choose a finish",
-      "body": "The painted, ink and soft pastel finishes are local photo effects. AI helps identify the pet so you can work on the background separately; it doesn’t redraw your pet or make a new scene from a description.",
+      "title": "Which portrait style suits your pet?",
+      "body": "Keep the crop still and switch Portrait style to judge the difference on the same face. Look at one familiar feature each time, such as the curls above your dog’s eyes or the stripes beside your cat’s nose.",
       "items": [
         {
-          "title": "Classic painted portrait",
-          "body": "Try this finish on a face with gentle changes in tone, such as the shadow under a retriever’s muzzle. Judge it by how clearly those shapes read together."
+          "title": "Classic painted",
+          "body": "Start here for a coat with several colors. Look for the broad shapes first, then check that the smaller patches around the muzzle still stand out."
         },
         {
           "title": "Ink",
-          "body": "Use a clear profile to see what happens when the silhouette carries most of the portrait. Check that a dark nose still reads separately from the fur around it."
+          "body": "Try Ink for a strong outline or striking markings. Check the lighter side of the face against the background, especially on a white cat with fine whiskers."
         },
         {
           "title": "Soft pastel",
-          "body": "For a pale cat with a darker face, a quieter palette can keep attention on the expression. Judge the result at the size you expect to display it."
-        },
-        {
-          "title": "Correct the outline",
-          "body": "Automatic selection finds the pet and separates it from the background. If it misses an ear tip or includes part of a cushion, refine the edge by hand."
+          "body": "For a gentler finish, try Soft pastel. If the pale tones make a cream coat blend into the wall, open More options and change Background tone."
         }
       ]
     },
     {
       "id": "composition",
       "title": "Compose around the face",
-      "body": "Start with a crop that suits the way your pet is looking. For a face turned to the left, leave extra room on that side so the gaze doesn’t run straight into the edge.",
+      "body": "A centered crop works well for a pet looking straight at you. For a head turned to one side, leave a little more space in the direction of the gaze.",
       "steps": [
         {
-          "title": "Find the visual center",
-          "body": "On a cat portrait with the head tilted, judge balance by the face rather than by the midpoint between the ears. A little space under the chin can keep the pose from feeling cramped."
+          "title": "Set the crop",
+          "body": "Choose Square or 4:5 before you adjust Zoom in More options. Move the crop with Left / right and Up / down. If there’s no room to move along one edge, zoom in slightly first."
         },
         {
-          "title": "Set the focus",
-          "body": "Give the face priority if a collar or blanket draws attention first. On a black dog, check the transition from cheek to neck before softening the areas around it."
+          "title": "Check the selection",
+          "body": "The editor looks for your pet’s outline. Open Refine edges to check what stays sharp. Use Add to pet over a missed ear or Erase over a patch of carpet. Finish brushing to see the picture without the green overlay."
         },
         {
-          "title": "Finish with restraint",
-          "body": "A short pet name can sit below the chin if there’s room. If you add a frame, leave enough space inside it that the nose and lettering don’t feel pressed against the border."
+          "title": "Place the name",
+          "body": "Type a short name in Pet name or leave it blank. Try Classic frame and check the space below the chin. If the lettering covers a favorite detail on the collar, shift the crop or leave the name off."
         }
       ]
     },
     {
       "id": "likeness",
       "title": "Check the likeness",
-      "body": "Compare before and after in the same composition. Look for the little things you would recognize even without the name: a crooked white stripe, a dark patch beside one eye, or one ear that folds farther forward.",
+      "body": "Use Compare original to look back at the photo in the same crop. Check the small differences you’d recognize even without the name: a crooked blaze, a folded ear or one side of a smile.",
       "items": [
         {
           "title": "Read the eyes together",
-          "body": "Look at the direction of the gaze and the difference in brightness between the eyes. A change in either can make a familiar expression feel unexpectedly different."
+          "body": "Check that the direction of the gaze still feels right. If a bright catchlight draws too much attention to one eye, ease back on Face detail and compare again."
         },
         {
           "title": "Follow the fur markings",
-          "body": "Trace a boundary you know well, such as where a white bib meets a darker chest. If that boundary is hard to see in the finish you chose, try a different treatment."
+          "body": "Trace the edge of a white bib where it meets a dark chest. If the edge looks too soft, check the brush selection before changing the style. A smaller brush helps around tufts of fur."
         }
       ]
     },
     {
       "id": "print-and-export",
-      "title": "Save for your frame",
-      "body": "Download a watermark-free high-resolution PNG: 2400 × 2400 pixels for square or 2400 × 3000 pixels for 4:5. Start with the ratio of the visible opening in your frame, especially if you’re using a mat.",
+      "title": "Size the PNG for your print",
+      "body": "Choose Export PNG to save a new image without changing the original. Match the shape of the file to the opening in your frame, not the outer dimensions of the frame itself.",
       "items": [
         {
-          "title": "Square opening",
-          "body": "An 8-by-8-inch opening uses the full square shape. At that size the file supplies 300 pixels per inch before any additional cropping by the print shop."
+          "title": "Square: 2400 × 2400 pixels",
+          "body": "At 300 pixels per inch this fills an 8 × 8 inch print. For a round profile picture, keep both ears well inside the corners that the circular crop will hide."
         },
         {
-          "title": "Portrait opening",
-          "body": "An 8-by-10-inch opening fits the taller shape at the same pixel density. Leave a little space around details you want to keep in case the printer trims the edges."
-        },
-        {
-          "title": "Check the saved file",
-          "body": "Open the download before sending it to print. [The browser image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) explains PNG’s lossless compression; that protects saved pixels, but it doesn’t restore detail missing from a small source photo."
+          "title": "4:5: 2400 × 3000 pixels",
+          "body": "This fits an 8 × 10 inch portrait at 300 pixels per inch. If you see a small-crop warning, reduce Zoom or start with a larger photo. A larger export can’t recover missing fur detail."
         }
       ]
     },
     {
       "id": "closing",
       "title": "Make your pet’s portrait",
-      "body": "AI Pet Portrait Generator is an independent site run by its owner."
+      "body": "Start with the expression you want to remember. You can try another finish on the same photo before saving your favorite."
     }
   ],
   "faq": [
     {
-      "question": "Can I use an old photo for a memorial print?",
-      "answer": "Yes. If you only have a physical print, start with a scan or photograph of it. Keep the paper flat and avoid glare that crosses the face; a bright reflection can hide the very features you want to remember."
+      "question": "Is the AI Pet Portrait Generator free?",
+      "answer": "Yes. You can edit a pet photo and save the full-size PNG without payment or an account."
     },
     {
-      "question": "What if my phone photo won’t open?",
-      "answer": "Try a copy saved in a format your browser can read. Keep the camera original and work from the copy rather than replacing it. If that doesn’t help, [report the problem](/contact/) with your device and browser."
+      "question": "What does the AI do?",
+      "answer": "It looks for a dog or cat in your photo to separate the pet from the background. The styles work on the picture you chose rather than inventing a new pose or guessing what’s outside the frame."
     },
     {
-      "question": "Can I include a favorite toy?",
-      "answer": "Yes, if it’s already in the photo. Keep the toy near the face in the crop if the two belong together in the story, but check that it doesn’t cover an expression you want to keep."
+      "question": "What if the editor misses my pet?",
+      "answer": "The preview uses soft focus if it can’t find an outline. Click the face to move the focus point, or select your pet by hand with the brush in More options. Undo stroke removes your last brush mark."
     },
     {
-      "question": "How do I choose paper for a gift print?",
-      "answer": "Ask your printer for a paper sample if you can. A matte surface is worth considering for a portrait that will hang opposite a bright window, where reflections may draw attention away from the face."
+      "question": "Which photos can I open?",
+      "answer": "Choose one JPEG, PNG or WebP file up to 15 MB. If your phone saved a HEIC photo, convert a copy to JPEG first. Changing the filename alone doesn’t convert the image."
+    },
+    {
+      "question": "Can I make a portrait with two pets?",
+      "answer": "Use one photo that already shows them together. Check that both faces fit the crop and brush in a second pet if the editor missed it. You can’t combine separate pictures here."
+    },
+    {
+      "question": "Can I come back to my edits later?",
+      "answer": "Save your PNG before leaving. The editor works in your browser and doesn’t keep a gallery of projects. To start again later, choose the original photo. See the [Privacy Policy](/privacy/) for details."
     }
   ],
   "schema": {
