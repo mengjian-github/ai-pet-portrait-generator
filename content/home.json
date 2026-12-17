@@ -1,0 +1,192 @@
+{
+  "title": "AI Pet Portrait Generator | Free Dog and Cat Photo Editor",
+  "description": "Use AI Pet Portrait Generator to turn a dog or cat photo into a printable portrait. Free to save, with no photo uploads or sign-up.",
+  "h1": "AI Pet Portrait Generator",
+  "heroText": "AI Pet Portrait Generator turns one dog or cat photo into a portrait for a gift or a keepsake. It’s free, with no sign-up. Editing and export happen in your browser without sending the photo anywhere. See [Photo Privacy](/privacy/) for what happens when you leave the editor.",
+  "ctas": [
+    {
+      "label": "Choose a photo",
+      "href": "/#editor",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample-and-photo-choice",
+      "title": "Choose a starting photo",
+      "body": "Pick the picture that feels most like your pet. The best starting point for a dog portrait might be a familiar sideways glance rather than a formal pose.",
+      "items": [
+        {
+          "title": "Try the sample first",
+          "body": "Work with the sample to see how much breathing room a portrait needs around the head before choosing a picture of your own."
+        },
+        {
+          "title": "Look at the eyes",
+          "body": "Open the original photo at a larger size and check whether the eyes are in focus. A clear catchlight gives you a small detail to judge the finished portrait by."
+        },
+        {
+          "title": "Make room for ears",
+          "body": "Leave space above upright ears and beside long whiskers; a photo cropped tight against the head leaves little room to move it. Browsers [read camera rotation notes](https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap), so sideways snapshots open upright."
+        }
+      ]
+    },
+    {
+      "id": "styles-and-edits",
+      "title": "Choose a finish",
+      "body": "The painted, ink and soft pastel finishes are local photo effects. AI helps identify the pet so you can work on the background separately; it doesn’t redraw your pet or make a new scene from a description.",
+      "items": [
+        {
+          "title": "Classic painted portrait",
+          "body": "Try this finish on a face with gentle changes in tone, such as the shadow under a retriever’s muzzle. Judge it by how clearly those shapes read together."
+        },
+        {
+          "title": "Ink",
+          "body": "Use a clear profile to see what happens when the silhouette carries most of the portrait. Check that a dark nose still reads separately from the fur around it."
+        },
+        {
+          "title": "Soft pastel",
+          "body": "For a pale cat with a darker face, a quieter palette can keep attention on the expression. Judge the result at the size you expect to display it."
+        },
+        {
+          "title": "Correct the outline",
+          "body": "Automatic selection finds the pet and separates it from the background. If it misses an ear tip or includes part of a cushion, refine the edge by hand."
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "title": "Compose around the face",
+      "body": "Start with a crop that suits the way your pet is looking. For a face turned to the left, leave extra room on that side so the gaze doesn’t run straight into the edge.",
+      "steps": [
+        {
+          "title": "Find the visual center",
+          "body": "On a cat portrait with the head tilted, judge balance by the face rather than by the midpoint between the ears. A little space under the chin can keep the pose from feeling cramped."
+        },
+        {
+          "title": "Set the focus",
+          "body": "Give the face priority if a collar or blanket draws attention first. On a black dog, check the transition from cheek to neck before softening the areas around it."
+        },
+        {
+          "title": "Finish with restraint",
+          "body": "A short pet name can sit below the chin if there’s room. If you add a frame, leave enough space inside it that the nose and lettering don’t feel pressed against the border."
+        }
+      ]
+    },
+    {
+      "id": "likeness",
+      "title": "Check the likeness",
+      "body": "Compare before and after in the same composition. Look for the little things you would recognize even without the name: a crooked white stripe, a dark patch beside one eye, or one ear that folds farther forward.",
+      "items": [
+        {
+          "title": "Read the eyes together",
+          "body": "Look at the direction of the gaze and the difference in brightness between the eyes. A change in either can make a familiar expression feel unexpectedly different."
+        },
+        {
+          "title": "Follow the fur markings",
+          "body": "Trace a boundary you know well, such as where a white bib meets a darker chest. If that boundary is hard to see in the finish you chose, try a different treatment."
+        }
+      ]
+    },
+    {
+      "id": "print-and-export",
+      "title": "Save for your frame",
+      "body": "Download a watermark-free high-resolution PNG: 2400 × 2400 pixels for square or 2400 × 3000 pixels for 4:5. Start with the ratio of the visible opening in your frame, especially if you’re using a mat.",
+      "items": [
+        {
+          "title": "Square opening",
+          "body": "An 8-by-8-inch opening uses the full square shape. At that size the file supplies 300 pixels per inch before any additional cropping by the print shop."
+        },
+        {
+          "title": "Portrait opening",
+          "body": "An 8-by-10-inch opening fits the taller shape at the same pixel density. Leave a little space around details you want to keep in case the printer trims the edges."
+        },
+        {
+          "title": "Check the saved file",
+          "body": "Open the download before sending it to print. [The browser image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) explains PNG’s lossless compression; that protects saved pixels, but it doesn’t restore detail missing from a small source photo."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Make your pet’s portrait",
+      "body": "AI Pet Portrait Generator is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use an old photo for a memorial print?",
+      "answer": "Yes. If you only have a physical print, start with a scan or photograph of it. Keep the paper flat and avoid glare that crosses the face; a bright reflection can hide the very features you want to remember."
+    },
+    {
+      "question": "What if my phone photo won’t open?",
+      "answer": "Try a copy saved in a format your browser can read. Keep the camera original and work from the copy rather than replacing it. If that doesn’t help, [report the problem](/contact/) with your device and browser."
+    },
+    {
+      "question": "Can I include a favorite toy?",
+      "answer": "Yes, if it’s already in the photo. Keep the toy near the face in the crop if the two belong together in the story, but check that it doesn’t cover an expression you want to keep."
+    },
+    {
+      "question": "How do I choose paper for a gift print?",
+      "answer": "Ask your printer for a paper sample if you can. A matte surface is worth considering for a portrait that will hang opposite a bright window, where reflections may draw attention away from the face."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Pet Portrait Generator",
+        "url": "https://aipetportraitgenerator.net/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use an old photo for a memorial print?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If you only have a physical print, start with a scan or photograph of it. Keep the paper flat and avoid glare that crosses the face; a bright reflection can hide the very features you want to remember."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my phone photo won’t open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Try a copy saved in a format your browser can read. Keep the camera original and work from the copy rather than replacing it. If that doesn’t help, report the problem with your device and browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I include a favorite toy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if it’s already in the photo. Keep the toy near the face in the crop if the two belong together in the story, but check that it doesn’t cover an expression you want to keep."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I choose paper for a gift print?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask your printer for a paper sample if you can. A matte surface is worth considering for a portrait that will hang opposite a bright window, where reflections may draw attention away from the face."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

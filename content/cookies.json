@@ -1,0 +1,30 @@
+{
+  "title": "AI Pet Portrait Generator | Cookie Policy",
+  "description": "See what cookies have to do with the pet portrait editor and how to manage site data in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "AI Pet Portrait Generator is an independent site run by its owner. The editor does not require an account, so you do not need a sign-in cookie to make a portrait.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-and-photos",
+      "title": "Cookies and photo editing",
+      "body": "Cookies are small pieces of data a website can ask your browser to keep. Choosing a photo for the editor is a separate action; [Photo Privacy](/privacy/) explains how the selected image is handled."
+    },
+    {
+      "id": "browser-settings",
+      "title": "Manage site data",
+      "body": "Use your browser’s privacy settings to inspect, block or clear cookies and other site data for this domain. Clearing site data does not delete portraits you have already saved as files on your device."
+    },
+    {
+      "id": "cookie-questions",
+      "title": "Questions about site data",
+      "body": "If you see an entry you do not recognize, write through the [contact form](/contact/) with the entry’s name, your browser and the page you were using. Leave out the entry’s stored value."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://aipetportraitgenerator.net/cookies/",
+    "name": "Cookie Policy"
+  }
+}

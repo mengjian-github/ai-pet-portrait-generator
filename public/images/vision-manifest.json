@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T15:35:43.139Z",
+  "assets": {
+    "/images/sample-dog.jpg": {
+      "path": "/images/sample-dog.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close-up high-angle shot of a black and white dog looking up at the camera. The nose is prominent and central, eyes are wide, and mouth is slightly open showing teeth. Background is blurred.",
+      "subjectTags": [
+        "dog",
+        "animal",
+        "face",
+        "close-up",
+        "pet",
+        "boston-terrier"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-17T15:35:43.139Z",
+      "sourceEtag": "eab89123487458708f118c3eea585a00"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-17T15:35:43.139Z"
+  }
+}

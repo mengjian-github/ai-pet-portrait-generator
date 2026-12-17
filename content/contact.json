@@ -1,0 +1,35 @@
+{
+  "title": "AI Pet Portrait Generator | Contact",
+  "description": "Report a portrait editor problem, suggest an improvement, or ask a privacy question through the contact form.",
+  "h1": "Contact",
+  "heroText": "AI Pet Portrait Generator is an independent site run by its owner. Write through the form below and leave a reply address if you’d like an answer; there’s no fixed reply time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "portrait-problem",
+      "title": "Report a portrait problem",
+      "body": "Tell us your device and browser, what you were trying to do, and what happened instead. For an export problem, include the chosen aspect ratio and whether the downloaded file opened; describe the photo without sending it."
+    },
+    {
+      "id": "suggestions",
+      "title": "Suggest an improvement",
+      "body": "Say what you were making and what would have helped, such as a clearer way to distinguish a print preview from a saved file."
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Ask about privacy",
+      "body": "For an access, correction, or deletion request, describe the information you mean. The [Photo Privacy page](/privacy/) explains how the editor handles your work."
+    },
+    {
+      "id": "outside-scope",
+      "title": "Printing and delivery",
+      "body": "This site doesn’t handle print orders, shipping, or purchases made through another service."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://aipetportraitgenerator.net/contact/",
+    "name": "Contact"
+  }
+}

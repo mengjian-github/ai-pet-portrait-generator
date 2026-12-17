@@ -1,0 +1,35 @@
+{
+  "title": "AI Pet Portrait Generator | Terms of Use",
+  "description": "Terms for using the free pet portrait editor, including photo permissions, sharing portraits and checking files before printing.",
+  "h1": "Terms of Use",
+  "heroText": "AI Pet Portrait Generator is an independent site run by its owner. These terms cover which photos you may edit and what to check before sharing or printing a portrait.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "photo-permission",
+      "title": "Permission to edit photos",
+      "body": "Use the [free dog and cat photo editor](/) only with photos you own or have permission to edit. If someone else took the photo, check that their permission also covers the way you plan to share or print the finished portrait."
+    },
+    {
+      "id": "sharing-portraits",
+      "title": "Sharing your portrait",
+      "body": "Editing a photo does not transfer ownership of the source image to you or grant new rights to share it. Before posting a cat portrait publicly, check whether the pet name or details visible in the image disclose anything you would rather keep private."
+    },
+    {
+      "id": "printing-portraits",
+      "title": "Before you order a print",
+      "body": "Before ordering a memorial print, review the exported high-resolution PNG for details that matter to you, such as fur markings near the crop. If you choose 4:5, confirm that the printer’s preview fits the paper and mat you ordered."
+    },
+    {
+      "id": "questions-about-terms",
+      "title": "Questions about these terms",
+      "body": "For a question about permitted use, write through the [contact form](/contact/) and describe what you plan to do with the portrait. See [Photo Privacy](/privacy/) for how the editor handles your photo."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://aipetportraitgenerator.net/terms/",
+    "name": "Terms of Use"
+  }
+}

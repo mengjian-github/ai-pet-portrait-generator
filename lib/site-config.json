@@ -1,0 +1,937 @@
+{
+  "title": "AI Pet Portrait Generator — Free, No Upload, No Sign-Up",
+  "description": "Turn a dog or cat photo into a painted, ink or pastel portrait in your browser. Nothing uploaded, no sign-up. Save a free print-ready PNG in square or 4:5.",
+  "brandName": "AI Pet Portrait Generator",
+  "domain": "aipetportraitgenerator.net",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Pet Portrait Generator | Free Dog and Cat Photo Editor",
+    "description": "Use AI Pet Portrait Generator to turn a dog or cat photo into a printable portrait. Free to save, with no photo uploads or sign-up.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "144c1c70b3a1bd3cb19dfb9d4a061da10088aa977a61743cbe7fbf1f7c9af99d",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:fd9bd7af5e9cd4130e1c1b93314eb2b4e1e36b2fc539e406823ac297a62ecb94",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "AI Pet Portrait Generator | Photo Privacy",
+    "description": "Find out where your pet photo is processed, what stays in the editor, and how to raise a privacy concern.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "56303c49268803149c30e58755b45f9df64f3b4e6a657980a15268887178e5c6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:eecc5e1d69cf7165815d6d42dde8786cd4f673a57aac34660058c8d9af4935f1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "AI Pet Portrait Generator | Contact",
+    "description": "Report a portrait editor problem, suggest an improvement, or ask a privacy question through the contact form.",
+    "index": false,
+    "canonical": "/https://aipetportraitgenerator.net/contact/",
+    "navLabel": "Contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "694a1eb88b73e1a18457d5d4f6ac8f1571d7a69f28de2aef92e3b5bf7097ec6e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:cb4bb71a0beaed2cd0b2c03a0699a1c1ee6e55018c9a509056f4cb5f4a8dd5dd",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "AI Pet Portrait Generator | Terms of Use",
+    "description": "Terms for using the free pet portrait editor, including photo permissions, sharing portraits and checking files before printing.",
+    "index": false,
+    "canonical": "/https://aipetportraitgenerator.net/terms/",
+    "navLabel": "AI Pet Portrait Generator | Terms of Use",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "23e7137e88a5ec34584751a44cc2b3eaa4ac37c805a54833c3069f0deb60bf41",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:72dd89c0de2c5c5f2565684e4f7e266730b08842c696ef625293b5f580fc5aad",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "AI Pet Portrait Generator | Cookie Policy",
+    "description": "See what cookies have to do with the pet portrait editor and how to manage site data in your browser.",
+    "index": false,
+    "canonical": "/https://aipetportraitgenerator.net/cookies/",
+    "navLabel": "AI Pet Portrait Generator | Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d19e691799ec88c8a79a9ab40c1f2cfc66b53ad398c6abf3dad69870782226ea",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d4a4d6383cbb5e8d06f58d1953b6b4f124fb9375348deeec6e0d03c9694c53d9",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-17"
+  }
+],
+  "nav": [
+  {
+    "label": "Home",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#14332b",
+  "surface": "#1d4237",
+  "text": "#f3efe4",
+  "accent": "#c9a227",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A gallery wall: one hung workbench stage under a single titl",
+  "navigationModel": "Mark and wordmark left, three links grouped at about 28px, o",
+  "heroComposition": "",
+  "radiusFamily": "Workbench and plates 14px, controls and wells 10px, the fram",
+  "buttonGeometry": "Kit heights, at least 44px targets; one flat brass primary p",
+  "surfaceTreatment": "Lightness steps only: wall #14332B, workbench #1D4237, wells",
+  "backgroundTexture": "None; the only recurring graphic is the mat-and-frame openin",
+  "dataDisplay": "Titled notes and plain-numbered steps; dimensions paired inl",
+  "iconLanguage": "20px grid, 2px round-cap strokes, only upload tray, download",
+  "sectionSequence": [
+    "gallery-stage-with-tool",
+    "short-answer",
+    "photo-choice-with-hung-sample",
+    "finish-plates",
+    "composition-steps-beside-likeness-check",
+    "print-notes-with-frame-opening-study",
+    "faq",
+    "closing-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The decoded portrait settles into its mat with a 200ms fade-",
+    "Compare swaps original and finish instantly in the same fram",
+    "Export progress reads as one status line naming the stage, n"
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#14332b",
+    "surface": "#1d4237",
+    "text": "#f3efe4",
+    "accent": "#c9a227",
+    "secondary": "#9dbba6",
+    "gradient": {
+      "angle": 180,
+      "from": "#2a402b",
+      "to": "#4a542a"
+    },
+    "font": "'Instrument Sans', 'Segoe UI', sans-serif",
+    "headingFont": "'Playfair Display', Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "Tool home: one compact frozen H1 on the wall; inner pages: o",
+    "tool": "",
+    "primary": "Flat brass #C9A227, ink #14332B label, 10px radius; hover #B",
+    "secondary": "Transparent fill, 2px sage edge, warm-white label; hover bra",
+    "upload": "Deep well #0F2822, 2px dashed sage edge, visible Choose file",
+    "input": "Deep well fill, 2px sage edge, 10px radius, warm-white text;",
+    "select": "Same family as input, appearance:none with a code-drawn sage",
+    "cards": "Finish plates: a code-drawn swatch of the same sample crop l",
+    "steps": "Plain numbers at text size in a narrow left column, title ab",
+    "media": "Hung like a gallery piece: column width, CSS warm-white mat",
+    "faq": "Single column, question above answer, no boxes or rules, eve",
+    "form": "Platform contact form data-shipsite-contact: same field fami"
+  },
+  "aestheticDirection": "the gallery wall — deep green, brass frames, one hung portra",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.25
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 0.6,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your pet, not a lookalike.",
+    "lede": "Turn one photo into a painted, ink or pastel portrait on your own device, and save a print-ready PNG with nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "variant": "brass frame mark and wordmark left; Home, Photo Privacy, Con"
+      },
+      {
+        "type": "group",
+        "variant": "the deep-green wall holds the title and the workbench as one",
+        "label": "gallery-stage",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one compact serif line, the frozen H1 'AI Pet Portrait Gener",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one bounded workbench split in two: left the finish/shape se",
+            "capability": "portrait-editor",
+            "motion": "the portrait settles into its mat with a 200ms fade-and-rise"
+          },
+          {
+            "type": "toast",
+            "variant": "one quiet status line at the workbench floor, role=status, e"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "variant": "the opening lede as the short answer directly under the tool"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "heading, lede and three titled notes as a plain reading list",
+                "source": "sample-and-photo-choice"
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the sample photo hung in a CSS warm-white mat and brass fram",
+                "source": "sample-and-photo-choice"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "four finish plates: three finishes each with a code-filtered",
+        "source": "styles-and-edits"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "three plain-numbered steps, number at text size in brass in",
+                "source": "composition"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "the likeness checklist as two titled notes",
+                "source": "likeness"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "aside",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the frame-opening study hung at column width, caption beneat",
+                "source": "print-and-export"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "heading, lede and three titled notes on openings, mat overla",
+                "source": "print-and-export"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "single column, question above answer, no boxes or fills"
+      },
+      {
+        "type": "group",
+        "label": "closing",
+        "children": [
+          {
+            "type": "prose",
+            "variant": "the closing heading and the independent-owner line",
+            "source": "closing"
+          },
+          {
+            "type": "actions",
+            "variant": "one underlined tool verb 'Choose a photo', href #editor, 44p"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one serif page title 'Photo Privacy' plus the frozen opening"
+        },
+        {
+          "type": "prose",
+          "source": "photo-handling"
+        },
+        {
+          "type": "prose",
+          "source": "session"
+        },
+        {
+          "type": "prose",
+          "source": "measurement"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one serif page title 'Contact' plus the frozen opening line;"
+        },
+        {
+          "type": "prose",
+          "variant": "what to include when reporting a portrait problem, beside th",
+          "source": "portrait-problem"
+        },
+        {
+          "type": "prose",
+          "source": "suggestions"
+        },
+        {
+          "type": "prose",
+          "source": "privacy-requests"
+        },
+        {
+          "type": "prose",
+          "source": "outside-scope"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one serif page title 'Terms of Use' plus the frozen opening"
+        },
+        {
+          "type": "prose",
+          "source": "photo-permission"
+        },
+        {
+          "type": "prose",
+          "source": "sharing-portraits"
+        },
+        {
+          "type": "prose",
+          "source": "printing-portraits"
+        },
+        {
+          "type": "prose",
+          "source": "questions-about-terms"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one serif page title 'Cookie Policy' plus the frozen opening"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-and-photos"
+        },
+        {
+          "type": "prose",
+          "source": "browser-settings"
+        },
+        {
+          "type": "prose",
+          "source": "cookie-questions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "brass frame mark and wordmark left; Home, Photo Privacy, Con"
+        },
+        {
+          "type": "group",
+          "variant": "the deep-green wall holds the title and the workbench as one",
+          "label": "gallery-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact serif line, the frozen H1 'AI Pet Portrait Gener",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "one bounded workbench split in two: left the finish/shape se",
+              "capability": "portrait-editor",
+              "motion": "the portrait settles into its mat with a 200ms fade-and-rise"
+            },
+            {
+              "type": "toast",
+              "variant": "one quiet status line at the workbench floor, role=status, e"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "the opening lede as the short answer directly under the tool"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "heading, lede and three titled notes as a plain reading list",
+                  "source": "sample-and-photo-choice"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the sample photo hung in a CSS warm-white mat and brass fram",
+                  "source": "sample-and-photo-choice"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "four finish plates: three finishes each with a code-filtered",
+          "source": "styles-and-edits"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "three plain-numbered steps, number at text size in brass in",
+                  "source": "composition"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "the likeness checklist as two titled notes",
+                  "source": "likeness"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the frame-opening study hung at column width, caption beneat",
+                  "source": "print-and-export"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "heading, lede and three titled notes on openings, mat overla",
+                  "source": "print-and-export"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "single column, question above answer, no boxes or fills"
+        },
+        {
+          "type": "group",
+          "label": "closing",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "the closing heading and the independent-owner line",
+              "source": "closing"
+            },
+            {
+              "type": "actions",
+              "variant": "one underlined tool verb 'Choose a photo', href #editor, 44p"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "portrait-editor",
+    "title": "Pet portrait editor",
+    "jtbd": "Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG.",
+    "inputs": [
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Dog or cat photo",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a 12 MP phone JPEG, 3-6 MB",
+          "content": "one dog or cat, face and eyes visible"
+        }
+      },
+      {
+        "id": "style",
+        "kind": "select",
+        "label": "Finish",
+        "options": [
+          {
+            "value": "painted",
+            "label": "Classic painted"
+          },
+          {
+            "value": "ink",
+            "label": "Ink"
+          },
+          {
+            "value": "pastel",
+            "label": "Soft pastel"
+          }
+        ]
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Print shape",
+        "options": [
+          {
+            "value": "square",
+            "label": "Square · 2400 × 2400"
+          },
+          {
+            "value": "portrait",
+            "label": "4:5 · 2400 × 3000"
+          }
+        ]
+      },
+      {
+        "id": "petname",
+        "kind": "text",
+        "label": "Pet name (optional)",
+        "placeholder": "e.g. Mabel"
+      },
+      {
+        "id": "frame",
+        "kind": "select",
+        "label": "Frame",
+        "options": [
+          {
+            "value": "none",
+            "label": "No frame"
+          },
+          {
+            "value": "classic",
+            "label": "Classic frame"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Framed portrait preview and print-ready PNG",
+      "description": "The decoded photo renders live in the mat-and-frame stage canvas [data-preview]; finish, shape, name and frame changes re-render in place. A caption [data-output-caption] reads '2400 × 2400 px · PNG'"
+    },
+    "acceptance": [
+      {
+        "id": "square-painted-export",
+        "given": {
+          "style": "painted",
+          "format": "square"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "photo",
+            "fixture": "image-png"
+          },
+          {
+            "do": "wait",
+            "ms": 800
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-output-caption]",
+            "contains": "2400 × 2400"
+          },
+          {
+            "do": "expect-canvas-change"
+          },
+          {
+            "do": "download",
+            "target": "Export PNG",
+            "type": "png"
+          }
+        ]
+      },
+      {
+        "id": "portrait-ink-name-compare",
+        "given": {
+          "style": "ink",
+          "format": "portrait",
+          "petname": "Mabel"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "photo",
+            "fixture": "image-png"
+          },
+          {
+            "do": "wait",
+            "ms": 800
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-output-caption]",
+            "contains": "2400 × 3000"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-name-plate]",
+            "contains": "Mabel"
+          },
+          {
+            "do": "click",
+            "target": "Compare original"
+          },
+          {
+            "do": "assert-attr",
+            "target": "[data-compare]",
+            "attr": "aria-pressed",
+            "equals": "true"
+          },
+          {
+            "do": "download",
+            "target": "Export PNG",
+            "type": "png"
+          }
+        ]
+      },
+      {
+        "id": "rejects-non-photo",
+        "given": {
+          "style": "painted",
+          "format": "square"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Choose a JPEG, PNG or WebP"
+          }
+        ],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "photo",
+            "fixture": "text-csv"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Photo, name, mask, preview and export never leave the device. The segmentation model and runtime load as same-origin static files; if the model fails, manual edge refinement carries the whole job. Wor"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "3be6e109e26d0bbb549b8ad74d4ea81d7635744124a44d88d0d2a04c5baa762a",
+  "assetPlan": [
+  {
+    "path": "/images/sample-dog.jpg",
+    "subject": "A dog facing the camera in soft daylight, both eyes clearly visible — the editor's built-in sample photo",
+    "purpose": "",
+    "alt": "A dog looking toward the camera with both eyes clearly visible",
+    "source": "https://images.pexels.com/photos/3658120/pexels-photo-3658120.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-black-and-whitd-dog-3658120/",
+    "license": "pexels-license",
+    "attribution": "Orlando Allo via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "sample-and-photo-choice",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Hung like a gallery piece at the column's width: a CSS warm-white mat and thin brass frame edge around the photograph, small photographer credit beneath; the sa"
+  }
+],
+  "recipeCss": ":root{--background:#14332B;--surface:#1D4237;--surface-alt:#0F2822;--text:#F3EFE4;--muted:#9DBBA6;--accent:#C9A227;--on-accent:#14332B;--line:#9DBBA6;--danger:#E08A7A;--radius:14px;--font-body:'Instrument Sans','Segoe UI',sans-serif;--font-display:'Playfair Display',Georgia,serif;}html{background:var(--background);}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6;}h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;color:var(--text);text-wrap:balance;}p{text-wrap:pretty;}a{color:var(--accent);}a:hover{color:#E0BC45;}::selection{background:var(--accent);color:var(--on-accent);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:10px;font-weight:600;font-family:var(--font-body);transition:background .15s ease,transform .15s ease;}.ss-primary:hover{background:#B08D1E;}.ss-primary:active{background:#97781A;transform:translateY(1px);}.ss-primary[aria-disabled='true'],.ss-primary:disabled{background:#6E5C22;color:#CFC7AE;cursor:not-allowed;}.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--muted);border-radius:10px;font-family:var(--font-body);transition:background .15s ease,border-color .15s ease,color .15s ease;}.ss-secondary:hover{border-color:var(--accent);color:var(--accent);background:rgba(201,162,39,0.10);}.ss-secondary:active{background:rgba(201,162,39,0.20);}.ss-secondary[aria-pressed='true']{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}.ss-secondary:disabled{border-color:#4A6157;color:#7E948A;cursor:not-allowed;}.ss-drop{background:var(--surface-alt);border:2px dashed var(--muted);border-radius:12px;color:var(--text);transition:border-color .15s ease,background .15s ease;}.ss-drop:hover{border-color:var(--accent);}.ss-drop.dragover{border-style:solid;border-color:var(--accent);background:#12302A;}input,select,textarea{background:var(--surface-alt);color:var(--text);border:2px solid var(--muted);border-radius:10px;font-family:var(--font-body);transition:border-color .15s ease;}input:hover,select:hover,textarea:hover{border-color:var(--accent);}input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent);}input:disabled,select:disabled,textarea:disabled{border-color:#4A6157;color:#7E948A;cursor:not-allowed;}select{appearance:none;}details.ss-tool-more summary{color:var(--muted);cursor:pointer;transition:color .15s ease;}details.ss-tool-more summary:hover{color:var(--accent);}.frame-stage{background:var(--text);border:6px solid var(--accent);border-radius:4px;}.frame-stage .name-plate{font-family:var(--font-display);color:var(--on-accent);}.tool-status-error{color:var(--danger);}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "portrait-editor"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap"],
+  "ogImage": "/images/sample-dog.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Editor",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Photo Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI Pet Portrait Generator is an independent site run by its owner. Your photo is edited on your own device and never uploaded; the finishes are local photo effects, not redrawn images. Free to use and export."
+}
