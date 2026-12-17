@@ -50,7 +50,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .pet-skip:focus { transform: translateY(0); }
 
-.pet-header { background: var(--pet-green); color: var(--pet-white); }
+.pet-header-band, .pet-header { background: var(--pet-green); color: var(--pet-white); }
 .pet-header-inner {
   min-height: 76px;
   display: flex;

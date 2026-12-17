@@ -14,10 +14,11 @@ export function SiteHeader({ config }: ChromeProps) {
   const currentPath = usePathname();
   const strings = uiStringsFor(config.language);
   return (
-    <header className="pet-header">
+    <div className="pet-header-band ss-lines">
+    <header className="pet-header ss-feature">
       <SiteEvents />
       <a className="pet-skip" href="#main-content">{strings.skipLink}</a>
-      <div className="pet-header-inner ss-lines">
+      <div className="pet-header-inner">
         <Link className="pet-brand" href="/" aria-label={config.brandName}>
           <Image src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={34} height={34} priority />
           <span className="pet-brand-name">{config.brandName}</span>
@@ -47,6 +48,7 @@ export function SiteHeader({ config }: ChromeProps) {
         </details>
       </div>
     </header>
+    </div>
   );
 }
 

@@ -8,22 +8,22 @@
     {
       "id": "portrait-problem",
       "title": "Report a portrait problem",
-      "body": "Tell us your device and browser, what you were trying to do, and what happened instead. For an export problem, include the chosen aspect ratio and whether the downloaded file opened; describe the photo without sending it."
+      "body": "Tell us your device, browser and the last step that worked. If Export PNG failed, include the photo type, whether you picked Square or 4:5 and what happened when you opened the file. Describe your photo without sending it."
     },
     {
       "id": "suggestions",
       "title": "Suggest an improvement",
-      "body": "Say what you were making and what would have helped, such as a clearer way to distinguish a print preview from a saved file."
+      "body": "What were you making? A specific example, like trying to brush around a cat’s whiskers on a phone, helps us understand what would make editing easier."
     },
     {
       "id": "privacy-requests",
       "title": "Ask about privacy",
-      "body": "For an access, correction, or deletion request, describe the information you mean. The [Photo Privacy page](/privacy/) explains how the editor handles your work."
+      "body": "For access, correction or deletion, identify the message or information you mean. The [Privacy Policy](/privacy/) explains how we handle your details."
     },
     {
       "id": "outside-scope",
       "title": "Printing and delivery",
-      "body": "This site doesn’t handle print orders, shipping, or purchases made through another service."
+      "body": "For a question about a print order, delivery or refund, contact the shop that printed your portrait."
     }
   ],
   "schema": {
