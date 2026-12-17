@@ -1,54 +1,72 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+export const uiStrings = {
+  en: {
+    skipLink: "Skip to content",
+    menu: "Menu",
+    navigation: "Main navigation",
+    openEditor: "Open editor",
+    chooseFile: "Choose file",
+    choosePhoto: "Choose a pet photo",
+    photoLabel: "Dog or cat photo",
+    photoHint: "JPG, PNG or WebP · up to 15 MB",
+    dropHint: "or drop it here",
+    useSample: "Try a sample",
+    styleLabel: "Portrait style",
+    styles: { painted: "Classic painted", ink: "Ink", pastel: "Soft pastel" },
+    formatLabel: "Export format",
+    formats: { square: "Square · 2400 × 2400", portrait: "4:5 · 2400 × 3000" },
+    nameLabel: "Pet name",
+    namePlaceholder: "e.g. Mabel",
+    frameLabel: "Frame",
+    frames: { none: "No frame", classic: "Classic frame" },
+    moreOptions: "More options",
+    cropGroup: "Crop",
+    focusGroup: "Focus and background",
+    zoom: "Zoom",
+    panX: "Left / right",
+    panY: "Up / down",
+    focusX: "Focus left / right",
+    focusY: "Focus up / down",
+    radius: "Focus area",
+    sharp: "Face detail",
+    blur: "Background softness",
+    tone: "Background tone",
+    resetSettings: "Reset adjustments",
+    downloadPng: "Export PNG",
+    exportNeedPhoto: "Add a pet photo to export",
+    exporting: "Exporting PNG…",
+    working: "Rendering your portrait…",
+    loadedStatus: "Photo loaded. Pick a style, then export.",
+    readyStatus: "Portrait ready — adjust it or export the PNG.",
+    exportedStatus: "PNG saved. Your photo never left this device.",
+    privacyNote: "Your photo stays in your browser",
+    compare: "Compare original",
+    before: "Original",
+    after: "Portrait",
+    previewAria: "Live portrait preview. Click to move the focus point.",
+    idleNote: "Your portrait appears here after you add a photo.",
+    fileTypeError: "Choose a JPEG, PNG or WebP image.",
+    fileTooLarge: "That file is over 15 MB. Choose a smaller photo.",
+    imageDecode: "That image could not be read. Try another photo.",
+    sampleError: "The sample photo could not be loaded. Try your own photo.",
+    exportError: "The PNG could not be created. Try again.",
+    canvasError: "This browser could not draw the portrait. Try a current browser.",
+    faqTitle: "Pet portrait questions",
+    madeWith: "Made with ShipSite",
+    lastUpdated: "Last updated",
+    createPortrait: "Create a portrait",
+    contactEmail: "Your email",
+    contactMessage: "Your message",
+    contactSend: "Send message",
+    contactSending: "Sending…",
+    contactStored: "Thank you — your message was received. We reply when we can; there is no fixed reply time.",
+    contactError: "The message could not be sent. Please try again in a moment.",
+    invalidContact: "Enter a valid email and a message of at least 10 characters.",
+  },
+} as const;
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export type UiStrings = (typeof uiStrings)["en"];
+export type UiLanguage = keyof typeof uiStrings;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
-
-/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return uiStrings[(language as UiLanguage) in uiStrings ? (language as UiLanguage) : "en"];
 }

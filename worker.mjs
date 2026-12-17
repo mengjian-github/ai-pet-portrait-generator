@@ -202,6 +202,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const endpoint = new URL(request.url).pathname;
+    if (endpoint === "/api/_site/contact" || endpoint === "/api/_site/events") return sitePost(request, env, endpoint.endsWith("contact"));
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -247,3 +249,37 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+async function sitePost(request, env, contact) {
+  const answer = status => Response.json({ok: status === 200}, {status, headers: {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+  if (request.method !== 'POST') return answer(405);
+  const h = request.headers;
+  const visit = h.get('x-shipsite-qa-visit');
+  if (h.get('origin') && h.get('origin') !== new URL(request.url).origin) return answer(403);
+  if (contact && !/^application\/json\b/i.test(h.get('content-type') || '')) return answer(400);
+  if (+h.get('content-length') > 48000) return answer(400);
+  const data = await request.json().catch(() => null);
+  if (!data || typeof data !== 'object') return answer(400);
+  const stamp = new Date().toISOString();
+  const id = crypto.randomUUID();
+  try {
+    const limiter = contact ? env.CONTACT_RATE_LIMIT : env.EVENT_RATE_LIMIT;
+    if (!(await limiter.limit({key: visit || h.get('cf-connecting-ip') || 'local'})).success) return answer(429);
+    if (contact) {
+      const [name,email,message] = [data.name,data.email,data.message].map(x => typeof x === 'string' ? x.trim() : '');
+      if (!name || name.length > 120 || email.length > 320 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message || message.length > 5000) return answer(400);
+      await env.DB.prepare('INSERT INTO shipsite_contact_messages (id,path,payload,created_at) VALUES (?,?,?,?)').bind(id,'/contact/',JSON.stringify({name,email,message}),stamp).run();
+    } else {
+      const {name,path} = data;
+      if (typeof name !== 'string' || !/^[a-z][a-z0-9_]{1,39}$/.test(name) || ['purchase','refund','checkout_started'].includes(name) || typeof path !== 'string' || !/^\/[a-z0-9_/-]{0,128}$/i.test(path)) return answer(400);
+      const props = {};
+      for (const [key,value] of Object.entries(data.props || {})) {
+        if (!/^(retry|probe|utm_source|utm_medium|utm_campaign|utm_content|tool|operation|capability|reason|code|duration_ms|format|plan|tier|product|offer|moment|where|experiment|variant|placement|action|step|error|source|result|count|method)$/.test(key)) continue;
+        if (typeof value === 'boolean' || Number.isFinite(value) || (typeof value === 'string' && /^[a-z0-9 ._:/-]{1,80}$/i.test(value))) props[key] = value;
+      }
+      if (visit || h.get('x-shipsite-probe') === '1') props.probe = 1;
+      await env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)').bind('evt_'+id.replaceAll('-','').slice(0,16),name,path,JSON.stringify(props),stamp,'').run();
+    }
+    return answer(200);
+  } catch {return answer(500);}
+}

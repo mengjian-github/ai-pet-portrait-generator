@@ -1,47 +1,45 @@
 {
-  "title": "AI Pet Portrait Generator | Photo Privacy",
-  "description": "Find out where your pet photo is processed, what stays in the editor, and how to raise a privacy concern.",
-  "h1": "Photo Privacy",
-  "heroText": "AI Pet Portrait Generator is an independent site run by its owner. This page explains what happens to your photo and edits.",
+  "title": "Privacy Policy — AI Pet Portrait Generator",
+  "description": "Privacy Policy for AI Pet Portrait Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for AI Pet Portrait Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "photo-handling",
-      "title": "What stays on your device",
-      "body": "Your browser processes your photo, the name you enter, and your editing choices to make the portrait. The editor does not send them to the site or a remote image processor."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "session",
-      "title": "When you leave",
-      "body": "The editor does not keep your work after the session. Download the portrait before refreshing or closing the page; any file you save stays where you saved it until you remove it."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
     },
     {
-      "id": "measurement",
-      "title": "Site usage",
-      "body": "The site measures usage in aggregate without including photographs, pet names, or editing settings. See the [Cookie Policy](/cookies/) for how the site uses cookies."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
     },
     {
-      "id": "rights",
-      "title": "Privacy questions and requests",
-      "body": "Use the [contact form](/contact/) to ask about your information or request access, correction, or deletion. You can also return to the [portrait editor](/)."
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "AI Pet Portrait Generator",
-        "item": "https://aipetportraitgenerator.net/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Photo Privacy",
-        "item": "https://aipetportraitgenerator.net/privacy/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-17"
   }
 }

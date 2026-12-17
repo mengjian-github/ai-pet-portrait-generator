@@ -1,0 +1,74 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { SiteEvents } from "@/components/SiteEvents";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+type ChromeProps = { config: SiteConfig; currentPath?: string };
+
+export function SiteHeader({ config, currentPath = "/" }: ChromeProps) {
+  const strings = uiStringsFor(config.language);
+  return (
+    <header className="pet-header">
+      <SiteEvents />
+      <a className="pet-skip" href="#main-content">{strings.skipLink}</a>
+      <div className="pet-header-inner ss-lines">
+        <Link className="pet-brand" href="/" aria-label={config.brandName}>
+          <Image src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={34} height={34} priority />
+          <span className="pet-brand-name">{config.brandName}</span>
+        </Link>
+        <nav className="pet-nav" aria-label={strings.navigation}>
+          {config.nav.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <Link className="pet-header-action" href="/#editor">{strings.openEditor}</Link>
+        <details className="pet-menu">
+          <summary aria-label={strings.menu}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </summary>
+          <nav className="pet-menu-list" aria-label={strings.navigation}>
+            {config.nav.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+                {item.label}
+              </Link>
+            ))}
+            <Link href="/#editor">{strings.openEditor}</Link>
+          </nav>
+        </details>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter({ config }: ChromeProps) {
+  const strings = uiStringsFor(config.language);
+  return (
+    <footer className="pet-footer">
+      <div className="pet-footer-inner ss-lines">
+        <div className="pet-footer-groups">
+          {(config.footerGroups ?? []).map((group) => (
+            <nav key={group.title} className="pet-footer-group" aria-label={group.title}>
+              <h2>{group.title}</h2>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <p className="pet-footer-note">{config.footerNote}</p>
+        <div className="pet-footer-small">
+          <span>© {new Date().getFullYear()} {config.brandName}</span>
+          <a href="https://shipsite.ai" rel="noopener">{strings.madeWith}</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
