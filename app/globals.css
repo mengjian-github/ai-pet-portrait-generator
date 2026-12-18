@@ -463,3 +463,162 @@ h1, h2, h3 { text-wrap: balance; }
 .policy-facts { border-collapse: collapse; table-layout: fixed; inline-size: 100%; }
 .policy-facts :is(th, td) { text-align: left; vertical-align: top; padding: var(--space-s); border-top: 1px solid #80988f; }
 .pet-info .policy-facts th { color: var(--pet-ink); background: #edf1e9; }
+
+/* Upload first. Reveal the controls together with the editable portrait. */
+.pet-hero .ss-hero-intro {
+  grid-column: 1 / -1;
+  width: min(100% - 36px, 74ch);
+  justify-self: center;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: pretty;
+}
+.pet-editor .pet-workbench { max-width: 1100px; margin-inline: auto; overflow: clip; gap: clamp(20px, 3vw, 40px); }
+.pet-editor .pet-input-col { gap: 14px; }
+.pet-editor .pet-dropzone { padding: 0; min-height: 0; }
+.pet-dropzone.ss-is-dragging { border-color: var(--pet-brass-dark); background: #eee4cd; }
+.pet-file-label {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  cursor: pointer;
+}
+.pet-file-label .pet-upload-icon {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--pet-green);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pet-file-copy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.pet-file-copy strong { font-size: clamp(21px, 2.25vw, 30px); letter-spacing: -.02em; }
+.pet-file-copy > span, .pet-privacy, .pet-status, .pet-caption, .pet-refine p {
+  color: var(--pet-muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.pet-editor .pet-file-input { width: 1px; height: 1px; min-height: 0; border: 0; padding: 0; }
+.pet-editor .pet-sample { min-height: 44px; align-self: center; font-size: 16px; }
+.pet-editor :is(.pet-privacy, .pet-status) { margin: 0; text-align: center; }
+.pet-editor .pet-status:empty, .pet-editor .pet-stage-col:empty { display: none; }
+.pet-editor .pet-error { font-size: 16px; line-height: 1.4; }
+
+.pet-editor:not(:has(.pet-result)) .pet-workbench {
+  max-width: 984px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: clamp(12px, 2vw, 24px);
+}
+.pet-editor:not(:has(.pet-result)) .pet-input-col { gap: 8px; }
+.pet-editor:not(:has(.pet-result)) .pet-file-label { min-height: clamp(264px, 37vh, 355px); align-content: center; }
+.pet-editor:not(:has(.pet-result)) .pet-choose { width: min(232px, 100%); min-height: 56px; }
+.pet-editor:not(:has(.pet-result)) :is(.pet-settings, .pet-more, .pet-export) { display: none; }
+
+.pet-editor:has(.pet-result) .pet-file-label { grid-template-columns: minmax(0, 1fr) auto; padding: 14px; gap: 12px; }
+.pet-editor:has(.pet-result) .pet-upload-icon { display: none; }
+.pet-editor:has(.pet-result) .pet-file-copy { width: 100%; text-align: left; }
+.pet-editor:has(.pet-result) .pet-file-copy strong { font-size: 16px; }
+.pet-editor:has(.pet-result) .pet-choose { min-width: 112px; padding: 8px 14px; font-size: 16px; }
+.pet-settings, .pet-range-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; }
+.pet-settings .ss-field, .pet-range { display: grid; min-width: 0; gap: 6px; }
+.pet-editor .ss-label, .pet-group-label { font-size: 15px; line-height: 1.35; font-weight: 650; color: var(--pet-ink); }
+.pet-settings .ss-field :is(input, select) {
+  appearance: auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  color-scheme: light;
+  background: white;
+  border: 1px solid #71877e;
+  border-radius: 9px;
+  color: var(--pet-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.pet-settings input::placeholder { color: #62716e; }
+.pet-settings :is(input, select):hover { border-color: var(--pet-green); }
+.pet-editor :is(.ss-field input, .ss-field select, button, summary, input[type=range]):focus-visible {
+  outline: 3px solid var(--pet-brass-dark);
+  outline-offset: 3px;
+}
+.pet-more { border-radius: 10px; background: var(--pet-soft); padding: 0 14px; min-width: 0; }
+.pet-more summary { min-height: 46px; padding: 10px 0; font-size: 16px; font-weight: 650; }
+.pet-more-body, .pet-refine { display: grid; gap: 12px; min-width: 0; }
+.pet-more-body { padding: 6px 0 14px; }
+.pet-refine p, .pet-group-label { margin: 0; }
+.pet-group-label { border-top: 1px solid #bac5bc; padding-top: 14px; }
+.pet-refine .brush-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pet-more button { min-height: 44px; padding: 8px 12px; background: var(--pet-white); border: 1px solid #71877e; border-radius: 8px; font-size: 15px; }
+.pet-more button:disabled { color: var(--pet-muted); opacity: .72; }
+.pet-more button[aria-pressed=true] { background: var(--pet-green); color: var(--pet-white); }
+.pet-range .ss-label { display: flex; flex-wrap: wrap; gap: 4px; justify-content: space-between; }
+.pet-range output { font-weight: 400; color: var(--pet-muted); font-variant-numeric: tabular-nums; }
+.pet-editor .pet-range input[type=range] { min-width: 0; width: 100%; min-height: 32px; accent-color: var(--pet-green); appearance: auto; padding: 0; }
+.pet-editor .pet-export { width: 100%; min-height: 52px; }
+.pet-working { width: 100%; }
+.pet-working .pet-progress > span { display: block; height: 100%; background: var(--pet-green); }
+.pet-editor .pet-stage-col { gap: 8px; }
+.pet-editor .pet-result { gap: 10px; }
+.pet-mat { position: relative; max-width: 100%; }
+.pet-editor .pet-preview { display: block; width: auto; max-width: 100%; height: auto; max-height: clamp(340px, 50vh, 500px); border-radius: 8px; }
+.pet-preview-label { position: absolute; top: 8px; left: 8px; padding: 4px 10px; border-radius: 6px; color: var(--pet-white); background: #082923df; pointer-events: none; font-size: 13px; }
+.pet-caption { text-align: center; }
+.pet-caption small { font-size: 13px; }
+.pet-editor .pet-compare { font-size: 15px; }
+@media (min-width: 901px) {
+  .pet-editor .pet-workbench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pet-editor .pet-stage-col { position: sticky; top: 16px; align-self: start; }
+}
+@media (max-width: 1000px) {
+  .pet-settings, .pet-range-grid { gap: 12px; }
+  .pet-settings .ss-field :is(input, select) { padding-inline: 6px; }
+}
+@media (max-width: 900px) {
+  .pet-editor .pet-workbench { max-width: 640px; }
+  .pet-editor .pet-stage-col { grid-row: 1; }
+  .pet-editor .pet-preview { max-height: min(340px, 36svh); }
+}
+@media (max-width: 540px) {
+  .pet-editor .pet-input-col { gap: 12px; }
+  .pet-editor:not(:has(.pet-result)) .pet-file-label { min-height: 240px; padding: 18px 12px; gap: 14px; }
+  .pet-editor:not(:has(.pet-result)) .pet-choose { min-height: 50px; width: min(196px, 100%); }
+  .pet-editor .pet-upload-icon { width: 38px; height: 38px; }
+  .pet-editor:has(.pet-result) .pet-file-label { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .pet-editor:has(.pet-result) .pet-file-copy { text-align: center; }
+  .pet-settings, .pet-range-grid { grid-template-columns: minmax(0, 1fr); }
+  .pet-settings .ss-field :is(input, select) { padding-inline: 10px; }
+  .pet-editor .pet-result { gap: 8px; }
+  .pet-editor .pet-compare { min-height: 44px; padding: 7px 14px; }
+  .pet-editor .pet-range input[type=range] { min-height: 44px; }
+}
+
+/* Leave the brand and navigation together. Group the editor and optional account action on the right. */
+.pet-header-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 18px; }
+.pet-editor .pet-privacy, .pet-editor .pet-status { margin-inline: auto; }
+.pet-editor .pet-status { max-width: 52ch; }
+.pet-editor .pet-file-label { text-align: center; }
+@media (max-width: 720px) {
+  .pet-header-inner { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; }
+  .pet-brand, .pet-brand-name { min-inline-size: 0; }
+  .pet-brand-name { overflow-wrap: anywhere; }
+}
+@media (max-width: 440px) {
+  .pet-header-inner { display: flex; flex-wrap: wrap; row-gap: 6px; align-content: center; padding-block: 8px; }
+  .pet-header-inner .pet-brand { flex: 1 0 calc(100% - 158px); }
+  .pet-header-inner .pet-menu { margin-left: 0; }
+}
