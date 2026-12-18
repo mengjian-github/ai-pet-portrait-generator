@@ -1,4 +1,5 @@
 "use client";
+import { saveLoginDraft, takeLoginDraft } from "@/lib/login-draft";
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 
@@ -35,6 +36,35 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
   const sampleBusy = useRef(false);
 
   const [selection, select] = useState<Selection>({base:null,strokes:[]});
+  const savingLogin = useRef(false);
+  const [loginNote, setLoginNote] = useState("");
+  useEffect(() => {
+    void takeLoginDraft().then(draft => {
+      if (!draft) return;
+      setPhoto(draft.photo);
+      setSettings(draft.settings);
+      select(draft.selection); if (draft.photo) setFileName(strings.choosePhoto);
+    }).catch(() => setLoginNote(strings.restoreFailed));
+  }, [strings]);
+  useEffect(() => {
+    function guard(event: MouseEvent) {
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-shipsite-google-login]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (savingLogin.current) return;
+      if (state === 'working') {setLoginNote(strings.waitLogin); return;}
+      savingLogin.current = true;
+      link.setAttribute('aria-busy','true');
+      void saveLoginDraft(photo, settings, selection).then(() => window.location.assign(link.href)).catch(() => {
+        savingLogin.current = false;
+        link.removeAttribute('aria-busy');
+        setLoginNote(strings.saveFailed);
+      });
+    }
+    document.addEventListener('click',guard,true);
+    return () => document.removeEventListener('click',guard,true);
+  }, [photo, settings, selection, strings, state]);
+
   const [finding, setFinding] = useState(false);
   const [brush, setBrush] = useState<'add'|'erase'|null>(null);
   const [size, setSize] = useState(8);
@@ -264,6 +294,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       data-tool="portrait-editor"
       data-preview-live
     >
+      {loginNote && <p role="alert" className="pet-error">{loginNote}</p>}
       <div className="pet-workbench">
         <div className="pet-input-col">
           <div

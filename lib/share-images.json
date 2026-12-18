@@ -1,8 +1,8 @@
 {
   "/images/sample-dog.jpg": {
-    "src": "/images/derived/share/sample-dog.654a8b0b.1200x630.jpg",
+    "src": "/images/derived/share/sample-dog.755b78dd.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "654a8b0b225f319093c236c5c7186b1ae4229e495580dabd8de8a5d4bc451d96"
+    "sha": "755b78ddbf65005368c47d5c89b3c1f29c2337b2b47f9f3e2dc7a92e0bd8b7f3"
   }
 }

@@ -91,3 +91,9 @@ simple = { limit = 3, period = 60 }
 name = "EVENT_RATE_LIMIT"
 namespace_id = "539973"
 simple = { limit = 180, period = 60 }
+
+[env.preview.triggers]
+crons = ["15 * * * *"]
+
+[env.production.triggers]
+crons = ["15 * * * *"]

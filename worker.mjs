@@ -1,3 +1,4 @@
+import { auth, clean } from "./backend/auth.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -197,12 +198,14 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 export default {
+  scheduled(_event, env, ctx) { ctx.waitUntil(clean(env.DB)); },
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const endpoint = new URL(request.url).pathname;
+    if (endpoint.startsWith("/api/auth/")) return auth(request, env);
     if (endpoint === "/api/_site/contact" || endpoint === "/api/_site/events") return sitePost(request, env, endpoint.endsWith("contact"));
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);

@@ -1,10 +1,15 @@
 {
-  "title": "AI Pet Portrait Generator | Cookie Policy",
-  "description": "Learn what sign-in cookies do, how signing out affects your session, and how to manage site data in your browser.",
+  "title": "Cookie Policy — AI Pet Portrait Generator",
+  "description": "Cookie Policy for AI Pet Portrait Generator: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "AI Pet Portrait Generator is an independent site run by its owner.",
+  "heroText": "This page states the cookie policy for AI Pet Portrait Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
     {
       "id": "sign-in-cookies",
       "title": "Sign-in cookies",
@@ -24,12 +29,17 @@
       "id": "related-information",
       "title": "Account data and questions",
       "body": "Read the [privacy policy](/privacy/) for details on account information. If you have a question about this site's cookies, write through the [contact form](/contact/)."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://aipetportraitgenerator.net/cookies/",
-    "name": "Cookie Policy"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-18"
   }
 }

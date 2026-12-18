@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SiteEvents } from "@/components/SiteEvents";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -30,7 +31,7 @@ export function SiteHeader({ config }: ChromeProps) {
             </Link>
           ))}
         </nav>
-        <Link className="pet-header-action" href="/#editor">{strings.openEditor}</Link>
+        <div className="pet-header-action"><AccountArea pricingHref="" /></div>
         <details className="pet-menu">
           <summary aria-label={strings.menu}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
@@ -43,7 +44,7 @@ export function SiteHeader({ config }: ChromeProps) {
                 {item.label}
               </Link>
             ))}
-            <Link href="/#editor">{strings.openEditor}</Link>
+            <AccountArea pricingHref="" layout="list" />
           </nav>
         </details>
       </div>
