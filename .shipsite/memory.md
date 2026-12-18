@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-18 · 仅应用所附样式，首页居中突出上传，并修复图标、说明和页头对齐；选图后呈现预览与完整编辑选项，窄屏先显示画布，同时保留最新可选登录、匿名编辑与本地导出，不修改交互逻辑、数据、支付或文案，并等待人工验收。 — owner's words: "仅应用所附样式，首页居中突出上传，修复图标、说明和页头对齐。选图后呈现预览与完整编辑选项，窄屏先显示画布。保留最新可选登录、匿名编辑与本地导出，不修改交互逻辑、数据、支付或文案，等待人工验收。" — why: 这是针对 AI Pet Portrait Generator 当前样式与布局的具体改动要求。 (from owner)
 
 ## Never do
 _(none yet)_
