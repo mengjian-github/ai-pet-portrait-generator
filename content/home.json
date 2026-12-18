@@ -67,6 +67,24 @@
     {
       "id": "composition",
       "title": "Compose around the face",
+      "cropTitle": "One cat, two crops",
+      "intro": "Compare original shows the same photo at the same zoom and position. Only the format changes.",
+      "crops": [
+        {
+          "format": "square",
+          "title": "Square · 1:1",
+          "alt": "White kitten in a square crop, with one ear tip just below the top edge.",
+          "body": "The whiskers have room on both sides, but the higher ear nearly touches the top. Check that tip before zooming in."
+        },
+        {
+          "format": "portrait",
+          "title": "Portrait · 4:5",
+          "alt": "The same kitten with more space above the ears and less beside the whiskers.",
+          "body": "Both ear tips have more space above them. Follow the longest whiskers to the sides before shifting the crop."
+        }
+      ],
+      "credit": "[Cat photo on Pexels](https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg) · [Pexels license](https://www.pexels.com/license/)",
+      "action": "Try both crops with your photo",
       "body": "A centered crop works well for a pet looking straight at you. For a head turned to one side, leave a little more space in the direction of the gaze.",
       "steps": [
         {

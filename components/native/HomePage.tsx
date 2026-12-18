@@ -10,6 +10,8 @@ type HomeSection = {
   title: string;
   body: string;
   gallery?: string;
+  cropTitle?: string;
+  crops?: { format: string; title: string; alt: string; body: string }[];
   intro?: string;
   credit?: string;
   detail?: string;
@@ -55,6 +57,22 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   <p>{inline(section.action)}</p>
                 </>
               ) : section.items?.length ? <Points items={section.items.map(({ title, body }) => ({ title, text: body }))} /> : null}
+              {section.crops && (
+                <>
+                  <h3>{section.cropTitle}</h3>
+                  <p>{section.intro}</p>
+                  <div className="ss-repel" data-nowrap="true">
+                    {section.crops.map(({ format, title, alt, body }) => (
+                      <figure key={format} className="ss-flow">
+                        <img loading="lazy" src={`/images/cat-${format}.webp`} alt={alt} width="600" />
+                        <figcaption><strong>{title}</strong><p>{body}</p></figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <p><a href="#portrait-workspace">{section.action}</a></p>
+                  <p>{inline(section.credit)}</p>
+                </>
+              )}
               {section.steps?.length ? <Points ordered items={section.steps.map(({ title, body }) => ({ title, text: body }))} /> : null}
             </Section>
           ))}

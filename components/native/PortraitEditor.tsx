@@ -259,6 +259,10 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
   return (
     <div
       className="pet-editor"
+      id="portrait-workspace"
+      tabIndex={-1}
+      role="group"
+      aria-labelledby="editor-title"
       data-capability="portrait-editor"
     data-operation="tool-spec"
       data-preserve-edit={photo || state !== "idle" || settingsChanged ? "true" : undefined}
