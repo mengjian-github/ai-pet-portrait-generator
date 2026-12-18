@@ -1,4 +1,4 @@
-import { Cards, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
+import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import PortraitEditor from "@/components/native/PortraitEditor";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -42,17 +42,16 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 <>
                   <h3>{section.gallery}</h3>
                   <p>{section.intro}</p>
-                  <Cards>
+                  <div className="ss-set"><div className="ss-cards" data-columns="4">
                     {section.items?.map(({ image, title, body }) => (
                       <figure key={image}>
                         <img loading="lazy" src={`/images/dog-${image}.webp`} alt={`Black and white dog, same square crop: ${title}`} width="600" height="600" />
                         <figcaption><strong>{title}</strong><p>{body}</p></figcaption>
                       </figure>
                     ))}
-                  </Cards>
+                  </div></div>
                   <p>{inline(section.credit)}</p>
-                  <h3>{section.detail}</h3>
-                  <p>{section.check}</p>
+                  <Faq items={[{ question: section.detail, answer: section.check }]} />
                   <p>{inline(section.action)}</p>
                 </>
               ) : section.items?.length ? <Points items={section.items.map(({ title, body }) => ({ title, text: body }))} /> : null}
