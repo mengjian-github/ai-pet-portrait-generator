@@ -1,25 +1,35 @@
 {
-  "title": "Cookie Policy — AI Pet Portrait Generator",
-  "description": "Cookie Policy for AI Pet Portrait Generator: data practices, commitments, and how to reach the operator.",
+  "title": "AI Pet Portrait Generator | Cookie Policy",
+  "description": "Learn what sign-in cookies do, how signing out affects your session, and how to manage site data in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AI Pet Portrait Generator. Practices change only after this page is updated.",
+  "heroText": "AI Pet Portrait Generator is an independent site run by its owner.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. You can choose a photo and export a PNG in the [pet portrait editor](/) without signing in. If we introduce analytics or advertising cookies, we will update this policy first and ask for consent before using them. The live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device. We don’t link one action to another or to you. Browsers sending Do Not Track or Global Privacy Control are not counted."
+      "id": "sign-in-cookies",
+      "title": "Sign-in cookies",
+      "body": "Where Google sign-in is available, this site uses cookies to complete sign-in and maintain your session. Google may use its own cookies on its sign-in page."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "AI Pet Portrait Generator is an independent site. The companies behind the browsers and products mentioned here do not operate, sponsor or endorse it. All trademarks belong to their respective owners. For questions about browser data, [contact the operator](/contact/)."
+      "id": "session-controls",
+      "title": "Manage your session",
+      "body": "Sign out on this site to end your session here without signing out of Google. Blocking cookies may prevent sign-in from working, but you can still use the [portrait editor](/) without an account."
+    },
+    {
+      "id": "browser-data",
+      "title": "Clear browser data",
+      "body": "Use your browser settings to remove stored data for this site. Save your portrait first, since clearing site data can remove unsaved work stored by your browser."
+    },
+    {
+      "id": "related-information",
+      "title": "Account data and questions",
+      "body": "Read the [privacy policy](/privacy/) for details on account information. If you have a question about this site's cookies, write through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-17"
+    "url": "https://aipetportraitgenerator.net/cookies/",
+    "name": "Cookie Policy"
   }
 }

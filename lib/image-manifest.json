@@ -1,18 +1,1 @@
-{
-  "/images/sample-dog.jpg": {
-    "width": 867,
-    "height": 1300,
-    "variants": [
-      {
-        "src": "/images/derived/sample-dog.w480.avif",
-        "width": 480,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/sample-dog.w480.webp",
-        "width": 480,
-        "format": "webp"
-      }
-    ]
-  }
-}
+{}

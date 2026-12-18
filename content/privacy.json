@@ -1,45 +1,72 @@
 {
-  "title": "Privacy Policy — AI Pet Portrait Generator",
-  "description": "Privacy Policy for AI Pet Portrait Generator: data practices, commitments, and how to reach the operator.",
+  "title": "AI Pet Portrait Generator | Privacy Policy",
+  "description": "See what stays on your device and what AI Pet Portrait Generator handles for optional Google sign-in, site sessions, and support.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for AI Pet Portrait Generator. Practices change only after this page is updated.",
+  "heroText": "AI Pet Portrait Generator is an independent site run by its owner.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "The editor uses the photo, pet name and settings you supply to make the portrait you request. The legal basis is performance of that service. If you send a support request, the operator receives the name, reply address and message you submit so they can investigate and respond."
+      "id": "portraits",
+      "title": "Photos and drafts",
+      "body": "Your browser processes your photo, pet name and settings to provide the portrait service you request. Signing in does not send this material to the site or Google.",
+      "items": [
+        {
+          "title": "Editor data",
+          "body": "The working edit stays in your browser. During sign-in, the browser keeps the draft locally so you can return to it; this is not a cloud backup."
+        },
+        {
+          "title": "Files you save",
+          "body": "A downloaded portrait is a separate file on your device and stays there until you remove it."
+        }
+      ]
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Your browser processes the photo and draws the portrait. No server receives your picture or editing choices. The contact form is separate: Cloudflare hosts the site and stores form submissions for the operator."
+      "id": "sign-in",
+      "title": "Optional Google sign-in",
+      "body": "If Google sign-in is available and you choose it, Google handles authentication and shares your account identifier, email address and basic profile with the site to establish your session.",
+      "items": [
+        {
+          "title": "Permissions",
+          "body": "The site requests only openid, email and profile. It does not request access to Google Photos or Drive."
+        },
+        {
+          "title": "Site session",
+          "body": "A necessary session cookie keeps you signed in on this site. Signing out ends the site session without signing you out of Google or clearing your portrait edit."
+        }
+      ]
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "The editor holds your working photo in memory only for the current edit. Replacing the photo or closing the tab ends that session. A PNG you save stays on your device until you remove it. Contact messages remain in the support database until deleted by the operator."
+      "id": "support",
+      "title": "Support messages",
+      "body": "Cloudflare hosts the site and stores the name, reply address and message you submit through the contact form so the owner can respond. Support messages are kept until the owner deletes them."
     },
     {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You can [contact the operator](/contact/) to ask what information relates to you or request a correction or deletion. Include the reply address you used for your original message, not your photo. The operator responds within a reasonable time."
+      "id": "measurement",
+      "title": "Aggregate counts",
+      "body": "The site counts page views, clicks and task outcomes in aggregate without file names, file contents or visitor identifiers. These counts use no cookies or device storage and exclude browsers that send Do Not Track or Global Privacy Control."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This independent site is not affiliated with, sponsored by or endorsed by the companies whose products it mentions. All trademarks belong to their respective owners."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "The live site counts page views, clicks and task outcomes in aggregate, never file names or contents. These counts use no cookies, device storage or visitor or session identifiers. They are not linked to you or to one another. Browsers that send Do Not Track or Global Privacy Control are excluded."
+      "id": "rights",
+      "title": "Your privacy requests",
+      "body": "Use the [contact form](/contact/) to ask about access, correction or deletion of personal information. Identify the account or message you mean without including your pet photo."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-17"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "AI Pet Portrait Generator",
+        "item": "https://aipetportraitgenerator.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy Policy",
+        "item": "https://aipetportraitgenerator.net/privacy/"
+      }
+    ]
   }
 }

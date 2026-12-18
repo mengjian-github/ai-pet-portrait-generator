@@ -1,29 +1,34 @@
 {
   "title": "AI Pet Portrait Generator | Terms of Use",
-  "description": "Terms for using the free pet portrait editor, including photo permissions, sharing portraits and checking files before printing.",
+  "description": "Read the terms for using pet photos, keeping your exports, and choosing whether to sign in.",
   "h1": "Terms of Use",
-  "heroText": "AI Pet Portrait Generator is an independent site run by its owner. These terms cover which photos you may edit and what to check before sharing or printing a portrait.",
+  "heroText": "AI Pet Portrait Generator is an independent site run by its owner.",
   "ctas": [],
   "sections": [
     {
       "id": "photo-permission",
-      "title": "Permission to edit photos",
-      "body": "Only use the [free dog and cat photo editor](/) with photos you own or have permission to edit. If a photographer took the picture, ask whether you may also print the portrait, give copies away or share it online."
+      "title": "Photos you can use",
+      "body": "Use a photo you took or have permission to edit. Before sharing a cat portrait with a pet name or other identifying detail, check that you have permission to share that detail too."
     },
     {
-      "id": "sharing-portraits",
-      "title": "Sharing your portrait",
-      "body": "Applying a style or exporting a PNG does not transfer ownership of the original or give you additional rights to publish it. Before posting a portrait, check for personal details such as a phone number on a collar tag. Leave Pet name blank if you prefer to share just the picture."
+      "id": "saving-your-work",
+      "title": "Save your own copy",
+      "body": "For a gift or memorial print, save a high-resolution PNG from the [portrait editor](/) before leaving. Check that the square or 4:5 crop keeps the fur markings you want and confirm the size with your print shop before ordering."
     },
     {
-      "id": "printing-portraits",
-      "title": "Before you order a print",
-      "body": "Review the downloaded PNG before placing an order. Check the spelling of the name, the outline of the ears and any markings you want to preserve. Match the square or 4:5 crop to your printer’s preview, allowing for the part a mat will cover."
-    },
-    {
-      "id": "questions-about-terms",
-      "title": "Questions about these terms",
-      "body": "Use the [contact form](/contact/) to describe how you intend to use the finished portrait. You don’t need to send a photo. The [Privacy Policy](/privacy/) explains what happens to your edits and your message."
+      "id": "optional-sign-in",
+      "title": "Optional Google sign-in",
+      "body": "Editing, previewing, and exporting are free and do not require an account. Your photo and edits stay on your device even if you choose to sign in with Google.",
+      "items": [
+        {
+          "title": "Account information",
+          "body": "See the [privacy policy](/privacy/) for what happens to account information if you sign in."
+        },
+        {
+          "title": "Report a problem",
+          "body": "Use the [contact form](/contact/) to report a rights concern or a problem with the editor. Describe the issue without including passwords or sign-in codes."
+        }
+      ]
     }
   ],
   "schema": {
