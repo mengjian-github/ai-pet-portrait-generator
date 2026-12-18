@@ -1,4 +1,4 @@
-import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
+import { Cards, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import PortraitEditor from "@/components/native/PortraitEditor";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -9,7 +9,13 @@ type HomeSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  gallery?: string;
+  intro?: string;
+  credit?: string;
+  detail?: string;
+  check?: string;
+  action?: string;
+  items?: { image?: string; title: string; body: string }[];
   steps?: { title: string; body: string }[];
 };
 
@@ -32,7 +38,24 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         <div className="pet-home-content ss-lines">
           {body.map((section) => (
             <Section className="ss-full" key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
-              {section.items?.length ? <Points items={section.items.map(({ title, body }) => ({ title, text: body }))} /> : null}
+              {section.gallery ? (
+                <>
+                  <h3>{section.gallery}</h3>
+                  <p>{section.intro}</p>
+                  <Cards>
+                    {section.items?.map(({ image, title, body }) => (
+                      <figure key={image}>
+                        <img loading="lazy" src={`/images/dog-${image}.webp`} alt={`Black and white dog, same square crop: ${title}`} width="600" height="600" />
+                        <figcaption><strong>{title}</strong><p>{body}</p></figcaption>
+                      </figure>
+                    ))}
+                  </Cards>
+                  <p>{inline(section.credit)}</p>
+                  <h3>{section.detail}</h3>
+                  <p>{section.check}</p>
+                  <p>{inline(section.action)}</p>
+                </>
+              ) : section.items?.length ? <Points items={section.items.map(({ title, body }) => ({ title, text: body }))} /> : null}
               {section.steps?.length ? <Points ordered items={section.steps.map(({ title, body }) => ({ title, text: body }))} /> : null}
             </Section>
           ))}

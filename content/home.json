@@ -34,21 +34,35 @@
     {
       "id": "styles-and-edits",
       "title": "Which portrait style suits your pet?",
-      "body": "Keep the crop still and switch Portrait style to judge the difference on the same face. Look at one familiar feature each time, such as the curls above your dog’s eyes or the stripes beside your cat’s nose.",
+      "body": "For a multicolored coat, start with Classic painted. Try Ink for a cat portrait with bold stripes, or Soft pastel for a gentler memorial print.",
       "items": [
         {
+          "image": "original",
+          "title": "Original photo",
+          "body": "A narrow white stripe runs between the dark patches around the eyes and widens above the nose."
+        },
+        {
+          "image": "painted",
           "title": "Classic painted",
-          "body": "Start here for a coat with several colors. Look for the broad shapes first, then check that the smaller patches around the muzzle still stand out."
+          "body": "The classic painting finish keeps the eye patches dark and the white fur around the nose bright."
         },
         {
+          "image": "ink",
           "title": "Ink",
-          "body": "Try Ink for a strong outline or striking markings. Check the lighter side of the face against the background, especially on a white cat with fine whiskers."
+          "body": "Fine ink lines trace the edges of the white stripe and pick out individual tufts beside the nose."
         },
         {
+          "image": "pastel",
           "title": "Soft pastel",
-          "body": "For a gentler finish, try Soft pastel. If the pale tones make a cream coat blend into the wall, open More options and change Background tone."
+          "body": "The dark fur around the eyes looks lighter, but the nose still stands out against the pale muzzle."
         }
-      ]
+      ],
+      "gallery": "One photo, three finishes",
+      "intro": "Choose Try a sample in the AI dog portrait generator to see this dog before and after editing. We kept the same square crop in AI Pet Portrait Generator and changed only Portrait style.",
+      "credit": "Photo: [Orlando Allo via Pexels](https://www.pexels.com/photo/close-up-photo-of-black-and-whitd-dog-3658120/) · [Pexels license](https://www.pexels.com/license/)",
+      "detail": "What to look for around the eyes and muzzle",
+      "check": "Follow the stripe from the inside corners of the eyes to the nose. Can you still see where it flares out? On your pet, compare a small patch or a whisker with the original. If a cream coat blends into the wall, change Background tone under More options.",
+      "action": "[Return to the editor](#editor) to adjust the crop, switch styles and export a high-resolution PNG."
     },
     {
       "id": "composition",
