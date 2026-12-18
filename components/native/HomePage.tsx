@@ -1,4 +1,4 @@
-import { Faq, HeroTool, Section, inline } from "@/components/Layout";
+import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import PortraitEditor from "@/components/native/PortraitEditor";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -31,30 +31,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
 
         <div className="pet-home-content ss-lines">
           {body.map((section) => (
-            <Section key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
-              {section.items?.length ? (
-                <ul className="pet-points">
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}</strong>
-                      <p>{inline(item.body)}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {section.steps?.length ? (
-                <ol className="pet-steps">
-                  {section.steps.map((step, index) => (
-                    <li key={step.title}>
-                      <span className="pet-step-number" aria-hidden="true">{index + 1}</span>
-                      <div>
-                        <strong>{step.title}</strong>
-                        <p>{inline(step.body)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
+            <Section className="ss-full" key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
+              {section.items?.length ? <Points items={section.items.map(({ title, body }) => ({ title, text: body }))} /> : null}
+              {section.steps?.length ? <Points ordered items={section.steps.map(({ title, body }) => ({ title, text: body }))} /> : null}
             </Section>
           ))}
 
