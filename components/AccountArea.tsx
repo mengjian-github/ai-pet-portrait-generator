@@ -104,7 +104,9 @@ export function useAccount(): Account {
     if (current.status === "loading") void refreshAccount();
     const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
     window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
+    const sync = () => { void refreshAccount(); };
+    window.addEventListener("focus", sync);
+    return () => { window.removeEventListener("focus", sync); window.removeEventListener("pageshow", restored); };
   }, []);
   return account;
 }
@@ -194,7 +196,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a target="_blank" rel="noopener" title="Sign in with Google in a new tab, then return here to continue editing" href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );
@@ -207,7 +209,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
-        : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+        : pricingHref && plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

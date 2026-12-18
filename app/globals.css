@@ -168,6 +168,9 @@ h1, h2, h3 { text-wrap: balance; }
   opacity: 0;
   overflow: hidden;
 }
+.pet-file-label { display: grid; justify-items: center; gap: 14px; cursor: pointer; }
+.pet-file-copy { display: grid; gap: 6px; }
+.pet-file-copy span { color: var(--pet-muted); font-size: 14px; }
 .pet-choose {
   min-height: 44px;
   min-width: 160px;
@@ -298,6 +301,8 @@ h1, h2, h3 { text-wrap: balance; }
 .pet-secondary:disabled { border-color: #93a198; color: #64736b; cursor: not-allowed; }
 
 .pet-stage-col { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.pet-workbench:not(:has(.pet-result)):not(:has(.pet-working)) { grid-template-columns: minmax(0, 1fr); }
+.pet-workbench:not(:has(.pet-result)):not(:has(.pet-working)) .pet-stage-col { display: none; }
 .pet-idle-note { margin: 0; max-width: 38ch; color: var(--pet-muted); text-align: center; }
 .pet-progress-wrap { width: min(100%, 440px); display: grid; gap: 8px; }
 .pet-progress { width: 100%; height: 12px; appearance: none; border: 0; border-radius: 6px; overflow: hidden; background: #dfe5dc; }
@@ -407,7 +412,9 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 @media (max-width: 390px) {
-  .pet-brand-name { font-size: 14px; letter-spacing: -0.025em; }
+  .pet-header-inner { gap: 12px; }
+  .pet-brand { min-inline-size: 0; }
+  .pet-brand-name { font-size: 14px; letter-spacing: -0.025em; white-space: normal; min-inline-size: 0; }
   .pet-brand { gap: 7px; }
   .pet-brand img { width: 30px; height: 30px; }
   .pet-field-grid { grid-template-columns: 1fr 1fr; gap: 10px; }

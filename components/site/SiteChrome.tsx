@@ -1,5 +1,6 @@
 "use client";
 
+import { AccountArea } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,6 +32,7 @@ export function SiteHeader({ config }: ChromeProps) {
           ))}
         </nav>
         <Link className="pet-header-action" href="/#editor">{strings.openEditor}</Link>
+        <AccountArea pricingHref="" />
         <details className="pet-menu">
           <summary aria-label={strings.menu}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">

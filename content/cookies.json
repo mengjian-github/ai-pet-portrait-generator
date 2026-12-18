@@ -8,7 +8,7 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. You can choose a photo and export a PNG in the [pet portrait editor](/) without signing in. If we introduce analytics or advertising cookies, we will update this policy first and ask for consent before using them. The live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device. We don’t link one action to another or to you. Browsers sending Do Not Track or Global Privacy Control are not counted."
+      "body": "This site uses no non-essential cookies, so no consent banner is required. You can choose a photo and export a PNG in the [pet portrait editor](/) without signing in. Optional Google sign-in uses essential cookies: a security check for up to ten minutes and a session cookie and sign-in indicator for up to 30 days or until sign-out.\n\nIf we introduce analytics or advertising cookies, we will update this policy first and ask for consent before using them. The live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device. We don’t link one action to another or to you. Browsers sending Do Not Track or Global Privacy Control are not counted."
     },
     {
       "id": "non-affiliation",

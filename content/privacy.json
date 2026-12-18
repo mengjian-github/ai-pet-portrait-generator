@@ -33,7 +33,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "The live site counts page views, clicks and task outcomes in aggregate, never file names or contents. These counts use no cookies, device storage or visitor or session identifiers. They are not linked to you or to one another. Browsers that send Do Not Track or Global Privacy Control are excluded."
+      "body": "Google sign-in is optional. Google receives your sign-in request and shares your account ID, email and basic profile. We store your Google ID, email and name for your account, plus a hashed session identifier and expiration for login. Photos and edits stay in the original tab. Return there after signing in. Sign out to end your session or contact us for account deletion.\n\nThe live site counts page views, clicks and task outcomes in aggregate, never file names or contents. These counts use no cookies, device storage or visitor or session identifiers. They are not linked to you or to one another. Browsers that send Do Not Track or Global Privacy Control are excluded."
     }
   ],
   "schema": {

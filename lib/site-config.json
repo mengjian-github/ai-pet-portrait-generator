@@ -863,7 +863,7 @@
     "toolPromises": [
       "Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG."
     ],
-    "requiresAuth": false,
+    "requiresAuth": true,
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
@@ -899,7 +899,7 @@
     "executableCapabilityIds": [
       "portrait-editor"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
