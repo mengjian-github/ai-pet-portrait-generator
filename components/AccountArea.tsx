@@ -196,7 +196,11 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a target="_blank" rel="noopener" title="Sign in with Google in a new tab, then return here to continue editing" href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          ? <a rel="noopener" title="Sign in with Google (opens a new tab if you have edits)"
+              onClick={event => {
+                // Keep unsaved local work alive without requiring a second tab for a fresh visit.
+                event.currentTarget.target = document.querySelector('[data-preserve-edit="true"]') ? "_blank" : "_self";
+              }} href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

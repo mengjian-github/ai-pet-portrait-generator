@@ -252,6 +252,8 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
     </label>
   );
 
+  const settingsChanged = (Object.keys(DEFAULT_PORTRAIT_SETTINGS) as (keyof PortraitSettings)[])
+    .some(key => settings[key] !== DEFAULT_PORTRAIT_SETTINGS[key]);
   const working = state === "working";
 
   return (
@@ -259,6 +261,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       className="pet-editor"
       data-capability="portrait-editor"
     data-operation="tool-spec"
+      data-preserve-edit={photo || state !== "idle" || settingsChanged ? "true" : undefined}
       data-state={state}
       data-error={error ? (error===strings.fileTypeError?'invalid_type':error===strings.exportError?'export_failed':'image_error') : undefined}
       data-tool="portrait-editor"
