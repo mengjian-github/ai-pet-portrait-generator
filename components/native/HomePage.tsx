@@ -39,7 +39,12 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
 
         <div className="pet-home-content ss-lines">
           {body.map((section) => (
-            <Section className="ss-full" key={section.id} id={section.id} title={section.title} lead={inline(section.body)}>
+            <Section className="ss-full" key={section.id} id={section.id} title={section.title} lead={inline(section.body)}
+              aside={section.id === "sample-and-photo-choice" ? (
+                <img loading="lazy" src="/images/sample-dog.jpg" width="200" height="300" alt="A dog looking toward the camera with both eyes clearly visible" />
+              ) : section.id === "print-and-export" ? (
+                <img loading="lazy" src="/images/frame-study.png" width="312" height="184" alt="Square and 4:5 portrait openings in matching frames" />
+              ) : undefined}>
               {section.gallery ? (
                 <>
                   <h3>{section.gallery}</h3>
@@ -85,7 +90,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
 
           {closing ? (
             <section id={closing.id} className="pet-closing ss-section" aria-labelledby="closing-title">
-              <h2 id="closing-title">{closing.title}</h2>
+              <h2 className="ss-head" id="closing-title">{closing.title}</h2>
               <p>{inline(closing.body)}</p>
               <div className="pet-closing-actions">
                 {primaryCta ? <a className="pet-closing-primary" href={primaryCta.href}>{primaryCta.label}</a> : null}

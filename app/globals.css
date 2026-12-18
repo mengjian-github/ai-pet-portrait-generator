@@ -35,8 +35,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 a:hover { text-decoration-thickness: 2px; }
 img, canvas { max-width: 100%; }
 p, li { text-wrap: pretty; }
-p { max-inline-size: var(--ss-measure); }
-h1, h2, h3 { text-wrap: balance; }
+p, h3 { max-inline-size: var(--ss-lead); }
+h1, h2, h3, .ss-lead { text-wrap: balance; }
 
 .pet-skip {
   position: fixed;
