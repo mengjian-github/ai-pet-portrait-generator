@@ -306,7 +306,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
               {error}
             </p>
           ) : null}
-          <button id="sample" type="button" className="pet-sample pet-text-button" data-use-sample onClick={loadSample}>
+          {" "}<button id="sample" type="button" className="pet-sample pet-text-button" data-use-sample onClick={loadSample}>
             {strings.useSample}
           </button>
 
@@ -336,35 +336,37 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
                 <option value="portrait">{strings.formats.portrait}</option>
               </select>
             </label>
-            <label className="ss-field">
-              <span className="ss-label">{strings.nameLabel}</span>
-              <input
-                type="text"
-                maxLength={40}
-                placeholder={strings.namePlaceholder}
-                value={settings.name}
-                data-tool-input="petname"
-                data-pet-name
-                onChange={(event) => set("name", event.target.value)}
-              />
-            </label>
-            <label className="ss-field">
-              <span className="ss-label">{strings.frameLabel}</span>
-              <select
-                value={settings.frame}
-                data-tool-input="frame"
-                data-frame-select
-                onChange={(event) => set("frame", event.target.value as PortraitFrame)}
-              >
-                <option value="none">{strings.frames.none}</option>
-                <option value="classic">{strings.frames.classic}</option>
-              </select>
-            </label>
           </div>
 
           <details className="pet-more" onToggle={e=>{if(!e.currentTarget.open)setBrush(null)}}>
             <summary>{strings.moreOptions}</summary>
             <div className="pet-more-body">
+              <div className="pet-settings">
+                <label className="ss-field">
+                  <span className="ss-label">{strings.nameLabel}</span>
+                  <input
+                    type="text"
+                    maxLength={40}
+                    placeholder={strings.namePlaceholder}
+                    value={settings.name}
+                    data-tool-input="petname"
+                    data-pet-name
+                    onChange={(event) => set("name", event.target.value)}
+                  />
+                </label>
+                <label className="ss-field">
+                  <span className="ss-label">{strings.frameLabel}</span>
+                  <select
+                    value={settings.frame}
+                    data-tool-input="frame"
+                    data-frame-select
+                    onChange={(event) => set("frame", event.target.value as PortraitFrame)}
+                  >
+                    <option value="none">{strings.frames.none}</option>
+                    <option value="classic">{strings.frames.classic}</option>
+                  </select>
+                </label>
+              </div>
               {photo && <div className="pet-refine">
                 <strong>{strings.refine}</strong>
                 <p role="status" data-selection={finding?'finding':selection.base?'automatic':'manual'}>{finding?strings.detecting:selection.base?strings.auto:strings.manual}</p>

@@ -14,7 +14,9 @@ export default function CookiesPage({ config, content, route }: NativeRouteProps
         <article className="cookie-note policy-stack">{content.sections?.map(s => (
             <section key={s.id} id={s.id}>
               <h2>{s.title}</h2>
-              <p>{inline(s.body)}</p>
+              {s.body.split(/\n\n| (?=Optional Google sign-in|The live site counts)/).map(part => (
+                <p key={part}>{inline(part)}</p>
+              ))}
             </section>
           ))}<a href="/">{config.brandName}</a></article>
       </main>

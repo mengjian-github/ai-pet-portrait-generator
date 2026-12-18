@@ -16,7 +16,21 @@ export default function PrivacyPage({ config, content, route }: NativeRouteProps
           <div className="policy-stack">{content.sections?.map(s => (
             <section key={s.id} id={s.id}>
               <h2>{s.title}</h2>
-              <p>{inline(s.body)}</p>
+              {s.id === "your-files" ? (
+                <div className="ss-scroll">
+                  <table className="policy-facts" aria-label={s.title}>
+                    <tbody>{s.body.split(/\s+(?=The live site counts|Photos and edits)/).map(part => {
+                      const end = part.indexOf(".") + 1;
+                      return <tr key={part}>
+                        <th scope="row">{inline(part.slice(0, end))}</th>
+                        <td className="ss-flow">{part.slice(end).trim().split(/ (?=Photos and edits|Sign out to end)/).map(detail => (
+                          <p key={detail}>{inline(detail)}</p>
+                        ))}</td>
+                      </tr>;
+                    })}</tbody>
+                  </table>
+                </div>
+              ) : <p>{inline(s.body)}</p>}
             </section>
           ))}<a href="/">{config.brandName}</a></div>
         </div>
