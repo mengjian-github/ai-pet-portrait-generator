@@ -42,6 +42,8 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             <Section className="ss-full" key={section.id} id={section.id} title={section.title} lead={inline(section.body)}
               aside={section.id === "sample-and-photo-choice" ? (
                 <img loading="lazy" src="/images/sample-dog.jpg" width="200" height="300" alt="A dog looking toward the camera with both eyes clearly visible" />
+              ) : section.id === "likeness" ? (
+                <img loading="lazy" src="/images/likeness.webp" width="302" height="300" alt="Same dog and crop: original photo on the left, painted portrait on the right" />
               ) : section.id === "print-and-export" ? (
                 <img loading="lazy" src="/images/frame-study.png" width="312" height="184" alt="Square and 4:5 portrait openings in matching frames" />
               ) : undefined}>
