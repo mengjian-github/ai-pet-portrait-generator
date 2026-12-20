@@ -109,6 +109,8 @@ export async function collectStaticAssets(root = ".") {
   const assets = [];
   const recipeStyles = exportedStringLiteral(await readText(join(root, "components", "native", "recipe-styles.ts")), "recipeStyles");
   if (recipeStyles && !hasRelativeCssUrl(recipeStyles)) assets.push(["recipe", "css", recipeStyles]);
+  const chunkRecoveryScript = exportedStringLiteral(await readText(join(root, "components", "chunk-recovery-script.ts")), "chunkRecoveryScript");
+  if (chunkRecoveryScript) assets.push(["chunk-recovery", "js", chunkRecoveryScript]);
   return assets;
 }
 
