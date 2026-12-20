@@ -276,10 +276,22 @@ async function sitePost(request, env, contact) {
       if (typeof name !== 'string' || !/^[a-z][a-z0-9_]{1,39}$/.test(name) || ['purchase','refund','checkout_started'].includes(name) || typeof path !== 'string' || !/^\/[a-z0-9_/-]{0,128}$/i.test(path)) return answer(400);
       const props = {};
       for (const [key,value] of Object.entries(data.props || {})) {
+        // The kit's build marker: kept only when it validates, so nothing
+        // else (raw URLs, titles, visit ids) can ride in under that name.
+        if (key === 'site_version_id') { if (typeof value === 'string' && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(value)) props[key] = value; continue; }
         if (!/^(retry|probe|utm_source|utm_medium|utm_campaign|utm_content|tool|operation|capability|reason|code|duration_ms|format|plan|tier|product|offer|moment|where|experiment|variant|placement|action|step|error|source|result|count|method|entrance)$/.test(key)) continue;
         if (typeof value === 'boolean' || Number.isFinite(value) || (typeof value === 'string' && /^[a-z0-9 ._:/-]{1,80}$/i.test(value))) props[key] = value;
       }
       if (visit || h.get('x-shipsite-probe') === '1') props.probe = 1;
+      // The kit's build marker: keep it only when it validates, so nothing
+      // else (raw URLs, titles, visit ids) can ride in under that name.
+      if (!/^ver_[a-zA-Z0-9_.-]{1,124}$/.test(String(props.site_version_id ?? ''))) delete props.site_version_id;
+      // The deployed release is the environment's own stamp: when the env
+      // version exists it overrides the browser's (validated) claim; with no
+      // env version, the kit's validated claim stands as reported, and an
+      // invalid one was already dropped above.
+      const envVersion = typeof env.SHIPSITE_EVENT_VERSION === 'string' && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(env.SHIPSITE_EVENT_VERSION) ? env.SHIPSITE_EVENT_VERSION : null;
+      if (envVersion) props.site_version_id = envVersion;
       await env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)').bind('evt_'+id.replaceAll('-','').slice(0,16),name,path,JSON.stringify(props),stamp,'').run();
     }
     return answer(200);
