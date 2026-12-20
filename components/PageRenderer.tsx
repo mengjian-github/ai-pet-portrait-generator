@@ -294,7 +294,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // boundary's (Beat Maker, 2026-11-18). It is linked only when its bytes
   // are the ones rendered here; otherwise the text is inlined.
   const recipeStylesHref = staticAssetHref(recipeStyles);
-  const pageGraphHref = pageGraph ? staticAssetHref(JSON.stringify(pageGraph)) : null;
   const pageTitle = content.title || route.title || content.h1;
   const pageDescription = (content.description || route.description || content.heroText || content.h1).slice(0, 300);
   const synchronizedSchema = synchronizeFaqJsonLd(content.schema, content.faq);
@@ -373,6 +372,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
+  // Serialized once, exactly as the recipe stylesheet is served from
+  // lib/static-assets.ts (the build writes scripts/emit-static-assets.mjs's
+  // files before `next build`). JSON.stringify here is byte-identical to the
+  // manifest's bytes, so staticAssetHref matches and the graph ships as a
+  // cached file the head links to — never an inline <script> element in
+  // authored JSX (the build check admits none there).
+  const pageGraphHref = pageGraph ? staticAssetHref(JSON.stringify(pageGraph)) : null;
   return (
     <html lang={pageLanguage}>
       <head>
@@ -414,10 +420,14 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* Structured data never ships as an authored <script> element (the build
             check admits none in authored JSX): it travels as the same pinned
             cached file mechanism the recipe stylesheet uses — a content-hashed
-            file under /__shipsite/static/ linked by <link rel="alternate"> and
-            read by consumers from its exact bytes. mergeJsonLdGraph still builds
-            the graph above; scripts/emit-static-assets.mjs writes it to disk. */}
-        {pageGraph && pageGraphHref ? <link rel="alternate" type="application/ld+json" href={pageGraphHref} /> : null}
+            file under /__shipsite/static/ written by scripts/emit-static-assets.mjs
+            from the graph mergeJsonLdGraph built above, linked here by
+            <link rel="alternate" type="application/ld+json"> with the byte
+            identity the renderer hashed into it. The file bytes are never inlined
+            anywhere else: a copy would render as two different graphs to two
+            consumers of one page, and JSON-LD's last-write-wins would drop nodes
+            for readers of the file. */}
+        {pageGraphHref ? <link rel="alternate" type="application/ld+json" href={pageGraphHref} /> : null}
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
