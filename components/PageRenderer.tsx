@@ -10,9 +10,13 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import { chunkRecoveryScript } from "./chunk-recovery-script";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Chunk recovery lives in components/ChunkRecovery.tsx: the visitor's
+// in-progress work is captured before handlers run and restored on both chunk
+// error paths, with an in-place retry and at most one recovery reload on the
+// initial load. No inline script text is emitted (dangerouslySetInnerHTML is
+// forbidden in authored code).
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -297,6 +301,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // boundary's (Beat Maker, 2026-11-18). It is linked only when its bytes
   // are the ones rendered here; otherwise the text is inlined.
   const recipeStylesHref = staticAssetHref(recipeStyles);
+const chunkRecoveryHref = staticAssetHref(chunkRecoveryScript);
   const pageTitle = content.title || route.title || content.h1;
   const pageDescription = (content.description || route.description || content.heroText || content.h1).slice(0, 300);
   const synchronizedSchema = synchronizeFaqJsonLd(content.schema, content.faq);
@@ -378,7 +383,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
+        {/* Chunk recovery: capture/restore, in-place retry and one reload —
+            the canonical text lives in components/chunk-recovery-script.ts and
+            is emitted by scripts/emit-static-assets.mjs to a hashed static
+            file under /__shipsite/static/, linked here as an external <script
+            src> (never inline: dangerouslySetInnerHTML is forbidden in
+            authored code). No href -> no script, never an inline fallback. */}
+        {chunkRecoveryHref ? <script src={chunkRecoveryHref} defer /> : null}
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
