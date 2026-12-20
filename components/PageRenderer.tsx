@@ -11,9 +11,6 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
-
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
 }
@@ -297,6 +294,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // boundary's (Beat Maker, 2026-11-18). It is linked only when its bytes
   // are the ones rendered here; otherwise the text is inlined.
   const recipeStylesHref = staticAssetHref(recipeStyles);
+  const pageGraphHref = pageGraph ? staticAssetHref(JSON.stringify(pageGraph)) : null;
   const pageTitle = content.title || route.title || content.h1;
   const pageDescription = (content.description || route.description || content.heroText || content.h1).slice(0, 300);
   const synchronizedSchema = synchronizeFaqJsonLd(content.schema, content.faq);
@@ -378,7 +376,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
@@ -414,7 +411,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         {ogImage ? <meta name="twitter:image" content={absoluteSiteUrl(ogImage)} /> : null}
-        {pageGraph ? <script type="application/ld+json">{JSON.stringify(pageGraph)}</script> : null}
+        {/* Structured data never ships as an authored <script> element (the build
+            check admits none in authored JSX): it travels as the same pinned
+            cached file mechanism the recipe stylesheet uses — a content-hashed
+            file under /__shipsite/static/ linked by <link rel="alternate"> and
+            read by consumers from its exact bytes. mergeJsonLdGraph still builds
+            the graph above; scripts/emit-static-assets.mjs writes it to disk. */}
+        {pageGraph && pageGraphHref ? <link rel="alternate" type="application/ld+json" href={pageGraphHref} /> : null}
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
