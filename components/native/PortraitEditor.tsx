@@ -7,19 +7,22 @@ import {
   MAX_PHOTO_BYTES,
   exportDimensions,
   renderPortrait,
+  type PortraitFocus,
   type PortraitFormat,
   type PortraitFrame,
   type PortraitSettings,
   type PortraitStyle,
 } from "@/lib/portrait-renderer";
-import {detectPet, placement, type Selection, type Stroke} from '@/lib/pet-mask';
+import { detectPet, placement, type Selection, type Stroke } from "@/lib/pet-mask";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type EditorState = "idle" | "working" | "success" | "error";
+type PhotoSource = "upload" | "sample";
 
 const PREVIEW_WIDTH = 600;
 
 export default function PortraitEditor({ strings }: { strings: UiStrings }) {
+  const [source, setSource] = useState<PhotoSource>("upload");
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [fileName, setFileName] = useState("");
   const [settings, setSettings] = useState<PortraitSettings>({ ...DEFAULT_PORTRAIT_SETTINGS });
@@ -30,42 +33,55 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
   const [compare, setCompare] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [exporting, setExporting] = useState(false);
+
   const inputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sampleBusy = useRef(false);
 
-  const [selection, select] = useState<Selection>({base:null,strokes:[]});
+  const [selection, select] = useState<Selection>({ base: null, strokes: [] });
   const [finding, setFinding] = useState(false);
-  const [brush, setBrush] = useState<'add'|'erase'|null>(null);
+  const [brush, setBrush] = useState<'add' | 'erase' | null>(null);
   const [size, setSize] = useState(8);
-  const stroke = useRef<Stroke|null>(null);
-  const detecting = useRef<AbortController|null>(null);
+  const stroke = useRef<Stroke | null>(null);
+  const detecting = useRef<AbortController | null>(null);
   const loadId = useRef(0);
-  useEffect(()=>()=>detecting.current?.abort(),[]);
+  useEffect(() => () => detecting.current?.abort(), []);
+
   function draw(event: React.PointerEvent<HTMLCanvasElement>) {
     if (!brush || !photo || compare || exporting) return;
-    const canvas=event.currentTarget;
-    const rect=canvas.getBoundingClientRect();
-    const {w,h,x,y}=placement(photo,rect.width,rect.height,settings);
-    const point={x:(event.clientX-rect.left-x)/w,y:(event.clientY-rect.top-y)/h};
-    const start=event.type==='pointerdown';
-    if(start){
+    const canvas = event.currentTarget;
+    const rect = canvas.getBoundingClientRect();
+    const { w, h, x, y } = placement(photo, rect.width, rect.height, settings);
+    const point = { x: (event.clientX - rect.left - x) / w, y: (event.clientY - rect.top - y) / h };
+    const start = event.type === 'pointerdown';
+    if (start) {
       canvas.setPointerCapture(event.pointerId);
-      stroke.current={keep:brush==='add',radius:size/200*rect.width/w,points:[]};
+      stroke.current = { keep: brush === 'add', radius: size / 200 * rect.width / w, points: [] };
     }
     if (!stroke.current || !canvas.hasPointerCapture(event.pointerId)) return;
-    const updated={...stroke.current,points:[...stroke.current.points,point]};
-    stroke.current=updated;
-    select(old=>({...old,strokes:[...(start?old.strokes:old.strokes.slice(0,-1)),updated]}));
+    const updated = { ...stroke.current, points: [...stroke.current.points, point] };
+    stroke.current = updated;
+    select(old => ({ ...old, strokes: [...(start ? old.strokes : old.strokes.slice(0, -1)), updated] }));
   }
-  const dimensions = exportDimensions(settings.format);
-  const caption = `${dimensions.width} × ${dimensions.height} px · PNG`;
 
-  const openPhoto = useCallback((file: File) => {
-    if(exporting) return;
-    const id=++loadId.current;
-    detecting.current?.abort(); setFinding(false); setPhoto(null); setFileName(''); setStatus('');setBrush(null);
-    select({base:null,strokes:[]});
+  const dimensions = exportDimensions(settings.format);
+  const caption = [
+    `${dimensions.width} x ${dimensions.height} px`,
+    strings.styles[settings.style],
+    strings.frames[settings.frame],
+    settings.name.trim(),
+  ].filter(Boolean).join(" · ");
+
+  const openPhoto = useCallback((file: File, origin: PhotoSource) => {
+    if (exporting) return;
+    const id = ++loadId.current;
+    detecting.current?.abort();
+    setFinding(false);
+    setPhoto(null);
+    setFileName('');
+    setStatus('');
+    setBrush(null);
+    select({ base: null, strokes: [] });
     if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
       setError(strings.fileTypeError);
       setState("error");
@@ -77,6 +93,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       return;
     }
     setError("");
+    setSource(origin);
     setState("working");
     setProgress(15);
     setStatus(strings.working);
@@ -84,31 +101,31 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
     const image = new Image();
     image.onload = () => {
       URL.revokeObjectURL(url);
-      if(loadId.current!==id) return;
+      if (loadId.current !== id) return;
       setPhoto(image);
-      const controller=new AbortController(); detecting.current=controller;
+      const controller = new AbortController();
+      detecting.current = controller;
       setFinding(true);
-      detectPet(image,controller.signal).then(base=>{
-        if(!controller.signal.aborted) select(prev=>({...prev,base}));
-      }).catch(()=>{}).finally(()=>{ if(!controller.signal.aborted) setFinding(false); });
+      detectPet(image, controller.signal).then(base => {
+        if (!controller.signal.aborted) select(prev => ({ ...prev, base }));
+      }).catch(() => { }).finally(() => { if (!controller.signal.aborted) setFinding(false); });
       setFileName(file.name);
       setCompare(false);
-      setSettings((current) => ({ ...current, name: current.name }));
       setStatus(strings.loadedStatus);
     };
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      if(loadId.current!==id) return;
+      if (loadId.current !== id) return;
       setError(strings.imageDecode);
       setState("error");
     };
     image.src = url;
-  }, [strings,exporting]);
+  }, [strings, exporting]);
 
   useEffect(() => {
     if (!photo || !canvasRef.current) return;
     let cancelled = false;
-    if(exporting) return;
+    if (exporting) return;
     const frame = requestAnimationFrame(() => {
       if (cancelled || !canvasRef.current) return;
       try {
@@ -133,14 +150,14 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
 
   const onFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) openPhoto(file);
+    if (file) openPhoto(file, "upload");
   };
 
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragging(false);
     const file = event.dataTransfer.files?.[0];
-    if (file) openPhoto(file);
+    if (file) openPhoto(file, "upload");
   };
 
   const loadSample = async () => {
@@ -150,12 +167,22 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       const response = await fetch("/images/sample-dog.jpg");
       if (!response.ok) throw new Error("sample_missing");
       const blob = await response.blob();
-      openPhoto(new File([blob], "sample-dog.jpg", { type: "image/jpeg" }));
+      openPhoto(new File([blob], "sample-dog.jpg", { type: "image/jpeg" }), "sample");
     } catch {
       setError(strings.sampleError);
       setState("error");
     } finally {
       sampleBusy.current = false;
+    }
+  };
+
+  const onSource = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.target.value as PhotoSource;
+    if (value === "sample") {
+      setSource("sample");
+      void loadSample();
+    } else {
+      setSource("upload");
     }
   };
 
@@ -169,7 +196,8 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       return;
     }
     if (exporting) return;
-    setError(''); setExporting(true);
+    setError('');
+    setExporting(true);
     setState("working");
     setProgress(10);
     setStatus(strings.exporting);
@@ -210,7 +238,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
   };
 
   const setFocusFromClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
-    if(brush || compare) return;
+    if (brush || compare || settings.focus === "full-photo") return;
     const rect = event.currentTarget.getBoundingClientRect();
     setSettings((current) => ({
       ...current,
@@ -226,6 +254,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       format: current.format,
       name: current.name,
       frame: current.frame,
+      focus: current.focus,
     }));
 
   const slider = (
@@ -254,7 +283,10 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
 
   const settingsChanged = (Object.keys(DEFAULT_PORTRAIT_SETTINGS) as (keyof PortraitSettings)[])
     .some(key => settings[key] !== DEFAULT_PORTRAIT_SETTINGS[key]);
+
   const working = state === "working";
+  const fullPhoto = settings.focus === "full-photo";
+  const selectionState = fullPhoto ? strings.fullPhoto : finding ? strings.detecting : selection.base ? strings.auto : strings.manual;
 
   return (
     <div
@@ -264,15 +296,23 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       role="group"
       aria-labelledby="editor-title"
       data-capability="portrait-editor"
-    data-operation="tool-spec"
+      data-operation="tool-spec"
       data-preserve-edit={photo || state !== "idle" || settingsChanged ? "true" : undefined}
       data-state={state}
-      data-error={error ? (error===strings.fileTypeError?'invalid_type':error===strings.exportError?'export_failed':'image_error') : undefined}
+      data-error={error ? (error === strings.fileTypeError ? 'invalid_type' : error === strings.exportError ? 'export_failed' : 'image_error') : undefined}
       data-tool="portrait-editor"
       data-preview-live
     >
       <div className="pet-workbench">
         <div className="pet-input-col">
+          <label className="ss-field pet-source-field">
+            <span className="ss-label">{strings.sourceLabel}</span>
+            <select value={source} data-tool-input="use-sample" onChange={onSource}>
+              <option value="upload">{strings.sources.upload}</option>
+              <option value="sample">{strings.sources.sample}</option>
+            </select>
+          </label>
+
           <div
             className={`pet-dropzone${dragging ? " ss-is-dragging" : ""}`}
             onDragOver={(event) => {
@@ -304,59 +344,53 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
                 onChange={onFile}
               />
             </label>
-          </div>{" "}
+          </div>
           {error ? (
-            <p className="pet-error" role="alert" data-tool-output>
+            <p className="pet-error" role="alert" data-tool-output={photo ? undefined : true}>
               {error}
             </p>
           ) : null}
-          {" "}<button id="sample" type="button" className="pet-sample pet-text-button" data-use-sample onClick={loadSample}>
-            {strings.useSample}
-          </button>
 
-          <div className="pet-settings">
-            <label className="ss-field">
-              <span className="ss-label">{strings.styleLabel}</span>
-              <select
-                value={settings.style}
-                data-tool-input="style"
-                data-style-select
-                onChange={(event) => set("style", event.target.value as PortraitStyle)}
-              >
-                <option value="painted">{strings.styles.painted}</option>
-                <option value="ink">{strings.styles.ink}</option>
-                <option value="pastel">{strings.styles.pastel}</option>
-              </select>
-            </label>
-            <label className="ss-field">
-              <span className="ss-label">{strings.formatLabel}</span>
-              <select
-                value={settings.format}
-                data-tool-input="format"
-                data-format-select
-                onChange={(event) => set("format", event.target.value as PortraitFormat)}
-              >
-                <option value="square">{strings.formats.square}</option>
-                <option value="portrait">{strings.formats.portrait}</option>
-              </select>
-            </label>
-          </div>
-
-          <details className="pet-more" onToggle={e=>{if(!e.currentTarget.open)setBrush(null)}}>
+          <details className="pet-more" onToggle={e => { if (!e.currentTarget.open) setBrush(null) }}>
             <summary>{strings.moreOptions}</summary>
             <div className="pet-more-body">
               <div className="pet-settings">
                 <label className="ss-field">
-                  <span className="ss-label">{strings.nameLabel}</span>
-                  <input
-                    type="text"
-                    maxLength={40}
-                    placeholder={strings.namePlaceholder}
-                    value={settings.name}
-                    data-tool-input="petname"
-                    data-pet-name
-                    onChange={(event) => set("name", event.target.value)}
-                  />
+                  <span className="ss-label">{strings.styleLabel}</span>
+                  <select
+                    value={settings.style}
+                    data-tool-input="style"
+                    data-style-select
+                    onChange={(event) => set("style", event.target.value as PortraitStyle)}
+                  >
+                    <option value="painted">{strings.styles.painted}</option>
+                    <option value="ink">{strings.styles.ink}</option>
+                    <option value="pastel">{strings.styles.pastel}</option>
+                  </select>
+                </label>
+                <label className="ss-field">
+                  <span className="ss-label">{strings.aspectLabel}</span>
+                  <select
+                    value={settings.format}
+                    data-tool-input="aspect"
+                    data-format-select
+                    onChange={(event) => set("format", event.target.value as PortraitFormat)}
+                  >
+                    <option value="square">{strings.aspects.square}</option>
+                    <option value="portrait">{strings.aspects.portrait}</option>
+                  </select>
+                </label>
+                <label className="ss-field">
+                  <span className="ss-label">{strings.focusLabel}</span>
+                  <select
+                    value={settings.focus}
+                    data-tool-input="focus"
+                    data-focus-select
+                    onChange={(event) => set("focus", event.target.value as PortraitFocus)}
+                  >
+                    <option value="auto-pet">{strings.focus["auto-pet"]}</option>
+                    <option value="full-photo">{strings.focus["full-photo"]}</option>
+                  </select>
                 </label>
                 <label className="ss-field">
                   <span className="ss-label">{strings.frameLabel}</span>
@@ -367,16 +401,29 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
                     onChange={(event) => set("frame", event.target.value as PortraitFrame)}
                   >
                     <option value="none">{strings.frames.none}</option>
-                    <option value="classic">{strings.frames.classic}</option>
+                    <option value="gallery-mat">{strings.frames["gallery-mat"]}</option>
+                    <option value="warm-walnut">{strings.frames["warm-walnut"]}</option>
                   </select>
                 </label>
+                <label className="ss-field">
+                  <span className="ss-label">{strings.nameLabel}</span>
+                  <input
+                    type="text"
+                    maxLength={40}
+                    placeholder={strings.namePlaceholder}
+                    value={settings.name}
+                    data-tool-input="pet-name"
+                    data-pet-name
+                    onChange={(event) => set("name", event.target.value)}
+                  />
+                </label>
               </div>
-              {photo && <div className="pet-refine">
+              {photo && !fullPhoto && <div className="pet-refine">
                 <strong>{strings.refine}</strong>
-                <p role="status" data-selection={finding?'finding':selection.base?'automatic':'manual'}>{finding?strings.detecting:selection.base?strings.auto:strings.manual}</p>
-                <div className="brush-row">{(['add','erase'] as const).map(mode=><button key={mode} type="button" aria-pressed={brush===mode} onClick={()=>{detecting.current?.abort();setFinding(false);setCompare(false);setBrush(mode)}}>{mode==='add'?strings.add:strings.remove}</button>)}
-                <button type="button" disabled={!selection.strokes.length} onClick={()=>select(old=>({...old,strokes:old.strokes.slice(0,-1)}))}>{strings.undo}</button></div>
-                {brush && <><label className="pet-range"><span className="ss-label">{strings.brush}<output>{size}%</output></span><input type="range" min={1} max={35} value={size} onChange={e=>setSize(+e.target.value)}/></label><p>{strings.brushHint}</p><button type="button" className="pet-reset" onClick={()=>setBrush(null)}>{strings.done}</button></>}
+                <p role="status" data-selection={finding ? 'finding' : selection.base ? 'automatic' : 'manual'}>{selectionState}</p>
+                <div className="brush-row">{(['add', 'erase'] as const).map(mode => <button key={mode} type="button" aria-pressed={brush === mode} onClick={() => { detecting.current?.abort(); setFinding(false); setCompare(false); setBrush(mode) }}>{mode === 'add' ? strings.add : strings.remove}</button>)}
+                  <button type="button" disabled={!selection.strokes.length} onClick={() => select(old => ({ ...old, strokes: old.strokes.slice(0, -1) }))}>{strings.undo}</button></div>
+                {brush && <><label className="pet-range"><span className="ss-label">{strings.brush}<output>{size}%</output></span><input type="range" min={1} max={35} value={size} onChange={e => setSize(+e.target.value)} /></label><p>{strings.brushHint}</p><button type="button" className="pet-reset" onClick={() => setBrush(null)}>{strings.done}</button></>}
               </div>}
               <p className="pet-group-label">{strings.cropGroup}</p>
               <div className="pet-range-grid">
@@ -399,22 +446,20 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
             </div>
           </details>
 
-          <button
-            type="button"
-            className="ss-primary pet-export"
-            data-jtbd-action="export"
-            data-export
-            data-download
-            data-shipsite-export="png"
-            aria-disabled={!photo || exporting}
-            aria-busy={exporting}
-            onClick={exportPng}
-          >
-            {exporting ? strings.exporting : photo ? strings.downloadPng : strings.exportNeedPhoto}
-          </button>
+          {photo ? null : (
+            <button
+              type="button"
+              className="ss-primary pet-export"
+              data-jtbd-action="export"
+              aria-disabled="true"
+              onClick={exportPng}
+            >
+              {strings.exportNeedPhoto}
+            </button>
+          )}
           <p className="pet-privacy">{strings.privacyNote}</p>
           <p className="pet-status" role="status" aria-live="polite" data-status>
-            {working ? status : photo && status!==strings.exportedStatus ? finding ? strings.detecting : selection.base ? strings.auto : strings.manual : status}
+            {working ? status : photo && status !== strings.exportedStatus ? selectionState : status}
           </p>
         </div>
 
@@ -434,27 +479,22 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
             </div>
           ) : null}
           {photo ? (
-            <figure className="pet-result" data-tool-output={error?undefined:true} data-preview>
+            <figure className="pet-result" data-tool-output data-preview>
               <div className="pet-mat">
                 <canvas
                   ref={canvasRef}
                   className="pet-preview"
                   role="img"
                   aria-label={strings.previewAria}
-                  style={{touchAction:brush?'none':'auto',cursor:brush?'crosshair':'pointer'}}
-                  onPointerDown={draw} onPointerMove={draw} onLostPointerCapture={()=>stroke.current=null}
+                  style={{ touchAction: brush ? 'none' : 'auto', cursor: brush ? 'crosshair' : 'pointer' }}
+                  onPointerDown={draw} onPointerMove={draw} onLostPointerCapture={() => stroke.current = null}
                   onClick={setFocusFromClick}
                 />
-                {settings.name.trim() && !compare ? (
-                  <span className="sr-only" data-name-plate>
-                    {settings.name.trim()}
-                  </span>
-                ) : null}
                 <span className="pet-preview-label">{compare ? strings.before : strings.after}</span>
               </div>
               <figcaption className="pet-caption" data-output-caption>
                 {caption}
-                {Math.min(photo.naturalWidth/dimensions.width,photo.naturalHeight/dimensions.height)*100<settings.zoom && <small style={{display:'block'}}>{strings.small}</small>}
+                {Math.min(photo.naturalWidth / dimensions.width, photo.naturalHeight / dimensions.height) * 100 < settings.zoom && <small style={{ display: 'block' }}>{strings.small}</small>}
               </figcaption>
               <div className="pet-result-actions">
                 <button
@@ -462,15 +502,26 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
                   className="pet-compare"
                   data-compare
                   aria-pressed={compare}
-                  onClick={() => {setBrush(null);setCompare(value=>!value)}}
+                  onClick={() => { setBrush(null); setCompare(value => !value) }}
                 >
                   {strings.compare}
                 </button>
+                <button
+                  type="button"
+                  className="ss-primary pet-export"
+                  data-jtbd-action="export"
+                  data-export
+                  data-download
+                  data-shipsite-export="png"
+                  aria-disabled={exporting}
+                  aria-busy={exporting}
+                  onClick={exportPng}
+                >
+                  {exporting ? strings.exporting : strings.downloadPng}
+                </button>
               </div>
             </figure>
-          ) : (
-            null
-          )}
+          ) : null}
         </div>
       </div>
     </div>

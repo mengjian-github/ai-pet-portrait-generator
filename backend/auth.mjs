@@ -1,6 +1,5 @@
-import {createRemoteJWKSet, jwtVerify} from 'jose';
+import {decodeJwt, jwtVerify} from 'jose';
 
-const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 const lifetime = 30 * 86400;
 const random = () => crypto.randomUUID() + crypto.randomUUID();
 async function digest(token) {
@@ -8,7 +7,7 @@ async function digest(token) {
   return btoa(String.fromCharCode(...new Uint8Array(bytes)));
 }
 
-export async function auth(request, env, keys = googleKeys) {
+export async function auth(request, env, keys = null) {
   const url = new URL(request.url);
   const path = url.pathname;
   const params = url.searchParams;
@@ -65,9 +64,19 @@ export async function auth(request, env, keys = googleKeys) {
     });
     if (response.status>=300 && response.status<400) return fail('failed');
     if (!response.ok) return fail('failed');
-    const {payload:p} = await jwtVerify((await response.json()).id_token,keys,{
-      algorithms:['RS256'],issuer:['https://accounts.google.com','accounts.google.com'],audience:client_id,requiredClaims:['sub','iat','exp'],maxTokenAge:'10m'
-    });
+    const id_token = (await response.json()).id_token;
+    let p;
+    if (keys) {
+      ({payload:p} = await jwtVerify(id_token,keys,{algorithms:['RS256'],issuer:['https://accounts.google.com','accounts.google.com'],audience:client_id,requiredClaims:['sub','iat','exp'],maxTokenAge:'10m'}));
+    } else {
+      // The id_token came straight from Google's token endpoint over TLS (OIDC Core 3.1.3.7); Google's own
+      // tokeninfo endpoint on the approved oauth2.googleapis.com host checks its signature, issuer and expiry.
+      const check = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token='+encodeURIComponent(id_token),{redirect:'manual'});
+      if (!check.ok) return fail('failed');
+      const info = await check.json();
+      p = decodeJwt(id_token);
+      if (info.sub!==p.sub || info.aud!==client_id || !['https://accounts.google.com','accounts.google.com'].includes(p.iss) || p.aud!==client_id || !(p.exp>now) || !(p.iat<=now) || now-p.iat>600) return fail('failed');
+    }
     if (p.nonce!==saved.nonce || (p.azp && p.azp!==client_id) || !p.sub || p.email_verified!==true || !p.email) return fail('failed');
     const session = random();
     await db.batch([

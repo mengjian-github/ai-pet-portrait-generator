@@ -25,6 +25,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its style and output size), never your photograph, your pet’s name or the portrait itself. If you sign in, your account keeps your plan and nothing else from the editor. You can clear your session at any time from the sign-in menu, and deleting your account removes its record."
+    },
+    {
       "id": "retention-and-rights",
       "title": "Keeping, deleting and reaching us",
       "body": "Because portraits are made on your device, there is nothing on this site's servers to delete about your photo. Questions or a deletion request about an account can go through the [contact page](/contact/); the editor itself is at [AI Pet Portrait Generator](/)."

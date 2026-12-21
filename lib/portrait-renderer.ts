@@ -1,13 +1,15 @@
 import { maskPixels, type Selection } from './pet-mask';
 export type PortraitStyle = "painted" | "ink" | "pastel";
 export type PortraitFormat = "square" | "portrait";
-export type PortraitFrame = "none" | "classic";
+export type PortraitFrame = "none" | "gallery-mat" | "warm-walnut";
+export type PortraitFocus = "auto-pet" | "full-photo";
 
 export type PortraitSettings = {
   style: PortraitStyle;
   format: PortraitFormat;
   name: string;
   frame: PortraitFrame;
+  focus: PortraitFocus;
   zoom: number;
   panX: number;
   panY: number;
@@ -24,6 +26,7 @@ export const DEFAULT_PORTRAIT_SETTINGS: PortraitSettings = {
   format: "square",
   name: "",
   frame: "none",
+  focus: "auto-pet",
   zoom: 100,
   panX: 50,
   panY: 50,
@@ -35,7 +38,7 @@ export const DEFAULT_PORTRAIT_SETTINGS: PortraitSettings = {
   tone: 100,
 };
 
-export const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
+export const MAX_PHOTO_BYTES = 24 * 1024 * 1024;
 
 export function exportDimensions(format: PortraitFormat): { width: number; height: number } {
   return format === "portrait" ? { width: 2400, height: 3000 } : { width: 2400, height: 2400 };
@@ -56,7 +59,7 @@ function paintCrop(
   const drawHeight = photo.naturalHeight * base * zoom;
   const x = (width - drawWidth) * (settings.panX / 100);
   const y = (height - drawHeight) * (settings.panY / 100);
-  context.fillStyle = "#f5efe2";
+  context.fillStyle = "#f6f9f7";
   context.fillRect(0, 0, width, height);
   context.drawImage(photo, x, y, drawWidth, drawHeight);
 }
@@ -87,7 +90,7 @@ function pixelPass(
         Math.abs(luminance - (source[right] * 0.299 + source[right + 1] * 0.587 + source[right + 2] * 0.114)) +
         Math.abs(luminance - (source[down] * 0.299 + source[down + 1] * 0.587 + source[down + 2] * 0.114));
       const distance = Math.hypot(x - focusX, y - focusY) / radius;
-      const preserve = Math.max(0, Math.min(1, 1.2 - distance));
+      const preserve = settings.focus === "full-photo" ? 1 : Math.max(0, Math.min(1, 1.2 - distance));
       let nextRed = red;
       let nextGreen = green;
       let nextBlue = blue;
@@ -174,7 +177,7 @@ export function renderPortrait(
   pixels.data.set(pixelPass(pixels.data, width, height, settings));
   context.putImageData(pixels, 0, 0);
 
-  if (settings.blur > 0 || settings.tone !== 100) {
+  if (settings.focus === "auto-pet" && (settings.blur > 0 || settings.tone !== 100)) {
     const background = document.createElement("canvas");
     background.width = width;
     background.height = height;
@@ -227,42 +230,59 @@ export function renderPortrait(
     }
     context.putImageData(tint,0,0);
   }
-  if (settings.frame === "classic") {
-    const unit = Math.min(width, height);
-    const mat = unit * 0.052;
+  const unit = Math.min(width, height);
+  const frameInset = frameWidth(settings.frame, unit);
+  if (settings.frame !== "none") {
     context.save();
-    context.strokeStyle = "#f5efe2";
-    context.lineWidth = mat * 2;
-    context.strokeRect(0, 0, width, height);
-    context.strokeStyle = "#b98a2f";
-    context.lineWidth = Math.max(2, unit * 0.006);
-    context.strokeRect(mat, mat, width - mat * 2, height - mat * 2);
-    context.strokeStyle = "#20251f";
-    context.lineWidth = Math.max(3, unit * 0.014);
-    context.strokeRect(0, 0, width, height);
+    if (settings.frame === "gallery-mat") {
+      context.strokeStyle = "#f7f6f1";
+      context.lineWidth = frameInset * 2;
+      context.strokeRect(0, 0, width, height);
+      context.strokeStyle = "#cfcbbf";
+      context.lineWidth = Math.max(2, unit * 0.0022);
+      context.strokeRect(frameInset, frameInset, width - frameInset * 2, height - frameInset * 2);
+    } else {
+      const liner = unit * 0.01;
+      context.strokeStyle = "#5b3a24";
+      context.lineWidth = frameInset * 2;
+      context.strokeRect(0, 0, width, height);
+      context.strokeStyle = "#7a5234";
+      context.lineWidth = Math.max(2, unit * 0.004);
+      context.strokeRect(frameInset * 0.34, frameInset * 0.34, width - frameInset * 0.68, height - frameInset * 0.68);
+      context.strokeStyle = "#3e2616";
+      context.lineWidth = Math.max(3, unit * 0.006);
+      context.strokeRect(0, 0, width, height);
+      context.fillStyle = "#f1ece0";
+      context.fillRect(frameInset - liner, frameInset - liner, width - (frameInset - liner) * 2, height - (frameInset - liner) * 2);
+    }
     context.restore();
   }
 
   const name = settings.name.trim().slice(0, 40);
   if (name && drawName) {
-    const inset = settings.frame === "classic" ? Math.min(width, height) * 0.052 : 0;
     const fontSize = Math.max(16, Math.round(width * 0.036));
     context.save();
-    context.font = `700 ${fontSize}px Georgia, serif`;
+    context.font = `700 ${fontSize}px Georgia, "Times New Roman", serif`;
     context.textAlign = "center";
     context.textBaseline = "middle";
     const textWidth = context.measureText(name.toUpperCase()).width;
-    const plateWidth = Math.min(width - inset * 2 - 24, textWidth + fontSize * 2.2);
+    const plateWidth = Math.min(width - frameInset * 2 - 24, textWidth + fontSize * 2.2);
     const plateHeight = fontSize * 1.9;
     const plateX = (width - plateWidth) / 2;
-    const plateY = height - inset - plateHeight - Math.max(14, height * 0.025);
-    context.fillStyle = "#b98a2f";
+    const plateY = height - frameInset - plateHeight - Math.max(14, height * 0.025);
+    context.fillStyle = "#f7f6f1";
     context.fillRect(plateX, plateY, plateWidth, plateHeight);
-    context.strokeStyle = "#8a6420";
+    context.strokeStyle = "#cfcbbf";
     context.lineWidth = Math.max(1.5, width * 0.0012);
     context.strokeRect(plateX, plateY, plateWidth, plateHeight);
-    context.fillStyle = "#20251f";
+    context.fillStyle = "#1a2b22";
     context.fillText(name.toUpperCase(), width / 2, plateY + plateHeight / 2 + fontSize * 0.04, plateWidth - fontSize);
     context.restore();
   }
+}
+
+function frameWidth(frame: PortraitFrame, unit: number): number {
+  if (frame === "gallery-mat") return unit * 0.07;
+  if (frame === "warm-walnut") return unit * 0.06;
+  return 0;
 }

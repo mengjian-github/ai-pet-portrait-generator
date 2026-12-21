@@ -3,20 +3,23 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
 export default function TermsPage({ config, content, route }: NativeRouteProps) {
+  const sections = content.sections ?? [];
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main className="pet-info" id="main-content">
-        <header className="policy-heading ss-lines">
+      <main id="main-content" className="pet-info">
+        <header className="policy-heading">
           <h1>{content.h1}</h1>
           <p>{inline(content.heroText)}</p>
         </header>
-        <div className="rights ss-container">{content.sections?.map(s => (
+        <div className="terms-stack ss-container">
+          {sections.map((s) => (
             <section key={s.id} id={s.id}>
               <h2>{s.title}</h2>
               <p>{inline(s.body)}</p>
             </section>
-          ))}</div>
+          ))}
+        </div>
       </main>
       <SiteFooter config={config} currentPath={route.path} />
     </>
