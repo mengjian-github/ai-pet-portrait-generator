@@ -1,223 +1,143 @@
 {
-  "title": "AI Pet Portrait Generator | Free Dog and Cat Photo Editor",
-  "description": "Use AI Pet Portrait Generator to turn a dog or cat photo into a printable portrait. Free to save, with no photo uploads or sign-up.",
+  "title": "AI Pet Portrait Generator — Free Dog & Cat Photo Editor",
+  "description": "Turn a dog or cat photo into a printable portrait in your browser: painted, ink or soft pastel styles, name and frame, high-resolution PNG, no upload.",
   "h1": "AI Pet Portrait Generator",
-  "heroText": "AI Pet Portrait Generator turns one dog or cat photo into a portrait for a gift or a keepsake. It’s free, with no sign-up. Editing and export happen in your browser without sending the photo anywhere. See [Photo Privacy](/privacy/) for what happens when you leave the editor.",
+  "heroText": "Turn a dog or cat photo into a printable portrait without uploading it. [Edit a pet photo](/) right here: keep the face, eyes and fur markings from the original photo, choose a style, add a name and frame, then save the finished file. It is free, needs no account, and the picture never leaves your device.",
   "ctas": [
     {
-      "label": "Choose a photo",
-      "href": "/#editor",
+      "label": "Open the portrait editor",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Try a sample",
-      "href": "/#sample",
+      "label": "How photo privacy works",
+      "href": "/privacy/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "sample-and-photo-choice",
-      "title": "Choose a starting photo",
-      "body": "Choose a picture that captures the look you know best. A dog’s lifted eyebrow or a cat’s sideways glance matters more than a tidy room. To see how the editor handles fur and background detail before you choose, use Try a sample.",
+      "title": "Start from your photo or a sample",
+      "body": "Every portrait begins with one photo: yours, or the sample below if you want to see the workflow first.",
       "items": [
         {
-          "title": "Look for light in the eyes",
-          "body": "Zoom in on your original. Can you see where the pupil ends and the iris begins? Soft window light from one side often brings out a dark eye without washing out pale fur."
+          "title": "Use the original photo you already love",
+          "body": "Pick any clear dog portrait or cat photo from your phone or computer. Crop and reposition it so the frame keeps the face, the eyes and the fur markings that make this animal recognizable. Nothing is sent anywhere while you work."
         },
         {
-          "title": "Leave room around the ears",
-          "body": "Start with the tips of both ears and the whole chin in view. Extra space makes it easier to switch from a square picture to a taller print without clipping a whisker."
+          "title": "Try a real sample first",
+          "body": "The sample is an actual photograph by Orlando Allo via Pexels, loaded in the editor so you can test every style before touching your own pictures."
+        },
+        {
+          "title": "Big photos are handled safely",
+          "body": "Photos straight from a modern phone can be enormous. Large files are decoded in chunks so the editor stays responsive, and the aspect ratio of your original photo is preserved — the portrait never comes out stretched."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/sample-dog.jpg",
+        "alt": "Black and white dog photographed in close-up, used as the editor's sample photo",
+        "credit": "Orlando Allo via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-photo-of-black-and-whitd-dog-3658120/"
+      }
     },
     {
       "id": "styles-and-edits",
-      "title": "Which portrait style suits your pet?",
-      "body": "For a multicolored coat, start with Classic painted. Try Ink for a cat portrait with bold stripes, or Soft pastel for a gentler memorial print.",
+      "title": "Three styles, checked before and after",
+      "body": "Choose the look, then compare it with the original photo at the same framing until you are sure it still looks like your pet.",
       "items": [
         {
-          "image": "original",
-          "title": "Original photo",
-          "body": "A narrow white stripe runs between the dark patches around the eyes and widens above the nose."
+          "title": "Classic painted, ink or soft pastel",
+          "body": "All three styles rework color and texture on your own pixels. They do not repaint a new animal: the eyes, the face shape and the fur markings stay the ones your camera captured, which is what a portrait needs to feel right."
         },
         {
-          "image": "painted",
-          "title": "Classic painted",
-          "body": "The classic painting finish keeps the eye patches dark and the white fur around the nose bright."
+          "title": "One honest AI step, clearly labeled",
+          "body": "The only artificial-intelligence step is automatic pet selection, which finds your dog or cat against its background using an on-device segmentation model, so focus and background adjustments stay on the animal. Everything else is plain local editing, and the interface labels the difference."
         },
         {
-          "image": "ink",
-          "title": "Ink",
-          "body": "Fine ink lines trace the edges of the white stripe and pick out individual tufts beside the nose."
+          "title": "Fix the edges yourself",
+          "body": "Automatic selection is rough around wispy fur. A pair of undoable brushes lets you add or erase edges by hand, so a missed ear or an over-selected paw never blocks the finished portrait."
         },
         {
-          "image": "pastel",
-          "title": "Soft pastel",
-          "body": "The dark fur around the eyes looks lighter, but the nose still stands out against the pale muzzle."
-        }
-      ],
-      "gallery": "One photo, three finishes",
-      "intro": "Compare the dark patches around the eyes and the white stripe along the nose, then choose “Try a sample” to switch styles on the same square crop of this dog photo.",
-      "credit": "Photo: [Orlando Allo via Pexels](https://www.pexels.com/photo/close-up-photo-of-black-and-whitd-dog-3658120/) · [Pexels license](https://www.pexels.com/license/)",
-      "detail": "What to look for around the eyes and muzzle",
-      "check": "Follow the stripe from the inside corners of the eyes to the nose. Can you still see where it flares out? On your pet, compare a small patch or a whisker with the original. If a cream coat blends into the wall, change Background tone under More options.",
-      "action": "[Return to the editor](#editor) to adjust the crop, switch styles and export a high-resolution PNG."
-    },
-    {
-      "id": "composition",
-      "title": "Compose around the face",
-      "cropTitle": "One cat, two crops",
-      "intro": "Compare original shows the same photo at the same zoom and position. Only the format changes.",
-      "crops": [
-        {
-          "format": "square",
-          "title": "Square · 1:1",
-          "alt": "White kitten in a square crop, with one ear tip just below the top edge.",
-          "body": "The whiskers have room on both sides, but the higher ear nearly touches the top. Check that tip before zooming in."
+          "title": "Name and frame it",
+          "body": "Add your pet's name in a quiet signature line and try a tasteful frame around the picture. Both are separate layers, so removing them later changes nothing underneath."
         },
         {
-          "format": "portrait",
-          "title": "Portrait · 4:5",
-          "alt": "The same kitten with more space above the ears and less beside the whiskers.",
-          "body": "Both ear tips have more space above them. Follow the longest whiskers to the sides before shifting the crop."
-        }
-      ],
-      "credit": "[Cat photo on Pexels](https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg) · [Pexels license](https://www.pexels.com/license/)",
-      "action": "Try both crops with your photo",
-      "body": "A centered crop works well for a pet looking straight at you. For a head turned to one side, leave a little more space in the direction of the gaze.",
-      "steps": [
-        {
-          "title": "Set the crop",
-          "body": "Choose Square or 4:5 before you adjust Zoom in More options. Move the crop with Left / right and Up / down. If there’s no room to move along one edge, zoom in slightly first."
-        },
-        {
-          "title": "Check the selection",
-          "body": "The editor looks for your pet’s outline. Open Refine edges to check what stays sharp. Use Add to pet over a missed ear or Erase over a patch of carpet. Finish brushing to see the picture without the green overlay."
-        },
-        {
-          "title": "Place the name",
-          "body": "Type a short name in Pet name or leave it blank. Try Classic frame and check the space below the chin. If the lettering covers a favorite detail on the collar, shift the crop or leave the name off."
-        }
-      ]
-    },
-    {
-      "id": "likeness",
-      "title": "Check the likeness",
-      "body": "Use Compare original to look back at the photo in the same crop. Check the small differences you’d recognize even without the name: a crooked blaze, a folded ear or one side of a smile.",
-      "items": [
-        {
-          "title": "Read the eyes together",
-          "body": "Check that the direction of the gaze still feels right. If a bright catchlight draws too much attention to one eye, ease back on Face detail and compare again."
-        },
-        {
-          "title": "Follow the fur markings",
-          "body": "Trace the edge of a white bib where it meets a dark chest. If the edge looks too soft, check the brush selection before changing the style. A smaller brush helps around tufts of fur."
+          "title": "Before and after, one glance",
+          "body": "A compare view shows the edited portrait and the untouched original photo side by side in the same crop. If the eyes have gone dull or a marking has vanished, you will see it immediately and can step back."
         }
       ]
     },
     {
       "id": "print-and-export",
-      "title": "Size the PNG for your print",
-      "body": "Choose Export PNG to save a new image without changing the original. Match the shape of the file to the opening in your frame, not the outer dimensions of the frame itself.",
+      "title": "Save a file your printer can use",
+      "body": "Export the exact composition you previewed, in the shape your frame or album needs.",
       "items": [
         {
-          "title": "Square: 2400 × 2400 pixels",
-          "body": "At 300 pixels per inch this fills an 8 × 8 inch print. For a round profile picture, keep both ears well inside the corners that the circular crop will hide."
+          "title": "Square or 4:5",
+          "body": "Save a square 2400 x 2400 portrait for square frames and albums, or a 4:5 portrait at 2400 x 3000 for standard print ratios. Both come out as a high-resolution PNG with no watermark, and what you downloaded is what you saw on screen."
         },
         {
-          "title": "4:5: 2400 × 3000 pixels",
-          "body": "This fits an 8 × 10 inch portrait at 300 pixels per inch. If you see a small-crop warning, reduce Zoom or start with a larger photo. A larger export can’t recover missing fur detail."
+          "title": "Print at the size you frame",
+          "body": "At these dimensions a square portrait prints sharply at 8 x 8 inches and the 4:5 at 8 x 10 inches, which covers most ready-made frames. A memorial print from a well-lit photo holds up well at these sizes."
+        },
+        {
+          "title": "Small photos print soft, and that is honest",
+          "body": "If your original photo is small, enlargement cannot invent detail the camera never recorded. The editor tells you when a picture is below print resolution instead of hiding it, and you can still save the file and judge for yourself."
+        },
+        {
+          "title": "Made to be a gift",
+          "body": "Finished portraits work as gifts for family, a keepsake after a pet is gone, or a wall piece for your own hallway. No order is placed here and nothing is shipped: the file is yours to print wherever you like."
         }
       ]
     },
     {
       "id": "closing",
-      "title": "Make your pet’s portrait",
-      "body": "Start with the expression you want to remember. You can try another finish on the same photo before saving your favorite."
+      "title": "Make the portrait now",
+      "body": "Your photo is one click away from a finished portrait."
     }
   ],
   "faq": [
     {
-      "question": "Is the AI Pet Portrait Generator free?",
-      "answer": "Yes. You can edit a pet photo and save the full-size PNG without payment or an account."
+      "question": "Do I need an account to use the AI pet portrait generator?",
+      "answer": "No. The editor works without sign-in, without a subscription and without a payment step. Optional Google sign-in exists for saving projects, but every editing and export step is available to an anonymous visitor."
     },
     {
-      "question": "What does the AI do?",
-      "answer": "It looks for a dog or cat in your photo to separate the pet from the background. The styles work on the picture you chose rather than inventing a new pose or guessing what’s outside the frame."
+      "question": "Is my photo uploaded to a server?",
+      "answer": "No. Decoding, every style, the pet selection and the final PNG export all run in your browser. Your picture and your edits stay on the device you are using, which you can watch in the browser's network log."
     },
     {
-      "question": "What if the editor misses my pet?",
-      "answer": "The preview uses soft focus if it can’t find an outline. Click the face to move the focus point, or select your pet by hand with the brush in More options. Undo stroke removes your last brush mark."
+      "question": "Does it generate a brand-new pet from text?",
+      "answer": "No. This is an editor for a real photograph, not a text-to-image tool. It keeps your pet's actual face and markings and restyles them, which is exactly what most people want from a gift or memorial print."
     },
     {
-      "question": "Which photos can I open?",
-      "answer": "Choose one JPEG, PNG or WebP file up to 15 MB. If your phone saved a HEIC photo, convert a copy to JPEG first. Changing the filename alone doesn’t convert the image."
+      "question": "What photos work best?",
+      "answer": "A sharp, well-lit photo where your pet's face fills a good part of the frame. Portrait orientation with the eyes clearly visible gives the strongest result in both the square and 4:5 formats."
     },
     {
-      "question": "Can I make a portrait with two pets?",
-      "answer": "Use one photo that already shows them together. Check that both faces fit the crop and brush in a second pet if the editor missed it. You can’t combine separate pictures here."
+      "question": "Can I edit two pets in one photo?",
+      "answer": "The editor works on one photo at a time, and automatic pet selection may not separate two animals cleanly. You can still use the manual brushes to build the selection you want before styling."
     },
     {
-      "question": "How can I protect my privacy when sharing a pet portrait?",
-      "answer": "Your photo stays in your browser while you edit. Before posting, open the saved PNG at full size. Look for phone numbers on collar tags, house numbers and faces in reflections. Don’t rely on background softness to hide them. Crop them out or choose another photo, then export and check again. Share the checked PNG, not the original."
-    },
-    {
-      "question": "Can I come back to my edits later?",
-      "answer": "Save your PNG before leaving. The editor works in your browser and doesn’t keep a gallery of projects. To start again later, choose the original photo. See the [Privacy Policy](/privacy/) for details."
+      "question": "How does this compare with paid portrait services?",
+      "answer": "Most services generate a new image on their servers from uploaded photos, and some watermark the free preview. [PetImage](https://petimage.app/), for example, keeps a watermark on previews until you sign up (as of 17 December 2026). Here the finished file is free, unwatermarked and never leaves your device."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "AI Pet Portrait Generator",
         "url": "https://aipetportraitgenerator.net/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
+        "operatingSystem": "Any modern browser",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I use an old photo for a memorial print?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. If you only have a physical print, start with a scan or photograph of it. Keep the paper flat and avoid glare that crosses the face; a bright reflection can hide the very features you want to remember."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if my phone photo won’t open?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Try a copy saved in a format your browser can read. Keep the camera original and work from the copy rather than replacing it. If that doesn’t help, report the problem with your device and browser."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I include a favorite toy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, if it’s already in the photo. Keep the toy near the face in the crop if the two belong together in the story, but check that it doesn’t cover an expression you want to keep."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I choose paper for a gift print?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ask your printer for a paper sample if you can. A matte surface is worth considering for a portrait that will hang opposite a bright window, where reflections may draw attention away from the face."
-            }
-          }
-        ]
+        },
+        "description": "Turn a dog or cat photo into a printable portrait in your browser: painted, ink or soft pastel styles, pet name and frame, exported as a watermark-free high-resolution PNG on your device."
       }
     ]
   }

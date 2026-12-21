@@ -1,11 +1,11 @@
 {
   "name": "AI Pet Portrait Generator",
   "short_name": "AI Pet Portrait Generato",
-  "description": "Turn a dog or cat photo into a painted, ink or pastel portrait in your browser. Nothing uploaded, no sign-up. Save a free print-ready PNG in square or 4:5.",
+  "description": "Free browser editor that turns your own dog or cat photo into a printable portrait: painted, ink or pastel, with name and frame, exported as a high-resolution PNG on your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#14332b",
-  "theme_color": "#14332b",
+  "background_color": "#f6f9f7",
+  "theme_color": "#f6f9f7",
   "icons": [
     {
       "src": "/favicon.svg",

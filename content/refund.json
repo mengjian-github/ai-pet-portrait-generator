@@ -1,0 +1,50 @@
+{
+  "title": "Refund Policy — AI Pet Portrait Generator",
+  "description": "How to request a refund or cancel a plan on AI Pet Portrait Generator, and what happens to your saved projects when a plan ends.",
+  "h1": "Refund Policy",
+  "heroText": "We want every portrait to be worth keeping. If a plan is not what you expected, tell us and we will review your request.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send your request through the [contact page](/contact/). Include the email address used for the payment, the plan and date of purchase, and one line on what did not work for you. We review every request and reply by email."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and cancellation",
+      "body": "Portrait Pro and Portrait Studio can be cancelled anytime from your account. Cancelling stops future charges immediately; the period already paid stays active to its end, and we do not charge again after it. A charge you did not expect is exactly the kind of request to [send us](/contact/)."
+    },
+    {
+      "id": "keepsake-pass",
+      "title": "The Keepsake Pass",
+      "body": "The pass is a one-time purchase that runs 30 days and never renews, so there is no recurring charge to cancel. If you bought it by mistake or never managed to export a single portrait, [write to us](/contact/) and we will review a refund."
+    },
+    {
+      "id": "scope",
+      "title": "What we cannot refund",
+      "body": "We cannot refund exports already delivered for work the tool performed as described — for example, a finished cat portrait you simply changed your mind about after printing it. Questions about the terms of use live on the [Terms of Use](/terms/) page."
+    },
+    {
+      "id": "who-runs",
+      "title": "Who handles your payment",
+      "body": "Payments are processed by Stripe. AI Pet Portrait Generator is an independent site run by its owner and is not affiliated with Stripe or any pet-portrait service it may mention."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://aipetportraitgenerator.net/refund/#webpage",
+    "url": "https://aipetportraitgenerator.net/refund/",
+    "name": "Refund Policy — AI Pet Portrait Generator",
+    "publisher": {
+      "@id": "https://aipetportraitgenerator.net/#org"
+    }
+  }
+}

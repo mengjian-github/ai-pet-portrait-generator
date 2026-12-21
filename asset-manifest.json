@@ -1,7 +1,12 @@
 {
   "available": [
     "/images/sample-dog.jpg",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/pricing-price.svg",
+    "/images/entities/pricing-exports.svg",
+    "/images/entities/pricing-projects.svg",
+    "/images/entities/pricing-pets.svg",
+    "/images/entities/pricing-styles.svg"
   ],
   "missing": []
 }

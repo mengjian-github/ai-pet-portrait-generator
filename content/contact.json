@@ -1,35 +1,60 @@
 {
-  "title": "AI Pet Portrait Generator | Contact",
-  "description": "Report a portrait editor problem, suggest an improvement, or ask a privacy question through the contact form.",
+  "title": "Contact — AI Pet Portrait Generator",
+  "description": "Report a portrait problem, suggest an improvement or ask about privacy. Write through the form and leave a reply address if you would like an answer.",
   "h1": "Contact",
-  "heroText": "AI Pet Portrait Generator is an independent site run by its owner. Write through the form below and leave a reply address if you’d like an answer; there’s no fixed reply time.",
+  "heroText": "Write through the form below. Every message reaches the site's owner directly.",
   "ctas": [],
   "sections": [
     {
-      "id": "portrait-problem",
-      "title": "Report a portrait problem",
-      "body": "Tell us your device, browser and the last step that worked. If Export PNG failed, include the photo type, whether you picked Square or 4:5 and what happened when you opened the file. Describe your photo without sending it."
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Messages that let us act on them get answers fastest.",
+      "items": [
+        {
+          "title": "A portrait that looks wrong",
+          "body": "Tell us what you started from and what you expected: the photo you used (roughly what kind of animal and shot, not the file itself), the style chosen, and what went wrong in the result. Wrong edges around fur, dull eyes or a broken export are the most useful reports."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to make and what got in the way. Suggestions about formats, frames or styles go straight into the planning list."
+        },
+        {
+          "title": "Privacy or account questions",
+          "body": "Ask about photo handling, or request deletion of anything connected with an account you signed in with. Include the email on the account so the request can be acted on."
+        }
+      ]
     },
     {
-      "id": "suggestions",
-      "title": "Suggest an improvement",
-      "body": "What were you making? A specific example, like trying to brush around a cat’s whiskers on a phone, helps us understand what would make editing easier."
-    },
-    {
-      "id": "privacy-requests",
-      "title": "Ask about privacy",
-      "body": "For access, correction or deletion, identify the message or information you mean. The [Privacy Policy](/privacy/) explains how we handle your details."
-    },
-    {
-      "id": "outside-scope",
-      "title": "Printing and delivery",
-      "body": "For a question about a print order, delivery or refund, contact the shop that printed your portrait."
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Portraits are not printed, framed or shipped from here, and no print orders exist to change or refund. The editor keeps a real photograph recognizable; it does not redraw a pet from a text description or place animals in costumes or new scenes. These limits are set on purpose, so a message asking for them will not change the answer."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "url": "https://aipetportraitgenerator.net/contact/",
-    "name": "Contact"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact",
+        "url": "https://aipetportraitgenerator.net/contact/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Pet Portrait Generator",
+            "item": "https://aipetportraitgenerator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://aipetportraitgenerator.net/contact/"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,25 +1,40 @@
 {
   "title": "Cookie Policy — AI Pet Portrait Generator",
-  "description": "Cookie Policy for AI Pet Portrait Generator: data practices, commitments, and how to reach the operator.",
+  "description": "What AI Pet Portrait Generator stores in your browser: only what the tool needs to work. No advertising or tracking cookies.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AI Pet Portrait Generator. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "Short version: this site sets no advertising or tracking cookies. Your browser stores only what the tool itself needs.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. You can choose a photo and export a PNG in the [pet portrait editor](/) without signing in. Optional Google sign-in uses essential cookies: a security check for up to ten minutes and a session cookie and sign-in indicator for up to 30 days or until sign-out.\n\nIf we introduce analytics or advertising cookies, we will update this policy first and ask for consent before using them. The live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device. We don’t link one action to another or to you. Browsers sending Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-store",
+      "title": "What the site stores",
+      "body": "Because photos are processed on your device, the site needs no cookies to run the editor. Your browser may keep local settings for the tool — such as your last chosen style or frame — stored locally and never sent anywhere. If you sign in to a paid plan, an authentication cookie keeps you signed in; it is essential to the service and not used for tracking."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "AI Pet Portrait Generator is an independent site. The companies behind the browsers and products mentioned here do not operate, sponsor or endorse it. All trademarks belong to their respective owners. For questions about browser data, [contact the operator](/contact/)."
+      "id": "no-trackers",
+      "title": "No ads, no trackers",
+      "body": "We run no advertising network, analytics tracker or social-media pixel. Payments are handled by Stripe on their own pages, under Stripe's own privacy terms. AI Pet Portrait Generator is an independent site run by its owner and shares no data with third parties for marketing."
+    },
+    {
+      "id": "your-control",
+      "title": "Your control",
+      "body": "You can clear the site's stored data at any time in your browser's site-data settings; the tool will simply start fresh. For anything else about how your data is handled, see the [privacy policy](/privacy/) and the [Terms of Use](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-17"
+    "@id": "https://aipetportraitgenerator.net/cookies/#webpage",
+    "url": "https://aipetportraitgenerator.net/cookies/",
+    "name": "Cookie Policy — AI Pet Portrait Generator",
+    "publisher": {
+      "@id": "https://aipetportraitgenerator.net/#org"
+    }
   }
 }

@@ -1,0 +1,222 @@
+{
+  "title": "AI Pet Portrait Generator — Plans and Pricing",
+  "description": "Plans for turning one dog or cat photo into a printable portrait: monthly plans, a yearly option and a 30-day Keepsake Pass. No watermarks on any export.",
+  "h1": "Pricing",
+  "heroText": "Every plan is for the same job: turning one photo of your dog or cat into a portrait you can print and keep. The free tool already works without an account — the plans add more exports, more saved projects and more pets per portrait when you make portraits often.",
+  "ctas": [
+    {
+      "label": "Get Portrait Pro",
+      "href": "/api/pay/checkout",
+      "primary": false,
+      "action": "checkout",
+      "product": "portrait-pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Portrait Studio",
+      "href": "/api/pay/checkout",
+      "primary": true,
+      "action": "checkout",
+      "product": "portrait-studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the Keepsake Pass",
+      "href": "/api/pay/checkout",
+      "primary": false,
+      "action": "checkout",
+      "product": "keepsake-pass",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by how many portraits you make. Monthly plans renew until you cancel; the Keepsake Pass is a one-time purchase that lasts 30 days.",
+      "items": [
+        {
+          "title": "Keepsake Pass — $5.99 once, 30 days",
+          "body": "For one portrait: a memorial print, a gift, a cat portrait for a card. 60 exports in the month, 3 saved projects, up to 2 pets per portrait, all 6 signature styles. Does not renew."
+        },
+        {
+          "title": "Portrait Pro — $7.99 / month",
+          "body": "For regular use. 120 exports a month, 15 saved projects, up to 3 pets per portrait, all 6 signature styles. Cancel anytime."
+        },
+        {
+          "title": "Portrait Studio — $14.99 / month",
+          "body": "For heavy use or several pets. 400 exports a month, 100 saved projects, up to 5 pets per portrait, all 6 signature styles. Cancel anytime."
+        }
+      ]
+    },
+    {
+      "id": "yearly",
+      "title": "Yearly billing",
+      "body": "Both monthly plans also come as a yearly option: Portrait Pro at $79 a year and Portrait Studio at $149 a year — the same entitlements as their monthly twins, priced at roughly ten months instead of twelve. Every paid plan exports a watermark-free high-resolution PNG at 2400×2400 (square) or 2400×3000 (4:5).",
+      "items": [
+        {
+          "title": "Same rights on every plan",
+          "body": "Your photo stays on your device; exports carry no watermark and can be printed, framed or given away."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "",
+      "table": {
+        "caption": "Limits by plan",
+        "columns": [
+          "Keepsake Pass",
+          "Portrait Pro",
+          "Portrait Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$5.99 once (30 days)",
+              "$7.99 / month"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://aipetportraitgenerator.net/pricing/"
+          },
+          {
+            "cells": [
+              "Exports per month",
+              "60",
+              "120"
+            ],
+            "status": "working",
+            "recordKey": "pricing-exports",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://aipetportraitgenerator.net/pricing/"
+          },
+          {
+            "cells": [
+              "Saved projects",
+              "3",
+              "15"
+            ],
+            "status": "working",
+            "recordKey": "pricing-projects",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://aipetportraitgenerator.net/pricing/"
+          },
+          {
+            "cells": [
+              "Pets per portrait",
+              "2",
+              "3"
+            ],
+            "status": "working",
+            "recordKey": "pricing-pets",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://aipetportraitgenerator.net/pricing/"
+          },
+          {
+            "cells": [
+              "Signature styles",
+              "6",
+              "6"
+            ],
+            "status": "working",
+            "recordKey": "pricing-styles",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://aipetportraitgenerator.net/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my fur markings and pet name between plans?",
+      "answer": "Nothing changes in the result. Every plan, including the pass, keeps the same editor: your photo's face, fur markings and eyes are preserved, you can add your pet's name, and every export is a watermark-free high-resolution PNG. Plans differ only in how much you can make and store, not in quality."
+    },
+    {
+      "question": "How do renewals work?",
+      "answer": "Portrait Pro and Portrait Studio renew on the day of the month you first subscribed, at the price shown above. The Keepsake Pass is a one-time purchase and simply ends 30 days after you buy it — nothing renews, nothing to cancel."
+    },
+    {
+      "question": "Can I cancel a monthly plan?",
+      "answer": "Yes, anytime. Cancelling stops the next renewal and keeps your plan active until the end of the period you already paid for. Your saved projects stay available until the plan ends."
+    },
+    {
+      "question": "What is your refund policy?",
+      "answer": "If a plan is not what you expected, write to us through the [contact page](/contact/) with the email on the payment and what went wrong, and we will review your request. Full terms are on the [refund policy](/refund/) page."
+    },
+    {
+      "question": "Do I need an account for the free tool?",
+      "answer": "No. The free tool runs in your browser with no sign-up and no card. Sign-in is only needed if you buy a plan, so your purchases and saved projects are tied to you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://aipetportraitgenerator.net/pricing/#webpage",
+        "url": "https://aipetportraitgenerator.net/pricing/",
+        "name": "AI Pet Portrait Generator — Plans and Pricing",
+        "publisher": {
+          "@id": "https://aipetportraitgenerator.net/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://aipetportraitgenerator.net/#org",
+        "name": "AI Pet Portrait Generator",
+        "url": "https://aipetportraitgenerator.net/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens to my fur markings and pet name between plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing changes in the result. Every plan, including the pass, keeps the same editor: your photo's face, fur markings and eyes are preserved, you can add your pet's name, and every export is a watermark-free high-resolution PNG. Plans differ only in how much you can make and store, not in quality."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do renewals work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Portrait Pro and Portrait Studio renew on the day of the month you first subscribed, at the price shown above. The Keepsake Pass is a one-time purchase and simply ends 30 days after you buy it — nothing renews, nothing to cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel a monthly plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Cancelling stops the next renewal and keeps your plan active until the end of the period you already paid for. Your saved projects stay available until the plan ends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is your refund policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a plan is not what you expected, write to us through the contact page with the email on the payment and what went wrong, and we will review your request. Full terms are on the refund policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account for the free tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free tool runs in your browser with no sign-up and no card. Sign-in is only needed if you buy a plan, so your purchases and saved projects are tied to you."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

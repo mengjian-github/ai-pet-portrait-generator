@@ -1,35 +1,50 @@
 {
-  "title": "AI Pet Portrait Generator | Terms of Use",
-  "description": "Terms for using the free pet portrait editor, including photo permissions, sharing portraits and checking files before printing.",
+  "title": "Terms of Use — AI Pet Portrait Generator",
+  "description": "The terms for using AI Pet Portrait Generator: your photos stay yours, exports are yours to print and give, and the service is provided as is.",
   "h1": "Terms of Use",
-  "heroText": "AI Pet Portrait Generator is an independent site run by its owner. These terms cover which photos you may edit and what to check before sharing or printing a portrait.",
-  "ctas": [],
+  "heroText": "These terms cover the free tool and any paid plan on AI Pet Portrait Generator.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "photo-permission",
-      "title": "Permission to edit photos",
-      "body": "Only use the [free dog and cat photo editor](/) with photos you own or have permission to edit. If a photographer took the picture, ask whether you may also print the portrait, give copies away or share it online."
+      "id": "service",
+      "title": "What the service does",
+      "body": "AI Pet Portrait Generator is an independent site run by its owner. It edits one photo of a dog or cat on your own device: crop, focus and background adjustments, painted, ink and soft pastel styles, an optional pet name and frame, and a watermark-free high-resolution PNG export in square or 4:5. Free use needs no account; paid plans add export and storage limits described on the [pricing page](/pricing/)."
     },
     {
-      "id": "sharing-portraits",
-      "title": "Sharing your portrait",
-      "body": "Applying a style or exporting a PNG does not transfer ownership of the original or give you additional rights to publish it. Before posting a portrait, check for personal details such as a phone number on a collar tag. Leave Pet name blank if you prefer to share just the picture."
+      "id": "your-content",
+      "title": "Your photos and portraits",
+      "body": "You keep all rights to the photos you upload and the portraits you export. The photos are processed on your device and are not uploaded to us, so we never store, claim or license them. You may print, frame, gift or use your portraits personally — for example as a memorial print for a pet you lost. You confirm you own or have permission to use every photo you edit, and that it shows a pet, not a person."
     },
     {
-      "id": "printing-portraits",
-      "title": "Before you order a print",
-      "body": "Review the downloaded PNG before placing an order. Check the spelling of the name, the outline of the ears and any markings you want to preserve. Match the square or 4:5 crop to your printer’s preview, allowing for the part a mat will cover."
+      "id": "acceptable-use",
+      "title": "Fair use",
+      "body": "Do not use the site to process images of people as pets, to infringe others' rights, or to attempt to break, overload or reverse-engineer the service. We may suspend access for abuse."
     },
     {
-      "id": "questions-about-terms",
-      "title": "Questions about these terms",
-      "body": "Use the [contact form](/contact/) to describe how you intend to use the finished portrait. You don’t need to send a photo. The [Privacy Policy](/privacy/) explains what happens to your edits and your message."
+      "id": "disclaimer",
+      "title": "No warranty, no affiliation",
+      "body": "The service is provided \"as is\" without warranties of any kind. AI Pet Portrait Generator is independent and not affiliated with, endorsed by or connected to any pet, breed, brand or other portrait tool named on this site. To the fullest extent the law allows, our liability to you is limited to the amount you paid us in the past 12 months."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "We may update these terms as the service changes; the current version always lives on this page. Questions about the terms go through the [contact page](/contact/), and privacy details through the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": "https://aipetportraitgenerator.net/terms/#webpage",
     "url": "https://aipetportraitgenerator.net/terms/",
-    "name": "Terms of Use"
+    "name": "Terms of Use — AI Pet Portrait Generator",
+    "publisher": {
+      "@id": "https://aipetportraitgenerator.net/#org"
+    }
   }
 }
