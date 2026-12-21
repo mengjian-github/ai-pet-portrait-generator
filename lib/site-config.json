@@ -6,608 +6,309 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Pet Portrait Generator — Free Dog & Cat Photo Editor",
-    "description": "Turn a dog or cat photo into a printable portrait in your browser: painted, ink or soft pastel styles, name and frame, high-resolution PNG, no upload.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "b928d83bb566d20f2140b4ab6ac667c781243334740ac8b2323f16b8524c750b",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:ef39f6c2263a84e8d1679ce245d6d86f487fbc728bd33cb8cb179249af544fbe",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — AI Pet Portrait Generator",
-    "description": "How your pet photo, pet name and settings are handled: the portrait is made in your browser, and no server receives your picture or your edits.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Photo Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7c776fadb764bd0b51932ad00e73d72d4afd52aefbb4888a5061acc8c132375c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1f9e5cd8319db73dd41ee0869b91f2383aa877fc194b9e727f785c6392a13553",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact — AI Pet Portrait Generator",
-    "description": "Report a portrait problem, suggest an improvement or ask about privacy. Write through the form and leave a reply address if you would like an answer.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1d437b9c358f277a1ba0717fe0ecd1fd1ce652e9422b1bbfe47f8c70dd9d3842",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e60b66cd99a1f00baa82251d2d0646b1e03c1a643157ba648f1794e692ca8d0e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — AI Pet Portrait Generator",
-    "description": "The terms for using AI Pet Portrait Generator: your photos stay yours, exports are yours to print and give, and the service is provided as is.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e64ff0e217de658f48dbf3a472d7deb697e4813fb87014e282108015e0fd58e4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2c2a947c1cadadce47f9c39dc000e2787222d11391ac5a3ef17753a99ced6948",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — AI Pet Portrait Generator",
-    "description": "What AI Pet Portrait Generator stores in your browser: only what the tool needs to work. No advertising or tracking cookies.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1a5025b4fd07374d2d4094af1201393fc82bdb9cf82a62c252fecbd6e6cebdbe",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:124ed73eb7b6f380563ebd0656188d6c4325c7b1fc8fd7998fc8d77cb939166f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Pet Portrait Generator — Plans and Pricing",
-    "description": "Plans for turning one dog or cat photo into a printable portrait: monthly plans, a yearly option and a 30-day Keepsake Pass. No watermarks on any export.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "AI Pet Portrait Generator — Plans and Pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "b6a7181f1afff38cec09f030ecdd61b09950d9dbda1983fd985e7f294200259a",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:9523d0e9ba0065f0d7def9a50e990cf3e02479524223bd8b38c4fdec85961301",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy — AI Pet Portrait Generator",
-    "description": "How to request a refund or cancel a plan on AI Pet Portrait Generator, and what happens to your saved projects when a plan ends.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy — AI Pet Portrait Generator",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8b29e2cd4c110da2aff517e9f10a536b3722a7fc1b6cf641af8fe476a043581b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5a63a92a06577c08756204603dfe3ad1a3900a178219a7da26c4008ac7638493",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Pet Portrait Generator — Free Dog & Cat Photo Editor",
+      "description": "Turn a dog or cat photo into a printable portrait in your browser: painted, ink or soft pastel styles, name and frame, high-resolution PNG, no upload.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b928d83bb566d20f2140b4ab6ac667c781243334740ac8b2323f16b8524c750b",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ef39f6c2263a84e8d1679ce245d6d86f487fbc728bd33cb8cb179249af544fbe",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — AI Pet Portrait Generator",
+      "description": "How your pet photo, pet name and settings are handled: the portrait is made in your browser, and no server receives your picture or your edits.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Photo Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7c776fadb764bd0b51932ad00e73d72d4afd52aefbb4888a5061acc8c132375c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1f9e5cd8319db73dd41ee0869b91f2383aa877fc194b9e727f785c6392a13553",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — AI Pet Portrait Generator",
+      "description": "Report a portrait problem, suggest an improvement or ask about privacy. Write through the form and leave a reply address if you would like an answer.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1d437b9c358f277a1ba0717fe0ecd1fd1ce652e9422b1bbfe47f8c70dd9d3842",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e60b66cd99a1f00baa82251d2d0646b1e03c1a643157ba648f1794e692ca8d0e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — AI Pet Portrait Generator",
+      "description": "The terms for using AI Pet Portrait Generator: your photos stay yours, exports are yours to print and give, and the service is provided as is.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e64ff0e217de658f48dbf3a472d7deb697e4813fb87014e282108015e0fd58e4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2c2a947c1cadadce47f9c39dc000e2787222d11391ac5a3ef17753a99ced6948",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — AI Pet Portrait Generator",
+      "description": "What AI Pet Portrait Generator stores in your browser: only what the tool needs to work. No advertising or tracking cookies.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1a5025b4fd07374d2d4094af1201393fc82bdb9cf82a62c252fecbd6e6cebdbe",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:124ed73eb7b6f380563ebd0656188d6c4325c7b1fc8fd7998fc8d77cb939166f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Pet Portrait Generator — Plans and Pricing",
+      "description": "Plans for turning one dog or cat photo into a printable portrait: monthly plans, a yearly option and a 30-day Keepsake Pass. No watermarks on any export.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "AI Pet Portrait Generator — Plans and Pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b6a7181f1afff38cec09f030ecdd61b09950d9dbda1983fd985e7f294200259a",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:9523d0e9ba0065f0d7def9a50e990cf3e02479524223bd8b38c4fdec85961301",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — AI Pet Portrait Generator",
+      "description": "How to request a refund or cancel a plan on AI Pet Portrait Generator, and what happens to your saved projects when a plan ends.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy — AI Pet Portrait Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8b29e2cd4c110da2aff517e9f10a536b3722a7fc1b6cf641af8fe476a043581b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5a63a92a06577c08756204603dfe3ad1a3900a178219a7da26c4008ac7638493",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f6f9f7",
-  "surface": "#ffffff",
-  "text": "#1a2b22",
-  "accent": "#1f5c44",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "Sunlit studio gallery bench: a soft studio-sage first-screen",
-  "navigationModel": "Left-aligned gallery-eye mark and wordmark, four compact stu",
-  "heroComposition": "One compact H1 title on the studio-sage field directly above",
-  "radiusFamily": "14px outer workbench and plan cards, 9px buttons, fields and",
-  "buttonGeometry": "52px filled primary button in deep studio emerald with white",
-  "surfaceTreatment": "Layered flat lightness steps only: fresh plaster-sage readin",
-  "backgroundTexture": "None. Separation comes strictly from clean flat tone steps,",
-  "dataDisplay": "The portrait canvas shows the real live before/after split s",
-  "iconLanguage": "2px rounded strokes on a 20px grid in deep pine ink or emera",
-  "sectionSequence": [
-    "header",
-    "studio-sage-stage-with-workbench",
-    "short-answer-under-tool",
-    "sample-photo-specimen-spread",
-    "styles-editorial-spread",
-    "print-spec-rail",
-    "studio-disclosure-faq",
-    "closing-underlined-verb",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Buttons shift fill and lift 1px on hover and press down 1px",
-    "High-res PNG export renders a smooth horizontal progress bar",
-    "Finished portrait mat enters with a clean 180ms opacity sett"
-  ],
-  "typeScale": 1.28,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 74,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#f6f9f7",
     "surface": "#ffffff",
     "text": "#1a2b22",
     "accent": "#1f5c44",
-    "secondary": "#d8e5dc",
-    "gradient": {
-      "angle": 180,
-      "from": "#dce6e2",
-      "to": "#b6cac1"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "Sunlit studio gallery bench: a soft studio-sage first-screen",
+    "navigationModel": "Left-aligned gallery-eye mark and wordmark, four compact stu",
+    "heroComposition": "One compact H1 title on the studio-sage field directly above",
+    "radiusFamily": "14px outer workbench and plan cards, 9px buttons, fields and",
+    "buttonGeometry": "52px filled primary button in deep studio emerald with white",
+    "surfaceTreatment": "Layered flat lightness steps only: fresh plaster-sage readin",
+    "backgroundTexture": "None. Separation comes strictly from clean flat tone steps,",
+    "dataDisplay": "The portrait canvas shows the real live before/after split s",
+    "iconLanguage": "2px rounded strokes on a 20px grid in deep pine ink or emera",
+    "sectionSequence": [
+      "header",
+      "studio-sage-stage-with-workbench",
+      "short-answer-under-tool",
+      "sample-photo-specimen-spread",
+      "styles-editorial-spread",
+      "print-spec-rail",
+      "studio-disclosure-faq",
+      "closing-underlined-verb",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Buttons shift fill and lift 1px on hover and press down 1px",
+      "High-res PNG export renders a smooth horizontal progress bar",
+      "Finished portrait mat enters with a clean 180ms opacity sett"
+    ],
+    "typeScale": 1.28,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 74,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#f6f9f7",
+      "surface": "#ffffff",
+      "text": "#1a2b22",
+      "accent": "#1f5c44",
+      "secondary": "#d8e5dc",
+      "gradient": {
+        "angle": 180,
+        "from": "#dce6e2",
+        "to": "#b6cac1"
+      },
+      "font": "'Work Sans', system-ui, -apple-system, sans-serif",
+      "headingFont": "'Lora', Georgia, serif"
     },
-    "font": "'Work Sans', system-ui, -apple-system, sans-serif",
-    "headingFont": "'Lora', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "Tool home shows only one compact H1 in Lora 600 on the studi",
-    "tool": "One full-width bounded white workbench card with empty dropz",
-    "cards": "Default content items are frameless studio definition entrie",
-    "faq": "Single-column stacked disclosure with question above answer,",
-    "actions": "Closing band sits on the studio-sage ground with one underli"
-  },
-  "aestheticDirection": "studio-sage-gallery-mat",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.35,
-      "section": 1.4
+    "variantDefaults": {
+      "hero": "Tool home shows only one compact H1 in Lora 600 on the studi",
+      "tool": "One full-width bounded white workbench card with empty dropz",
+      "cards": "Default content items are frameless studio definition entrie",
+      "faq": "Single-column stacked disclosure with question above answer,",
+      "actions": "Closing band sits on the studio-sage ground with one underli"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.2, 0, 0.2, 1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Keep the eyes, frame the memory.",
-    "lede": "Turn a dog or cat photo into a watermark-free printable portrait in your browser, with no upload and no sign-in required."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "gallery-white-header"
+    "aestheticDirection": "studio-sage-gallery-mat",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.35,
+        "section": 1.4
       },
-      {
-        "type": "stack",
-        "variant": "atelier-sage-stage",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "compact-studio-title"
-          },
-          {
-            "type": "group",
-            "variant": "editor-frame",
-            "children": [
-              {
-                "type": "tool",
-                "variant": "portrait-workbench-split",
-                "capability": "pet-portrait-editor"
-              },
-              {
-                "type": "toast",
-                "variant": "workbench-status-line",
-                "label": "Local editor status line inside the bounded workbench"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "short-answer-under-tool",
-        "source": "opening"
-      },
-      {
-        "type": "row",
-        "variant": "sample-specimen-spread",
-        "children": [
-          {
-            "type": "media",
-            "variant": "archival-mat-photo",
-            "source": "sample-and-photo-choice",
-            "span": 5
-          },
-          {
-            "type": "prose",
-            "variant": "specimen-list",
-            "source": "sample-and-photo-choice",
-            "span": 7
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "variant": "studio-editorial-spread",
-        "source": "styles-and-edits"
-      },
-      {
-        "type": "timeline",
-        "variant": "print-spec-rail",
-        "source": "print-and-export"
-      },
-      {
-        "type": "faq",
-        "variant": "studio-disclosure-list"
-      },
-      {
-        "type": "actions",
-        "variant": "closing-underlined-verb",
-        "source": "closing"
-      },
-      {
-        "type": "footer",
-        "variant": "deep-pine-studio-footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2, 0, 0.2, 1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "gallery-white-header"
-        },
-        {
-          "type": "hero",
-          "variant": "compact-pricing-header"
-        },
-        {
-          "type": "cards",
-          "variant": "pricing-tiers-grid",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "studio-comparison-table",
-          "source": "compare",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "studio-disclosure-list"
-        },
-        {
-          "type": "footer",
-          "variant": "deep-pine-studio-footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Keep the eyes, frame the memory.",
+      "lede": "Turn a dog or cat photo into a watermark-free printable portrait in your browser, with no upload and no sign-in required."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "gallery-white-header"
-        },
-        {
-          "type": "hero",
-          "variant": "compact-inner-header"
-        },
-        {
-          "type": "group",
-          "variant": "contact-form-card",
-          "children": [
-            {
-              "type": "toast",
-              "variant": "contact-status-line",
-              "label": "Message delivery status line"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-to-write",
-              "span": 6
-            },
-            {
-              "type": "prose",
-              "source": "what-we-cannot-help-with",
-              "span": 6
-            }
-          ]
-        },
-        {
-          "type": "footer",
-          "variant": "deep-pine-studio-footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "gallery-white-header"
-        },
-        {
-          "type": "hero",
-          "variant": "compact-inner-header"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-process"
-        },
-        {
-          "type": "prose",
-          "source": "retention-and-rights"
-        },
-        {
-          "type": "footer",
-          "variant": "deep-pine-studio-footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "gallery-white-header"
-        },
-        {
-          "type": "hero",
-          "variant": "compact-inner-header"
-        },
-        {
-          "type": "prose",
-          "source": "service"
-        },
-        {
-          "type": "prose",
-          "source": "your-content"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "disclaimer"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer",
-          "variant": "deep-pine-studio-footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "gallery-white-header"
-        },
-        {
-          "type": "hero",
-          "variant": "compact-inner-header"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-store"
-        },
-        {
-          "type": "prose",
-          "source": "no-trackers"
-        },
-        {
-          "type": "prose",
-          "source": "your-control"
-        },
-        {
-          "type": "footer",
-          "variant": "deep-pine-studio-footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "gallery-white-header"
-        },
-        {
-          "type": "hero",
-          "variant": "compact-inner-header"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-request"
-        },
-        {
-          "type": "prose",
-          "source": "subscriptions"
-        },
-        {
-          "type": "prose",
-          "source": "keepsake-pass"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs"
-        },
-        {
-          "type": "footer",
-          "variant": "deep-pine-studio-footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -689,355 +390,677 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "gallery-white-header"
+          },
+          {
+            "type": "hero",
+            "variant": "compact-pricing-header"
+          },
+          {
+            "type": "cards",
+            "variant": "pricing-tiers-grid",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "studio-comparison-table",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "studio-disclosure-list"
+          },
+          {
+            "type": "footer",
+            "variant": "deep-pine-studio-footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "gallery-white-header"
+          },
+          {
+            "type": "hero",
+            "variant": "compact-inner-header"
+          },
+          {
+            "type": "group",
+            "variant": "contact-form-card",
+            "children": [
+              {
+                "type": "toast",
+                "variant": "contact-status-line",
+                "label": "Message delivery status line"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-to-write",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "source": "what-we-cannot-help-with",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "deep-pine-studio-footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "gallery-white-header"
+          },
+          {
+            "type": "hero",
+            "variant": "compact-inner-header"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-process"
+          },
+          {
+            "type": "prose",
+            "source": "retention-and-rights"
+          },
+          {
+            "type": "footer",
+            "variant": "deep-pine-studio-footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "gallery-white-header"
+          },
+          {
+            "type": "hero",
+            "variant": "compact-inner-header"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "your-content"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "disclaimer"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer",
+            "variant": "deep-pine-studio-footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "gallery-white-header"
+          },
+          {
+            "type": "hero",
+            "variant": "compact-inner-header"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-store"
+          },
+          {
+            "type": "prose",
+            "source": "no-trackers"
+          },
+          {
+            "type": "prose",
+            "source": "your-control"
+          },
+          {
+            "type": "footer",
+            "variant": "deep-pine-studio-footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "gallery-white-header"
+          },
+          {
+            "type": "hero",
+            "variant": "compact-inner-header"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "keepsake-pass"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs"
+          },
+          {
+            "type": "footer",
+            "variant": "deep-pine-studio-footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "gallery-white-header"
+          },
+          {
+            "type": "stack",
+            "variant": "atelier-sage-stage",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-studio-title"
+              },
+              {
+                "type": "group",
+                "variant": "editor-frame",
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "portrait-workbench-split",
+                    "capability": "pet-portrait-editor"
+                  },
+                  {
+                    "type": "toast",
+                    "variant": "workbench-status-line",
+                    "label": "Local editor status line inside the bounded workbench"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "short-answer-under-tool",
+            "source": "opening"
+          },
+          {
+            "type": "row",
+            "variant": "sample-specimen-spread",
+            "children": [
+              {
+                "type": "media",
+                "variant": "archival-mat-photo",
+                "source": "sample-and-photo-choice",
+                "span": 5
+              },
+              {
+                "type": "prose",
+                "variant": "specimen-list",
+                "source": "sample-and-photo-choice",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "studio-editorial-spread",
+            "source": "styles-and-edits"
+          },
+          {
+            "type": "timeline",
+            "variant": "print-spec-rail",
+            "source": "print-and-export"
+          },
+          {
+            "type": "faq",
+            "variant": "studio-disclosure-list"
+          },
+          {
+            "type": "actions",
+            "variant": "closing-underlined-verb",
+            "source": "closing"
+          },
+          {
+            "type": "footer",
+            "variant": "deep-pine-studio-footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "pet-portrait-editor",
-    "title": "AI Pet Portrait Generator",
-    "jtbd": "Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG.",
-    "inputs": [
-      {
-        "id": "photo",
-        "kind": "file",
-        "label": "Pet photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "Phone or camera JPEG/PNG/WebP photo up to 24 MB",
-          "content": "One dog or cat portrait photo with visible face, eyes and fur markings"
+    {
+      "id": "pet-portrait-editor",
+      "title": "AI Pet Portrait Generator",
+      "jtbd": "Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Pet photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "Phone or camera JPEG/PNG/WebP photo up to 24 MB",
+            "content": "One dog or cat portrait photo with visible face, eyes and fur markings"
+          }
+        },
+        {
+          "id": "use-sample",
+          "kind": "select",
+          "label": "Photo source",
+          "options": [
+            {
+              "value": "upload",
+              "label": "Use my photo"
+            },
+            {
+              "value": "sample",
+              "label": "Try sample dog photo"
+            }
+          ]
+        },
+        {
+          "id": "style",
+          "kind": "select",
+          "label": "Portrait style",
+          "required": true,
+          "options": [
+            {
+              "value": "painted",
+              "label": "Classic painted"
+            },
+            {
+              "value": "ink",
+              "label": "Ink sketch"
+            },
+            {
+              "value": "pastel",
+              "label": "Soft pastel"
+            }
+          ]
+        },
+        {
+          "id": "aspect",
+          "kind": "select",
+          "label": "Print format",
+          "required": true,
+          "options": [
+            {
+              "value": "square",
+              "label": "Square (2400 x 2400)"
+            },
+            {
+              "value": "portrait",
+              "label": "4:5 Portrait (2400 x 3000)"
+            }
+          ]
+        },
+        {
+          "id": "focus",
+          "kind": "select",
+          "label": "Focus and background",
+          "options": [
+            {
+              "value": "auto-pet",
+              "label": "Auto pet selection (on-device AI)"
+            },
+            {
+              "value": "full-photo",
+              "label": "Full photo"
+            }
+          ]
+        },
+        {
+          "id": "pet-name",
+          "kind": "text",
+          "label": "Pet name",
+          "placeholder": "Optional name on portrait"
+        },
+        {
+          "id": "frame",
+          "kind": "select",
+          "label": "Frame",
+          "options": [
+            {
+              "value": "none",
+              "label": "No frame"
+            },
+            {
+              "value": "gallery-mat",
+              "label": "Gallery mat"
+            },
+            {
+              "value": "warm-walnut",
+              "label": "Warm walnut"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "High-resolution portrait PNG",
+        "description": "A watermark-free 2400x2400 or 2400x3000 PNG rendered locally from the chosen pet photo or sample with the selected style, focus, pet name and frame, alongside a live before/after preview."
       },
-      {
-        "id": "use-sample",
-        "kind": "select",
-        "label": "Photo source",
-        "options": [
-          {
-            "value": "upload",
-            "label": "Use my photo"
+      "acceptance": [
+        {
+          "id": "sample-painted-square",
+          "given": {
+            "use-sample": "sample",
+            "style": "painted",
+            "aspect": "square",
+            "focus": "auto-pet",
+            "pet-name": "Buster",
+            "frame": "gallery-mat"
           },
-          {
-            "value": "sample",
-            "label": "Try sample dog photo"
-          }
-        ]
-      },
-      {
-        "id": "style",
-        "kind": "select",
-        "label": "Portrait style",
-        "required": true,
-        "options": [
-          {
-            "value": "painted",
-            "label": "Classic painted"
-          },
-          {
-            "value": "ink",
-            "label": "Ink sketch"
-          },
-          {
-            "value": "pastel",
-            "label": "Soft pastel"
-          }
-        ]
-      },
-      {
-        "id": "aspect",
-        "kind": "select",
-        "label": "Print format",
-        "required": true,
-        "options": [
-          {
-            "value": "square",
-            "label": "Square (2400 x 2400)"
-          },
-          {
-            "value": "portrait",
-            "label": "4:5 Portrait (2400 x 3000)"
-          }
-        ]
-      },
-      {
-        "id": "focus",
-        "kind": "select",
-        "label": "Focus and background",
-        "options": [
-          {
-            "value": "auto-pet",
-            "label": "Auto pet selection (on-device AI)"
-          },
-          {
-            "value": "full-photo",
-            "label": "Full photo"
-          }
-        ]
-      },
-      {
-        "id": "pet-name",
-        "kind": "text",
-        "label": "Pet name",
-        "placeholder": "Optional name on portrait"
-      },
-      {
-        "id": "frame",
-        "kind": "select",
-        "label": "Frame",
-        "options": [
-          {
-            "value": "none",
-            "label": "No frame"
-          },
-          {
-            "value": "gallery-mat",
-            "label": "Gallery mat"
-          },
-          {
-            "value": "warm-walnut",
-            "label": "Warm walnut"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "High-resolution portrait PNG",
-      "description": "A watermark-free 2400x2400 or 2400x3000 PNG rendered locally from the chosen pet photo or sample with the selected style, focus, pet name and frame, alongside a live before/after preview."
-    },
-    "acceptance": [
-      {
-        "id": "sample-painted-square",
-        "given": {
-          "use-sample": "sample",
-          "style": "painted",
-          "aspect": "square",
-          "focus": "auto-pet",
-          "pet-name": "Buster",
-          "frame": "gallery-mat"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2400 x 2400"
+            },
+            {
+              "kind": "contains",
+              "value": "Classic painted"
+            },
+            {
+              "kind": "contains",
+              "value": "Buster"
+            },
+            {
+              "kind": "contains",
+              "value": "Download PNG"
+            }
+          ],
+          "expectedState": "success"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "2400 x 2400"
+        {
+          "id": "sample-ink-portrait",
+          "given": {
+            "use-sample": "sample",
+            "style": "ink",
+            "aspect": "portrait",
+            "focus": "full-photo",
+            "pet-name": "Luna",
+            "frame": "warm-walnut"
           },
-          {
-            "kind": "contains",
-            "value": "Classic painted"
-          },
-          {
-            "kind": "contains",
-            "value": "Buster"
-          },
-          {
-            "kind": "contains",
-            "value": "Download PNG"
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "sample-ink-portrait",
-        "given": {
-          "use-sample": "sample",
-          "style": "ink",
-          "aspect": "portrait",
-          "focus": "full-photo",
-          "pet-name": "Luna",
-          "frame": "warm-walnut"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "2400 x 3000"
-          },
-          {
-            "kind": "contains",
-            "value": "Ink sketch"
-          },
-          {
-            "kind": "contains",
-            "value": "Luna"
-          }
-        ],
-        "expectedState": "success"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2400 x 3000"
+            },
+            {
+              "kind": "contains",
+              "value": "Ink sketch"
+            },
+            {
+              "kind": "contains",
+              "value": "Luna"
+            }
+          ],
+          "expectedState": "success"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Your photo is decoded, styled and exported entirely in your browser. No image or edit leaves your device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Your photo is decoded, styled and exported entirely in your browser. No image or edit leaves your device."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
+  "publicSalesAllowed": true,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "3be6e109e26d0bbb549b8ad74d4ea81d7635744124a44d88d0d2a04c5baa762a",
   "assetPlan": [
-  {
-    "path": "/images/sample-dog.jpg",
-    "subject": "Black-and-white close-up portrait of a dog looking up at the camera",
-    "purpose": "",
-    "alt": "Close-up photograph of a black-and-white dog looking up toward the camera with clear eyes and fur markings",
-    "source": "https://images.pexels.com/photos/3658120/pexels-photo-3658120.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-black-and-whitd-dog-3658120/",
-    "license": "pexels-license",
-    "attribution": "Orlando Allo via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "sample-and-photo-choice",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set in the left 5-column bay of the sample section inside a clean white archival mat with a subtle sage border, echoing the portrait canvas frame in the editor",
-    "shape": "12px studio corner radius inside an archival mat frame",
-    "caption": "The built-in sample photo by Orlando Allo, ready to load in the editor to test styles before choosing your own picture."
-  },
-  {
-    "path": "/images/entities/pricing-price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-exports.svg",
-    "subject": "Exports per month",
-    "purpose": "",
-    "alt": "Exports per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-exports",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-projects.svg",
-    "subject": "Saved projects",
-    "purpose": "",
-    "alt": "Saved projects",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-projects",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-pets.svg",
-    "subject": "Pets per portrait",
-    "purpose": "",
-    "alt": "Pets per portrait",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-pets",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-styles.svg",
-    "subject": "Signature styles",
-    "purpose": "",
-    "alt": "Signature styles",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-styles",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/sample-dog.jpg",
+      "subject": "Black-and-white close-up portrait of a dog looking up at the camera",
+      "purpose": "",
+      "alt": "Close-up photograph of a black-and-white dog looking up toward the camera with clear eyes and fur markings",
+      "source": "https://images.pexels.com/photos/3658120/pexels-photo-3658120.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-black-and-whitd-dog-3658120/",
+      "license": "pexels-license",
+      "attribution": "Orlando Allo via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "sample-and-photo-choice",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set in the left 5-column bay of the sample section inside a clean white archival mat with a subtle sage border, echoing the portrait canvas frame in the editor",
+      "shape": "12px studio corner radius inside an archival mat frame",
+      "caption": "The built-in sample photo by Orlando Allo, ready to load in the editor to test styles before choosing your own picture."
+    },
+    {
+      "path": "/images/entities/pricing-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-exports.svg",
+      "subject": "Exports per month",
+      "purpose": "",
+      "alt": "Exports per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-exports",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-projects.svg",
+      "subject": "Saved projects",
+      "purpose": "",
+      "alt": "Saved projects",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-projects",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-pets.svg",
+      "subject": "Pets per portrait",
+      "purpose": "",
+      "alt": "Pets per portrait",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-pets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-styles.svg",
+      "subject": "Signature styles",
+      "purpose": "",
+      "alt": "Signature styles",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-styles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root {\n  --background: #F6F9F7;\n  --surface: #FFFFFF;\n  --surface-alt: #EBF2EE;\n  --stage: #D8E5DC;\n  --text: #1A2B22;\n  --text-muted: #43594E;\n  --accent: #1F5C44;\n  --accent-hover: #164433;\n  --accent-active: #0F2E21;\n  --on-accent: #FFFFFF;\n  --line: #C7D8CE;\n  --line-strong: #8EA99B;\n  --danger: #8C1D18;\n  --radius: 14px;\n  --radius-sm: 9px;\n  --font-heading: 'Lora', Georgia, serif;\n  --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\n}\n\nhtml {\n  background: var(--background);\n  color: var(--text);\n  font-family: var(--font-body);\n}\n\nbody {\n  background: var(--background);\n  color: var(--text);\n  line-height: 1.6;\n}\n\nh1, h2, h3 {\n  font-family: var(--font-heading);\n  color: var(--text);\n  text-wrap: balance;\n}\n\np, li, dd {\n  text-wrap: pretty;\n}\n\n.ss-header {\n  background: var(--surface);\n  border-bottom: 1px solid var(--line);\n}\n\n.ss-brand-name {\n  font-family: var(--font-heading);\n  color: var(--text);\n  font-weight: 600;\n}\n\n.ss-hero {\n  background: var(--stage);\n}\n\n.ss-tool {\n  background: var(--surface);\n  border: 2px solid var(--line-strong);\n  border-radius: var(--radius);\n}\n\n.ss-drop {\n  background: var(--surface-alt);\n  border: 2px dashed var(--line-strong);\n  border-radius: var(--radius-sm);\n  text-align: center;\n  padding: 40px 24px;\n  transition: background-color 150ms ease, border-color 150ms ease;\n}\n\n.ss-drop:hover,\n.ss-drop.is-dragover {\n  background: #DDE9E2;\n  border-color: var(--accent);\n  border-style: solid;\n}\n\n.ss-fields input[type=\"text\"],\n.ss-fields input[type=\"email\"],\n.ss-fields input[type=\"tel\"],\n.ss-fields input[type=\"url\"],\n.ss-fields input[type=\"number\"],\n.ss-fields input[type=\"search\"],\n.ss-fields textarea,\n.ss-fields select {\n  background: var(--surface);\n  color: var(--text);\n  border: 1.5px solid var(--line-strong);\n  border-radius: var(--radius-sm);\n  min-height: 44px;\n  font-size: 16px;\n  transition: border-color 150ms ease, background-color 150ms ease;\n}\n\n.ss-fields select {\n  appearance: none;\n  padding-right: 36px;\n}\n\n.select-wrap {\n  position: relative;\n}\n\n.select-wrap::after {\n  content: \"\";\n  position: absolute;\n  right: 14px;\n  top: 50%;\n  width: 8px;\n  height: 8px;\n  border-right: 2px solid var(--accent);\n  border-bottom: 2px solid var(--accent);\n  transform: translateY(-65%) rotate(45deg);\n  pointer-events: none;\n}\n\n.ss-fields input:hover,\n.ss-fields textarea:hover,\n.ss-fields select:hover {\n  border-color: var(--accent);\n  background: var(--surface-alt);\n}\n\n.ss-fields input:focus-visible,\n.ss-fields textarea:focus-visible,\n.ss-fields select:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 2px;\n  border-color: var(--accent);\n}\n\n.ss-fields input:disabled,\n.ss-fields textarea:disabled,\n.ss-fields select:disabled {\n  background: var(--surface-alt);\n  color: var(--text-muted);\n  border-color: var(--line);\n  cursor: not-allowed;\n}\n\nbutton.ss-primary {\n  background: var(--accent);\n  border: 2px solid var(--accent);\n  color: var(--on-accent);\n  border-radius: var(--radius-sm);\n  font-weight: 600;\n  min-height: 52px;\n  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;\n}\n\nbutton.ss-primary:hover {\n  background: var(--accent-hover);\n  border-color: var(--accent-hover);\n}\n\nbutton.ss-primary:active {\n  background: var(--accent-active);\n  border-color: var(--accent-active);\n  transform: translateY(1px);\n}\n\nbutton.ss-primary:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 3px;\n}\n\nbutton.ss-primary[aria-disabled=\"true\"],\nbutton.ss-primary:disabled {\n  background: #4D6E5E;\n  border-color: #4D6E5E;\n  color: #FFFFFF;\n  cursor: not-allowed;\n}\n\n.ss-secondary {\n  background: var(--surface);\n  border: 2px solid var(--accent);\n  color: var(--accent);\n  border-radius: var(--radius-sm);\n  min-height: 44px;\n  font-weight: 600;\n  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;\n}\n\n.ss-secondary:hover {\n  background: var(--surface-alt);\n}\n\n.ss-secondary:active {\n  background: var(--stage);\n}\n\n.ss-secondary:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 2px;\n}\n\n.ss-secondary:disabled {\n  background: var(--surface-alt);\n  border-color: var(--line-strong);\n  color: #536B5F;\n  cursor: not-allowed;\n}\n\n.studio-range {\n  -webkit-appearance: none;\n  appearance: none;\n  width: 100%;\n  height: 8px;\n  background: var(--surface-alt);\n  border: 1.5px solid var(--line-strong);\n  border-radius: 999px;\n  outline: none;\n}\n\n.studio-range::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  appearance: none;\n  width: 22px;\n  height: 22px;\n  border-radius: 50%;\n  background: var(--accent);\n  border: 2px solid var(--surface);\n  cursor: pointer;\n}\n\n.studio-range::-moz-range-thumb {\n  width: 22px;\n  height: 22px;\n  border-radius: 50%;\n  background: var(--accent);\n  border: 2px solid var(--surface);\n  cursor: pointer;\n}\n\n.studio-range:focus-visible {\n  outline: 3px solid var(--accent);\n  outline-offset: 3px;\n}\n\n.studio-range:hover {\n  border-color: var(--accent);\n}\n\n.studio-range:disabled {\n  opacity: 0.55;\n  cursor: not-allowed;\n}\n\n.portrait-mat {\n  background: #F8FAF9;\n  border: 1px solid var(--line);\n  border-radius: 6px;\n  padding: 18px 18px 34px 18px;\n}\n\n.ss-footer {\n  background: var(--accent-active);\n  color: #E6F0EA;\n}\n\n.ss-footer a {\n  color: #FFFFFF;\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    transition-duration: 0.01ms !important;\n    animation-duration: 0.01ms !important;\n  }\n}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "pet-portrait-editor"
+    "executableCapabilityIds": [
+      "pet-portrait-editor"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap"],
   "ogImage": "/images/sample-dog.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Studio",
-    "links": [
-      {
-        "label": "Portrait editor",
-        "href": "/"
-      },
-      {
-        "label": "Plans and pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Photo privacy and policies",
-    "links": [
-      {
-        "label": "Photo privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Studio",
+      "links": [
+        {
+          "label": "Portrait editor",
+          "href": "/"
+        },
+        {
+          "label": "Plans and pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Photo privacy and policies",
+      "links": [
+        {
+          "label": "Photo privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Pet Portrait Generator is an independent pet portrait studio. Your photos are processed locally in your browser, and the built-in sample photograph is by Orlando Allo via Pexels.",
+  "analyticsTags": {
+    "ga4": "G-EE54KV5X5D",
+    "clarity": "zuhjkzivij",
+    "cloudflare": "d929b4f58e934fd79ff35bfb080c23b6",
+    "gtm": "GTM-KPQ632P7",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aipetportraitgenerator.net"
+    }
   }
-],
-  "footerNote": "AI Pet Portrait Generator is an independent pet portrait studio. Your photos are processed locally in your browser, and the built-in sample photograph is by Orlando Allo via Pexels."
 }
