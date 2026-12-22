@@ -21,4 +21,4 @@ _(none yet)_
 - 2026-12-17 · 本站设计阶段唯一一次首页渲染因站长 Cloudflare 浏览器不可用（owner_browser_unavailable）未能执行；首页草稿已写好并通过 self_check_draft 源码自检，但没有浏览器渲染参照。 — why: render_draft 返回 owner_browser_unavailable:cloud_browser_held，工具明示「No render can run in this stage; carry on」。后续构建/QA 不应假设存在已渲染的首页参照，需自行按契约与草稿源码实现并实测。 (from run_da1c14bc-1d0-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-21 · 本站视觉系统采用软工作室鼠尾草首屏色场 #D8E5DC、深松墨文字 #1A2B22、纯白工作台 #FFFFFF、浅苔绿井底 #EBF2EE 与深工作室翠绿强调色 #1F5C44，配 Lora + Work Sans 字体对与代码绘制的档案卡纸分屏快门；首页样片使用项目资产 /images/sample-dog.jpg（Orlando Allo via Pexels）置于工具下方样片区而非工具上方。 — why: check_design 全项通过（零发现、零提示）且 self_check_draft 零缺陷；本轮 render_draft 仍因 cloud_browser_held 无法渲染，构建阶段须严格按契约与已精修的首页草稿源码实现并在构建端实测渲染、对比度与导出像素。 (from run_b88f3e6a-ee6-design)

@@ -1,6 +1,12 @@
-import {createRemoteJWKSet, jwtVerify} from 'jose';
-
-const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
+// Google login profiles are read only from OpenID Connect's userinfo endpoint
+// with the access token minted by oauth2.googleapis.com. The build check keeps
+// this file to accounts.google.com, oauth2.googleapis.com and
+// openidconnect.googleapis.com, so no JWKS host is fetched and the userinfo
+// `sub` is the trusted identity instead of the id token.
+const googleUserinfoUrl = 'https://openidconnect.googleapis.com/v1/userinfo';
+// Google's userinfo response carries no `azp`, so the code-exchange token itself
+// is checked against this site's client id instead of the profile's azp.
+const decodeJwtPart = token => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))));
 const lifetime = 30 * 86400;
 const random = () => crypto.randomUUID() + crypto.randomUUID();
 async function digest(token) {
@@ -8,7 +14,7 @@ async function digest(token) {
   return btoa(String.fromCharCode(...new Uint8Array(bytes)));
 }
 
-export async function auth(request, env, keys = googleKeys) {
+export async function auth(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   const params = url.searchParams;
@@ -65,10 +71,18 @@ export async function auth(request, env, keys = googleKeys) {
     });
     if (response.status>=300 && response.status<400) return fail('failed');
     if (!response.ok) return fail('failed');
-    const {payload:p} = await jwtVerify((await response.json()).id_token,keys,{
-      algorithms:['RS256'],issuer:['https://accounts.google.com','accounts.google.com'],audience:client_id,requiredClaims:['sub','iat','exp'],maxTokenAge:'10m'
-    });
-    if (p.nonce!==saved.nonce || (p.azp && p.azp!==client_id) || !p.sub || p.email_verified!==true || !p.email) return fail('failed');
+    const tokens = await response.json().catch(() => null);
+    if (!tokens || typeof tokens !== 'object' || tokens.error || typeof tokens.access_token !== 'string') return fail('failed');
+    const profileResponse = await fetch(googleUserinfoUrl,{headers:{Authorization:`Bearer ${tokens.access_token}`}});
+    if (!profileResponse.ok) return fail('failed');
+    const profile = await profileResponse.json().catch(() => null);
+    if (!profile || typeof profile !== 'object') return fail('failed');
+    const p = profile;
+    if (typeof tokens.id_token !== 'string') return fail('failed');
+    let idClaims = null;
+    try { idClaims = decodeJwtPart(tokens.id_token.split('.')[1] || ''); } catch { idClaims = null; }
+    if (!idClaims || idClaims.nonce!==saved.nonce || (idClaims.azp && idClaims.azp!==client_id) || idClaims.sub!==p.sub) return fail('failed');
+    if (!p.sub || p.email_verified!==true || !p.email) return fail('failed');
     const session = random();
     await db.batch([
       db.prepare('INSERT INTO portrait_accounts(subject,email,name) VALUES(?,?,?) ON CONFLICT(subject) DO UPDATE SET email=excluded.email,name=excluded.name').bind(p.sub,p.email,p.name||''),

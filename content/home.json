@@ -132,6 +132,21 @@
       ]
     },
     {
+      "id": "dog-coat-match",
+      "title": "Match the finish to your dog's coat",
+      "body": "Match the finish to your dog's coat. A short, smooth coat reads best in Classic painted, where brush strokes follow the fur direction. Ink suits a brindle or spotted coat because it turns markings into bold strokes. Soft pastel fluffs out a curly or wiry coat for a gentler, keepsake look. Then try the same dog photo in each finish before you settle on one."
+    },
+    {
+      "id": "dog-gift-memorial",
+      "title": "Gift print or memorial: crop for the frame",
+      "body": "Gift prints and memorial frames are usually portrait shapes, so switch to 4:5 before you fine-tune the crop. Leave the tips of both ears and the whole chin in view, then check the frame preview at print size before you export. For a portrait of a dog who has passed, keep the expression you remember — the editor changes the finish, not the face."
+    },
+    {
+      "id": "dog-make-portrait",
+      "title": "Make your dog's portrait",
+      "body": "Turn a dog photo into a painting with the editor above: choose your dog's photo or the dog sample, pick a portrait style, and export a print-ready PNG in square or 4:5. Everything runs in your browser — the photo never leaves it — and it's free, with no sign-up."
+    },
+    {
       "id": "closing",
       "title": "Make your pet’s portrait",
       "body": "Start with the expression you want to remember. You can try another finish on the same photo before saving your favorite."
