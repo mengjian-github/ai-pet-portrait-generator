@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "AI Pet Portrait Generator | Free Dog and Cat Photo Editor",
-      "description": "Use AI Pet Portrait Generator to turn a dog or cat photo into a printable portrait. Free to save, with no photo uploads or sign-up.",
+      "title": "AI Pet Portrait Generator — Free Dog & Cat Portraits",
+      "description": "Turn a dog or cat photo into a printable portrait in your browser. Free, no sign-up, no uploads. Painted, ink and soft pastel styles.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:fd9bd7af5e9cd4130e1c1b93314eb2b4e1e36b2fc539e406823ac297a62ecb94",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/privacy/",
