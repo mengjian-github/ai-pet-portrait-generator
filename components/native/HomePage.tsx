@@ -1,6 +1,6 @@
 import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 
-import { Paywall } from "@/components/Paywall";
+import { OfferCard } from "@/components/Paywall";
 import PortraitEditor from "@/components/native/PortraitEditor";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -110,11 +110,11 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               ) : null}
               <Points items={(pricing.items || []).map(({ title, body }) => ({ title, text: body }))} />
               {pricing.terms ? <p>{inline(pricing.terms)}</p> : null}
-              <Paywall
+              <OfferCard
                 moment="export"
-                offer={{ id: "studio-intro", tierId: "studio", button: pricing.cta || "See full plan details", terms: "", href: pricing.href || "/pricing/" }}
+                offer={{ id: "studio-intro", tierId: "studio", button: "Get Studio — $2 first month", terms: "then $9/month", href: "/api/pay/checkout?plan=studio" }}
                 title={pricing.cta || "See full plan details"}
-                bullets={(pricing.items || []).map(({ title, body }) => ({ title, text: body }))}
+                bullets={(pricing.items || []).map(({ title, body }) => `${title} — ${body}`)}
               />
               {pricing.credit ? <p>{inline(pricing.credit)}</p> : null}
             </Section>
