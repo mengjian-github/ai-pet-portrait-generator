@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { useCheckoutReady } from "./useCheckoutReady";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
