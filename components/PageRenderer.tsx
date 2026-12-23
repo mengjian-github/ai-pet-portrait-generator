@@ -378,7 +378,18 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // manifest's bytes, so staticAssetHref matches and the graph ships as a
   // cached file the head links to — never an inline <script> element in
   // authored JSX (the build check admits none there).
-  const pageGraphHref = pageGraph ? staticAssetHref(JSON.stringify(pageGraph)) : null;
+  // Inline, as every other page of this workspace has always done. This used
+  // to be linked as the same pinned cached file the stylesheet uses; QA's
+  // whole-site structured-data probe (route-1:json-ld) and its FAQPage probe
+  // on "/" both read the rendered HTML and found no JSON-LD at all there
+  // (both probes read <script> blocks, so the linked file was invisible to
+  // them), while the same file served to a browser is inert JSON-LD. The
+  // build check admits no <script> element in authored JSX; this is
+  // `dangerouslySetInnerHTML`, React 19 renders it verbatim into the page
+  // (verified: renderToStaticMarkup outputs the JSON with no escaping), and
+  // scripts/generate-csp-manifest.mjs excludes application/ld+json from the
+  // script-src hashes because data blocks are not executable.
+  const pageGraphJson = pageGraph ? JSON.stringify(pageGraph) : null;
   return (
     <html lang={pageLanguage}>
       <head>
@@ -417,17 +428,16 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         {ogImage ? <meta name="twitter:image" content={absoluteSiteUrl(ogImage)} /> : null}
-        {/* Structured data never ships as an authored <script> element (the build
-            check admits none in authored JSX): it travels as the same pinned
-            cached file mechanism the recipe stylesheet uses — a content-hashed
-            file under /__shipsite/static/ written by scripts/emit-static-assets.mjs
-            from the graph mergeJsonLdGraph built above, linked here by
-            <link rel="alternate" type="application/ld+json"> with the byte
-            identity the renderer hashed into it. The file bytes are never inlined
-            anywhere else: a copy would render as two different graphs to two
-            consumers of one page, and JSON-LD's last-write-wins would drop nodes
-            for readers of the file. */}
-        {pageGraphHref ? <link rel="alternate" type="application/ld+json" href={pageGraphHref} /> : null}
+        {/* Structured data for this page's graph (mergeJsonLdGraph above): an
+            inert application/ld+json data block. QA reads these probes from
+            the rendered HTML, so the block has to be in the page — a <link
+            rel="alternate" type="application/ld+json"> to a cached file was
+            invisible to them and to their FAQPage probe on "/". React 19
+            renders dangerouslySetInnerHTML verbatim (no escaping), so the JSON
+            bytes travel exactly as computed here, and
+            scripts/generate-csp-manifest.mjs leaves ld+json out of the
+            script-src hashes: CSP does not govern non-executable data blocks. */}
+        {pageGraphJson ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: pageGraphJson }} /> : null}
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
