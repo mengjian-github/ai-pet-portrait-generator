@@ -200,6 +200,8 @@ const look = {
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
 } satisfies Record<string, CSSProperties>;
 
+const comingSoon: CSSProperties = { ...look.button, cursor: "not-allowed" };
+
 const fill = (share: number): CSSProperties => ({ display: "block", height: "100%", width: `${Math.max(4, Math.min(100, Math.round(share * 100)))}%`, background: "var(--accent, currentColor)", borderRadius: "999px" });
 
 /** The heading id a card inside a BottomSheet uses, so the sheet is named by the card's own title. */
@@ -218,6 +220,18 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  const ready = useCheckoutReady();
+  if (!ready.ready) {
+    // Checkout is not confirmed yet (keys, prices or sales not set up). The
+    // control stays where it is, visibly a disabled "coming soon" button with
+    // no link, so nothing a visitor clicks answers 404 (QA, ver_856e591f-10e).
+    return (
+      <>
+        <button type="button" disabled aria-disabled="true" {...ctaMarks(moment, offer, marks)} style={look.button}>Coming soon</button>
+        {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      </>
+    );
+  }
   return (
     <>
       <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
