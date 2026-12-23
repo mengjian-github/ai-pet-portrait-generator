@@ -222,6 +222,80 @@ function completeJsonLd(
   return node;
 }
 
+/**
+ * The exact graph bytes of one page: the copy's schema completed and rewritten
+ * against the page's URL, merged into the FAQ, site identity and breadcrumb
+ * nodes. The document wrapper renders exactly these bytes, and
+ * scripts/emit-static-assets.mjs (importing this function through tsx)
+ * writes them at build time, so the manifest serves the same file the page
+ * links as `<link rel="alternate" type="application/ld+json">` — structured
+ * data with no inline JSON-LD script, as the CSP wants it. Pure: no React,
+ * no process, no draft — only copy and config in, one JSON-able node out.
+ */
+export function buildPageGraph(route: Route, content: PageContent, config: SiteConfig): unknown {
+  const canonicalPath = route.canonical ?? route.path;
+  const canonical = absoluteSiteUrl(canonicalPath);
+  const pageTitle = content.title || route.title || content.h1;
+  const isHome = normalizeRoutePath(route.path) === "/";
+  const homeUrl = absoluteSiteUrl("/");
+  const lastChecked = latestCheckedAt(content);
+  const synchronizedSchema = synchronizeFaqJsonLd(content.schema, content.faq);
+  const faqSchema = content.faq?.length && !synchronizedSchema.hasFaq ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: content.faq.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: { "@type": "Answer", text: entry.answer },
+    })),
+  } : null;
+  const organizationSchema = isHome ? {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${homeUrl}#organization`,
+    name: config.brandName,
+    url: homeUrl,
+    ...(config.brandLogo ? { logo: absoluteSiteUrl(config.brandLogo) } : {}),
+  } : null;
+  const websiteSchema = isHome ? {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${homeUrl}#website`,
+    name: config.title || config.brandName,
+    description: config.description,
+    url: homeUrl,
+    publisher: { "@id": `${homeUrl}#organization` },
+  } : null;
+  const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
+  const breadcrumbSchema = !isHome && !jsonLdDeclares(synchronizedSchema.value, "BreadcrumbList") ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      breadcrumbListItem(homeRoute?.navLabel || config.brandName, homeUrl, 1),
+      breadcrumbListItem(route.navLabel || content.h1 || pageTitle, canonical, 2),
+    ],
+  } : null;
+  const jsonLdCtx = {
+    title: pageTitle,
+    h1: content.h1,
+    url: canonical,
+    date: lastChecked,
+    author: config.brandName || null,
+    homeUrl,
+    pageType: routePageType(route),
+  };
+  const origin = new URL(canonical).origin;
+  const ownSchema = completeJsonLd(rewritePlaceholderJsonLd(
+    isRedundantWebPageSchema(synchronizedSchema.value) || !synchronizedSchema.value
+      ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) }
+      : synchronizedSchema.value,
+    origin),
+  jsonLdCtx);
+  return mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
+    .filter(Boolean)
+    .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
+}
+
 // The document wrapper is the only thing every generated site shares: head
 // metadata, the inlined stylesheet, the skip link and the runtime client.
 // Luban writes the visible page. There is no composition fallback.
