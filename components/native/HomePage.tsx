@@ -1,5 +1,6 @@
 import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 
+import { Paywall } from "@/components/Paywall";
 import PortraitEditor from "@/components/native/PortraitEditor";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
