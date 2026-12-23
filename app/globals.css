@@ -196,6 +196,10 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
   overflow-wrap: anywhere;
 }
 .pet-sample-row { display: flex; justify-content: center; min-height: 32px; }
+.pet-pricing-example { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 8px 0 12px; }
+.pet-pricing-example figure { margin: 0; }
+.pet-pricing-example img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.pet-pricing-example figcaption { margin-top: 6px; font-size: 14px; color: var(--pet-muted); }
 .pet-text-button {
   min-height: 32px;
   padding: 2px 4px;

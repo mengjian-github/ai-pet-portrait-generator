@@ -147,6 +147,32 @@
       "body": "Turn a dog photo into a painting with the editor above: choose your dog's photo or the dog sample, pick a portrait style, and export a print-ready PNG in square or 4:5. Everything runs in your browser — the photo never leaves it — and it's free, with no sign-up."
     },
     {
+      "id": "pricing",
+      "title": "Plans and pricing",
+      "body": "The editor stays free: editing, preview and a full-size PNG export cost nothing and need no account. The plans below are optional and pay for extra exports and higher resolution; this exact sample photo is the one you can reproduce before paying.",
+      "example": "Reproduce it yourself: load [the dog sample](#sample), choose Classic painted, and export at 2400 × 2400 px. The two pictures below are that same square crop — the original photo on the left, the same pet through the paid export pipeline on the right.",
+      "before": "Original photo",
+      "after": "Paid export · Classic painted, 2400 × 2400 px",
+      "credit": "Photo: [Orlando Allo via Pexels](https://www.pexels.com/photo/close-up-photo-of-black-and-whitd-dog-3658120/) · [Pexels license](https://www.pexels.com/license/)",
+      "items": [
+        {
+          "title": "Free · $0",
+          "body": "One dog or cat photo, every style, square and 4:5, live preview and a full-size PNG export from your browser. No account, no sign-in, nothing to cancel."
+        },
+        {
+          "title": "Studio · $2 first month, then $9 a month",
+          "body": "A paid plan for steady exports. The first month is an intro price for first-time customers only; after that Studio renews at $9 a month."
+        },
+        {
+          "title": "Pro · $9 first month, then $29 a month",
+          "body": "The highest-resolution export. The first month is an intro price for first-time customers only; after that Pro renews at $29 a month."
+        }
+      ],
+      "terms": "Intro pricing applies to your first purchase only. After the intro month each plan renews monthly at its regular price until you cancel.",
+      "cta": "See full plan details",
+      "href": "/pricing/"
+    },
+    {
       "id": "closing",
       "title": "Make your pet’s portrait",
       "body": "Start with the expression you want to remember. You can try another finish on the same photo before saving your favorite."
@@ -176,6 +202,14 @@
     {
       "question": "How can I protect my privacy when sharing a pet portrait?",
       "answer": "Your photo stays in your browser while you edit. Before posting, open the saved PNG at full size. Look for phone numbers on collar tags, house numbers and faces in reflections. Don’t rely on background softness to hide them. Crop them out or choose another photo, then export and check again. Share the checked PNG, not the original."
+    },
+    {
+      "question": "What is the cancellation policy for a paid plan?",
+      "answer": "Paid plans are optional, and the free editor keeps every core feature: editing, preview and full-size export cost nothing with no account to cancel. A paid plan is a monthly subscription, so you can cancel it at any time from your account page and it stops renewing at its regular price. Intro pricing is for first-time customers only."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "Refunds are handled case by case through the payment platform. Contact support from the same account you used and include the order details; we do not publish a fixed window or promise a specific outcome."
     },
     {
       "question": "Can I come back to my edits later?",

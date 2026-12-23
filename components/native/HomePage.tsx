@@ -1,4 +1,5 @@
 import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
+
 import PortraitEditor from "@/components/native/PortraitEditor";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -16,6 +17,12 @@ type HomeSection = {
   credit?: string;
   detail?: string;
   check?: string;
+  example?: string;
+  before?: string;
+  after?: string;
+  terms?: string;
+  cta?: string;
+  href?: string;
   action?: string;
   items?: { image?: string; title: string; body: string }[];
   steps?: { title: string; body: string }[];
@@ -25,6 +32,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
   const sections = content.sections as HomeSection[];
   const closing = sections.find((section) => section.id === "closing");
+  const pricing = sections.find((section) => section.id === "pricing");
   const body = sections.filter((section) => section.id !== "closing");
   const primaryCta = content.ctas[0];
   const secondaryCta = content.ctas[1];
@@ -83,6 +91,33 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               {section.steps?.length ? <Points ordered items={section.steps.map(({ title, body }) => ({ title, text: body }))} /> : null}
             </Section>
           ))}
+
+          {pricing ? (
+            <Section id="pricing" title={pricing.title} lead={inline(pricing.body)}>
+              {pricing.example ? <p>{inline(pricing.example)}</p> : null}
+              {pricing.items?.length ? (
+                <div className="pet-pricing-example">
+                  <figure>
+                    <img loading="lazy" src="/images/dog-original.webp" width="600" height="600" alt="Black and white dog, square crop, original photo" />
+                    <figcaption><strong>{pricing.before}</strong></figcaption>
+                  </figure>
+                  <figure>
+                    <img loading="lazy" src="/images/dog-painted.webp" width="600" height="600" alt="Black and white dog, same square crop, Classic painted portrait" />
+                    <figcaption><strong>{pricing.after}</strong></figcaption>
+                  </figure>
+                </div>
+              ) : null}
+              <Points items={(pricing.items || []).map(({ title, body }) => ({ title, text: body }))} />
+              {pricing.terms ? <p>{inline(pricing.terms)}</p> : null}
+              <Paywall
+                moment="export"
+                offer={{ id: "studio-intro", tierId: "studio", button: pricing.cta || "See full plan details", terms: "", href: pricing.href || "/pricing/" }}
+                title={pricing.cta || "See full plan details"}
+                bullets={(pricing.items || []).map(({ title, body }) => ({ title, text: body }))}
+              />
+              {pricing.credit ? <p>{inline(pricing.credit)}</p> : null}
+            </Section>
+          ) : null}
 
           {content.faq?.length ? (
             <Section id="faq" title={strings.faqTitle}>

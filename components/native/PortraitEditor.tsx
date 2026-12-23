@@ -13,11 +13,18 @@ import {
   type PortraitStyle,
 } from "@/lib/portrait-renderer";
 import {detectPet, placement, type Selection, type Stroke} from '@/lib/pet-mask';
+import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type EditorState = "idle" | "working" | "success" | "error";
 
 const PREVIEW_WIDTH = 600;
+
+// One task_start per session, sent on a real edit or publish action only:
+// never on load, never twice (funnel orq_ricrg8v1ew).
+function noteTaskStart(source: "upload" | "sample" | "edit") {
+  try { track("task_start", { source }); } catch {}
+}
 
 export default function PortraitEditor({ strings }: { strings: UiStrings }) {
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
@@ -85,6 +92,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
     image.onload = () => {
       URL.revokeObjectURL(url);
       if(loadId.current!==id) return;
+      noteTaskStart("upload");
       setPhoto(image);
       const controller=new AbortController(); detecting.current=controller;
       setFinding(true);
@@ -150,6 +158,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       const response = await fetch("/images/sample-dog.jpg");
       if (!response.ok) throw new Error("sample_missing");
       const blob = await response.blob();
+      noteTaskStart("sample");
       openPhoto(new File([blob], "sample-dog.jpg", { type: "image/jpeg" }));
     } catch {
       setError(strings.sampleError);
@@ -159,8 +168,10 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
     }
   };
 
-  const set = <K extends keyof PortraitSettings>(key: K, value: PortraitSettings[K]) =>
+  const set = <K extends keyof PortraitSettings>(key: K, value: PortraitSettings[K]) => {
+    noteTaskStart("edit");
     setSettings((current) => ({ ...current, [key]: value }));
+  };
 
   const exportPng = () => {
     if (!photo) {
@@ -187,6 +198,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
               return;
             }
             const url = URL.createObjectURL(blob);
+            try { track("export", { format: settings.format }); } catch {}
             const anchor = document.createElement("a");
             const slug = settings.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
             anchor.href = url;
