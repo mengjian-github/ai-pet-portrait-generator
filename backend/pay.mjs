@@ -61,6 +61,12 @@ export function config(env) {
   return {
     production, key, keysBound: bound, mode, products, salesAllowed, ready, priced,
     coupon: typeof (production ? env.PAYMENT_INTRO_COUPON_LIVE : env.PAYMENT_INTRO_COUPON) === 'string' ? (production ? env.PAYMENT_INTRO_COUPON_LIVE : env.PAYMENT_INTRO_COUPON).trim() : '',
+    // The first-period discount as a promotion code rather than a bare coupon:
+    // Stripe only checks `first_time_transaction` on a promotion code, so this
+    // is what makes the offer first-time-only in Stripe's own words. When no
+    // code is bound the offer is simply absent (see /api/pay/plan), never a
+    // coupon that would renew at $2 forever.
+    promotionCode: typeof (production ? env.PAYMENT_INTRO_PROMOTION_CODE_LIVE : env.PAYMENT_INTRO_PROMOTION_CODE) === 'string' ? (production ? env.PAYMENT_INTRO_PROMOTION_CODE_LIVE : env.PAYMENT_INTRO_PROMOTION_CODE).trim() : '',
     webhookSecret: (production ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET) ?? '',
     tierLimits: parseTierLimits(env.PAYMENT_PLAN_LIMITS),
   };
@@ -191,7 +197,15 @@ async function checkout(request, env, url, cfg) {
     params['subscription_data[metadata][shipsite_project_id]'] = project;
     params['subscription_data[metadata][order_id]'] = id;
   }
-  if (intro) params['discounts[0][coupon]'] = cfg.coupon;
+  if (intro) {
+    // The first-period price is first-time-only in Stripe's own words, not in
+    // ours: a promotion code with restrictions.first_time_transaction, which
+    // Stripe checks against the customer's payment history, so a buyer who
+    // cancels cannot take the $2 first period again. (A bare coupon would
+    // apply to every charge and to renewals.)
+    if (cfg.promotionCode) params['discounts[0][promotion_code]'] = cfg.promotionCode;
+    else params['discounts[0][coupon]'] = cfg.coupon;
+  }
   const session = await stripe(cfg.key, 'checkout/sessions', 'POST', params);
   const data = session.data ?? {};
   if (!session.ok || typeof data.id !== 'string' || typeof data.url !== 'string') return json({ error: 'checkout_failed', detail: data.error?.message ?? null }, 502, env);
