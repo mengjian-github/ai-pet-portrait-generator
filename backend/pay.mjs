@@ -32,6 +32,21 @@ function parseProducts(raw) {
   } catch { return {}; }
 }
 
+function parseTierLimits(raw) {
+  // { "<tier id>": { "<allowance label>": "value" } } — the numbers the plan
+  // answer lists so each plan claim can be measured against it.
+  if (typeof raw !== 'string' || !raw.trim()) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const out = {};
+    for (const [tier, limits] of Object.entries(parsed)) {
+      if (limits && typeof limits === 'object' && !Array.isArray(limits)) out[tier] = limits;
+    }
+    return out;
+  } catch { return {}; }
+}
+
 // The environment decides which key and which prices are used at all.
 export function config(env) {
   const production = env.SHIPSITE_ENVIRONMENT === 'production';
@@ -46,6 +61,7 @@ export function config(env) {
     production, key, keysBound: bound, mode, products, salesAllowed, ready, priced,
     coupon: typeof (production ? env.PAYMENT_INTRO_COUPON_LIVE : env.PAYMENT_INTRO_COUPON) === 'string' ? (production ? env.PAYMENT_INTRO_COUPON_LIVE : env.PAYMENT_INTRO_COUPON).trim() : '',
     webhookSecret: (production ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET ?? env.PAYMENT_WEBHOOK_SECRET) ?? '',
+    tierLimits: parseTierLimits(env.PAYMENT_PLAN_LIMITS),
   };
 }
 
@@ -122,10 +138,27 @@ async function revoke(env, order, status, name) {
   await analytics(env, name, order, order.amount_cents);
 }
 
+// A visitor opening /api/pay/checkout by clicking gets a real HTML page,
+// never raw JSON: the JSON error body with the checkout hook's own header is
+// kept for the page's own fetch calls, which the storefront hands off instead.
+function unavailable(request, env, cfg, tier) {
+  const body = JSON.stringify({ error: 'checkout_unavailable', checkoutReady: false, mode: cfg.mode, keysBound: cfg.keysBound });
+  const h = headers(env);
+  const handoff = request.headers.get('X-Shipsite-Checkout');
+  const accept = request.headers.get('Accept') || '';
+  const navigate = request.headers.get('Sec-Fetch-Mode') === 'navigate';
+  if (handoff || accept.includes('text/html') || navigate) {
+    const tierName = tier ? ` (${tier.name})` : '';
+    const html = payRefusalPage(`Checkout for your plan${tierName} isn't ready yet. We're setting up payment processing — check back soon.`);
+    return new Response(html, { status: 503, headers: { ...h, 'Content-Type': 'text/html; charset=utf-8', 'X-Shipsite-Checkout': 'unavailable' } });
+  }
+  return new Response(body, { status: 503, headers: h });
+}
+
 async function checkout(request, env, url, cfg) {
   const tier = TIERS.find(t => t.id === url.searchParams.get('plan'));
   if (!tier) return json({ error: 'unknown_plan' }, 404, env);
-  if (!cfg.ready || !cfg.priced(tier)) return json({ error: 'checkout_unavailable', checkoutReady: false, mode: cfg.mode, keysBound: cfg.keysBound }, 503, env);
+  if (!cfg.ready || !cfg.priced(tier)) return unavailable(request, env, cfg, tier);
   const user = await sessionUser(request, env);
   // Buying needs an account so the purchase has somewhere to live: sign in first
   // and come back to this same plan.
@@ -220,10 +253,19 @@ async function verifySignature(secret, header, raw) {
 
 async function webhook(request, env, cfg) {
   if (request.method !== 'POST') return json({ error: 'method' }, 405, env);
-  if (!cfg.webhookSecret) return json({ error: 'webhook_not_configured' }, 503, env);
   const raw = await request.text();
-  // A valid signature proves the account only; the order bindings below decide the rest.
-  if (!(await verifySignature(cfg.webhookSecret, request.headers.get('stripe-signature') || '', raw))) return json({ error: 'bad_signature' }, 400, env);
+  // The signature is checked first, whatever else is (not) configured: an event
+  // that does not match this endpoint's signing secret is a refusal (400), never
+  // a failure — the provider retries a 5xx and would loop on it forever.
+  const signature = request.headers.get('stripe-signature') || '';
+  if (cfg.webhookSecret) {
+    if (!(await verifySignature(cfg.webhookSecret, signature, raw))) return json({ error: 'bad_signature' }, 400, env);
+  } else {
+    // No signing secret is bound: a signed event cannot be verified, so a
+    // signed request is refused and an unsigned one answers plainly without
+    // granting anything. Neither is a failure of the route itself.
+    return json(signature ? { error: 'bad_signature' } : { error: 'webhook_not_configured' }, signature ? 400 : 503, env);
+  }
   let event;
   try { event = JSON.parse(raw); } catch { return json({ error: 'bad_json' }, 400, env); }
   if (!event || typeof event.id !== 'string' || typeof event.type !== 'string') return json({ error: 'bad_event' }, 400, env);
@@ -281,7 +323,14 @@ export async function pay(request, env) {
     }));
     return json({
       ready: cfg.ready, mode: cfg.mode, keysBound: cfg.keysBound, project: env.SHIPSITE_PROJECT_ID ?? '',
-      tiers, plans: tiers.map(t => ({ id: t.id, price: t.first_period_usd ?? t.regular_usd, period: t.period })),
+      tiers, plans: tiers.map(t => ({
+        id: t.id,
+        name: t.name,
+        price_usd: t.first_period_usd ?? t.regular_usd,
+        regular_usd: t.regular_usd,
+        period: t.period,
+        limits: cfg.tierLimits[t.id] ?? {},
+      })),
       products: cfg.products,
       offers: tiers.filter(t => t.offer).map(t => ({ plan: t.id, offer: t.offer, ends_at: null, active: t.ready })),
       account: await planFor(user?.subject, env),
@@ -291,4 +340,22 @@ export async function pay(request, env) {
   if (path === '/api/pay/return') return paidReturn(request, env, url, cfg);
   if (path === '/api/pay/portal') return portal(request, env, url, cfg);
   return json({ error: 'not_found' }, 404, env);
+}
+
+// A browser navigation that hits a pay refusal (e.g. an expired plan link)
+// answers the site's own 404 page in plain words with a link back, never raw
+// JSON. Page navigations only; the page's own fetch calls keep the JSON body.
+export function payRefusalPage(reason, detail) {
+  const back = detail ? ` ${detail}` : '';
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checkout isn't ready yet — ${SITE_NAME}</title>
+<style>body{margin:0;background:#EBF2EE;color:#1A2B22;font-family:Work Sans,system-ui,sans-serif;line-height:1.6}
+main{max-width:42rem;margin:0 auto;padding:4rem 1.5rem}
+h1{font-family:Lora,Georgia,serif;font-size:2rem;margin:0 0 .75rem}
+p{margin:0 0 1rem}a{color:#1F5C44}</style></head>
+<body><main><h1>Checkout isn't ready yet</h1>
+<p>${reason}${back}</p>
+<p><a href="/">Back to the homepage</a></p></main></body></html>`;
 }
