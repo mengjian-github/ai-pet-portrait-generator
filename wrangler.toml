@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-539ab9ce-b0b-ai-pet-portrait.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_539ab9ce-b0b"
 
 [env.preview]
 name = "aipetportraitgenerator-net-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-539ab9ce-b0b-ai-pet-portrait.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_539ab9ce-b0b"
 
 [env.production]
 name = "aipetportraitgenerator-net"
@@ -61,6 +63,7 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://aipetportraitgenerator.net"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_539ab9ce-b0b"
 
 [[env.preview.d1_databases]]
 binding = "DB"

@@ -13,6 +13,11 @@ async function digest(token) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
   return btoa(String.fromCharCode(...new Uint8Array(bytes)));
 }
+// The platform auth module's token_hash and id are hex digests of the token.
+async function digestHex(token) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
 
 export async function auth(request, env) {
   const url = new URL(request.url);
@@ -38,16 +43,60 @@ export async function auth(request, env) {
   const db = env.DB;
   const token = cookie('shipsite_session');
   const now = Math.floor(Date.now()/1000);
+  // A session row is either the platform module's shape (id = SHA-256 hex of
+  // the token, token_hash, user_sub/user_email, expires_at ISO) or this site's
+  // older one (id = base64 digest, subject, unix expires). Both stay valid.
+  async function lookupSession(t) {
+    const hex = await digestHex(t);
+    const legacy = await digest(t);
+    try {
+      // Platform rows: token_hash (and id) are the hex SHA-256 of the token.
+      const row = await db.prepare('SELECT * FROM shipsite_sessions WHERE token_hash=? OR id=?').bind(hex, hex).first();
+      if (row) {
+        const expires = typeof row.expires_at === 'string' ? Math.floor(Date.parse(row.expires_at)/1000) : Number(row.expires ?? 0);
+        if (expires > now) return row;
+      }
+    } catch { /* table without the newer columns: fall through */ }
+    try {
+      // This site's older rows: id is the base64 digest, expires is unix.
+      const row = await db.prepare('SELECT * FROM shipsite_sessions WHERE id=? AND expires>?').bind(legacy, now).first();
+      if (row) return row;
+    } catch { /* no session */ }
+    return null;
+  }
+  async function planFor(sub) {
+    if (!sub) return { plan: 'free', subscription: false };
+    let rows = [];
+    try { rows = (await db.prepare('SELECT tier,active FROM shipsite_entitlements WHERE user_sub=?').bind(sub).all())?.results || []; }
+    catch { return { plan: 'free', subscription: false }; }
+    const active = rows.filter(r => Number(r.active) === 1).map(r => String(r.tier));
+    if (!active.length) return { plan: 'free', subscription: false };
+    return { plan: active[0], subscription: true };
+  }
   if (logout) {
     const origin = request.headers.get('Origin');
     if ((origin && origin!==url.origin)||request.headers.get('Sec-Fetch-Site')==='cross-site') return json({error:'origin'},403);
-    if (token) await db.prepare('DELETE FROM shipsite_sessions WHERE id=?').bind(await digest(token)).run();
+    if (token) {
+      const hex = await digestHex(token);
+      const legacy = await digest(token);
+      try { await db.prepare('DELETE FROM shipsite_sessions WHERE token_hash=? OR id=? OR id=?').bind(hex, hex, legacy).run(); } catch { /* no row */ }
+    }
     set('shipsite_session'); set('shipsite_session_hint');
     return html && request.headers.get('X-Requested-With')!=='fetch' ? redirect('/',303) : json({ok:true});
   }
   if (path==='/api/auth/me'||path==='/api/auth/session') {
-    const user = token && await db.prepare('SELECT email,name FROM portrait_accounts JOIN shipsite_sessions USING(subject) WHERE id=? AND expires>?').bind(await digest(token),now).first();
-    return user ? json({signedIn:true,user:{...user,picture:null},plan:'free',subscription:false}) : json({signedIn:false},401);
+    const row = token ? await lookupSession(token) : null;
+    if (!row) return json({signedIn:false},401);
+    const sub = row.user_sub || row.subject || null;
+    const user = { email: row.user_email || null, name: row.user_name || '', picture: row.user_picture || null };
+    if (!user.email && sub) {
+      try {
+        const acct = await db.prepare('SELECT email,name FROM portrait_accounts WHERE subject=?').bind(sub).first();
+        if (acct) { user.email = acct.email; user.name = acct.name || user.name; }
+      } catch { /* no legacy account row */ }
+    }
+    const { plan, subscription } = await planFor(sub);
+    return json({signedIn:true,user,plan,subscription});
   }
   if (!ready) return fail('google_auth_not_configured');
   const client_id = env.GOOGLE_CLIENT_ID;
