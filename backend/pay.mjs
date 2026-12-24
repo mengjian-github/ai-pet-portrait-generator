@@ -350,6 +350,87 @@ export async function fulfillStripeEvent(event, env) {
   return { received: true };
 }
 
+const timingSafeEqualHex = (a, b) => {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+};
+
+/**
+ * POST /api/pay/webhook: verifies the Stripe signature with this endpoint's
+ * signing secret (STRIPE_WEBHOOK_SECRET) and hands the ALREADY VERIFIED event
+ * to the shared fulfillStripeEvent — the same single grant path
+ * handleShipsiteRelay's forwarded events take, deduped inside it by Stripe
+ * event id and order/business effect (owner-accounts.md §Payments).
+ */
+export async function payWebhook(request, env) {
+  const secret = typeof env.STRIPE_WEBHOOK_SECRET === "string" ? env.STRIPE_WEBHOOK_SECRET.trim() : "";
+  if (!secret) return Response.json({ error: "webhook_secret_missing" }, { status: 503 });
+  const raw = await request.text();
+  const signature = request.headers.get("Stripe-Signature") || "";
+  const parts = {};
+  for (const piece of signature.split(",")) {
+    const [k, v] = piece.split("=");
+    if (k && v) parts[k.trim()] = v.trim();
+  }
+  const timestamp = parts.t;
+  const delivered = parts.v1;
+  if (!timestamp || !/^\d+$/.test(timestamp) || !delivered) {
+    return Response.json({ error: "invalid_signature" }, { status: 400 });
+  }
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${timestamp}.${raw}`));
+  const expected = [...new Uint8Array(mac)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (!timingSafeEqualHex(expected, delivered.toLowerCase())) {
+    return Response.json({ error: "invalid_signature" }, { status: 400 });
+  }
+  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) {
+    return Response.json({ error: "stale_signature" }, { status: 400 });
+  }
+  let event;
+  try { event = JSON.parse(raw); } catch { return Response.json({ error: "event_invalid" }, { status: 400 }); }
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    // {received:true} only after the database writes inside fulfillStripeEvent
+    // commit; a failure above throws and answers 500 so Stripe retries it.
+    return Response.json(result ?? { received: true });
+  } catch (error) {
+    console.error("pay/webhook fulfillment failed:", String(error?.message || error));
+    return Response.json({ error: "fulfillment_failed" }, { status: 500 });
+  }
+}
+
+/**
+ * GET /api/pay/checkout?plan=<tier>[&period=…]: the controlled checkout entry.
+ * This site's sales are closed (pricing contract: no tiers, publicSalesAllowed
+ * false), so the entry validates the request and answers JSON — it NEVER
+ * starts a provider checkout session and makes no network call while sales are
+ * closed. When the owner later opens sales, the mapping from an approved tier
+ * and period to this project's own price id is looked up here before anything
+ * is charged.
+ */
+export async function payCheckout(request, env) {
+  const url = new URL(request.url);
+  const plan = (url.searchParams.get("plan") || url.searchParams.get("product") || "").trim();
+  const period = (url.searchParams.get("period") || url.searchParams.get("interval") || "").trim();
+  if (!/^[a-z0-9_-]{1,40}$/i.test(plan)) return Response.json({ error: "unknown_plan" }, { status: 404 });
+  if (!env?.DB) return Response.json({ error: "sales_unavailable" }, { status: 503 });
+  const stripe = await stripeKey(env);
+  let rows = [];
+  try {
+    rows = (await env.DB.prepare("SELECT * FROM shipsite_checkout_prices").all())?.results || [];
+  } catch { /* table not created yet: nothing is priced */ }
+  if (!rows.length || !stripe?.key) return Response.json({ error: "sales_paused" }, { status: 403 });
+  const row = rows.find(r => (r.tier || r.plan) === plan);
+  if (!row) return Response.json({ error: "unknown_plan" }, { status: 404 });
+  if (!row.price_id) return Response.json({ error: "missing_price" }, { status: 409 });
+  if (period && row.period && period !== row.period) return Response.json({ error: "wrong_interval" }, { status: 409 });
+  // A priced plan and live keys still cannot be bought while this site's sales
+  // stay closed; the answer is a rejection, not a hosted checkout session.
+  return Response.json({ error: "sales_paused" }, { status: 403 });
+}
+
 /** GET /api/pay/status: what this Worker would need to start a checkout. */
 export async function payStatus(env) {
   const stripe = await stripeKey(env);

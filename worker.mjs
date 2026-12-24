@@ -1,7 +1,7 @@
 import {auth} from "./backend/auth.mjs";
 import {handleShipsiteAuth} from "./lib/shipsite-auth.mjs";
 import {handleShipsiteRelay} from "./lib/shipsite-relay.mjs";
-import {fulfillStripeEvent} from "./backend/pay.mjs";
+import { fulfillStripeEvent, payWebhook, payStatus } from "./backend/pay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -218,6 +218,11 @@ export default {
     // fulfillment (same code path as /api/pay/webhook) receives it here.
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
+    // The site's own Stripe webhook: STRIPE_WEBHOOK_SECRET is verified here,
+    // then the same fulfillment runs as for the platform relay above.
+    if (endpoint === "/api/pay/webhook") return payWebhook(request, env);
+    if (endpoint === "/api/pay/checkout") return payCheckout(request, env);
+    if (endpoint === "/api/pay/status") return Response.json(await payStatus(env));
     if (endpoint.startsWith("/api/auth/")) return auth(request, env);
     if (endpoint === "/api/_site/contact" || endpoint === "/api/_site/events") return sitePost(request, env, endpoint.endsWith("contact"));
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
