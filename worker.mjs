@@ -1,4 +1,5 @@
 import {auth} from "./backend/auth.mjs";
+import {pay} from "./backend/pay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -205,6 +206,16 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     const endpoint = new URL(request.url).pathname;
     if (endpoint.startsWith("/api/auth/")) return auth(request, env);
+    // The payment routes answer here, never through the static assets layer:
+    // a request that falls through to env.ASSETS crashes in an environment
+    // without that binding and answers 500.
+    if (endpoint === "/api/pay" || endpoint.startsWith("/api/pay/")) {
+      try {
+        return await pay(request, env);
+      } catch (error) {
+        return Response.json({ error: "pay_unavailable", message: String(error?.message || error) }, { status: 503, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+      }
+    }
     if (endpoint === "/api/_site/contact" || endpoint === "/api/_site/events") return sitePost(request, env, endpoint.endsWith("contact"));
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
