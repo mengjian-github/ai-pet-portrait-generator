@@ -1,4 +1,7 @@
 import {auth} from "./backend/auth.mjs";
+import {handleShipsiteAuth} from "./lib/shipsite-auth.mjs";
+import {handleShipsiteRelay} from "./lib/shipsite-relay.mjs";
+import {fulfillStripeEvent} from "./backend/pay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -204,6 +207,17 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const endpoint = new URL(request.url).pathname;
+    // Platform-owned unified sign-in (owner-accounts.md §Sign-in). It owns
+    // /api/auth/config, /api/auth/google/start and /api/auth/google/callback
+    // and returns null everywhere else, so /api/auth/me and /api/auth/logout
+    // keep reaching the site's own session handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    // Platform-owned verified Stripe relay (/api/pay/relay). Its signature is
+    // checked inside; the event it forwards is already verified, so the site's
+    // fulfillment (same code path as /api/pay/webhook) receives it here.
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (endpoint.startsWith("/api/auth/")) return auth(request, env);
     if (endpoint === "/api/_site/contact" || endpoint === "/api/_site/events") return sitePost(request, env, endpoint.endsWith("contact"));
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
