@@ -191,13 +191,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
+  // The billing portal is only a visitable link where the Worker has answered
+  // what makes it so: a signed-in account (the Worker told us its plan) or a
+  // signed-out one whose sign-in endpoint answered. One condition, shared by
+  // both AccountArea layouts, so no menu ships a link it cannot keep.
+  const portalReady = account.status === "signed-in" || (account.status === "signed-out" && account.signInReady);
+
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
-  // The plan view knows what the signed-in account has; the menu only knows
-  // that the Worker's sign-in endpoint answers. Both gate the billing portal
-  // on the Worker answering that sign-in is configured — one condition for
-  // every AccountArea layout, so no menu ships a link it cannot keep.
-  const portalReady = ready || account.status === "signed-in";
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
