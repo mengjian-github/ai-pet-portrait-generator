@@ -19,6 +19,7 @@ export const TIERS = [
   { id: 'pack-60', name: '60 Cloud AI Credits', kind: 'one_time', period: 'once', regular_usd: 33.99, credits: 60, exports: 0 },
 ];
 export const INTRO_OFFER = 'studio-intro';
+const SITE_NAME = 'AI Pet Portrait Generator';
 
 const cents = usd => Math.round(usd * 100);
 const nowIso = () => new Date().toISOString();
@@ -340,6 +341,16 @@ export async function pay(request, env) {
   if (path === '/api/pay/return') return paidReturn(request, env, url, cfg);
   if (path === '/api/pay/portal') return portal(request, env, url, cfg);
   return json({ error: 'not_found' }, 404, env);
+}
+
+// A pay endpoint opened by a visitor (a navigation, not the page's own fetch)
+// answers a page of this site in plain words when checkout is not ready, so a
+// raw JSON 503 is never what a visitor sees. Fetch calls keep the JSON body.
+function browserNavigation(request) {
+  const accept = (request.headers.get('accept') || '').toLowerCase();
+  const mode = request.headers.get('sec-fetch-mode') || '';
+  const purpose = request.headers.get('purpose') || '';
+  return (accept.includes('text/html') && !accept.includes('application/json')) || mode === 'navigate' || purpose === 'prefetch';
 }
 
 // A browser navigation that hits a pay refusal (e.g. an expired plan link)

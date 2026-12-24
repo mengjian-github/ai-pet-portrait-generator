@@ -21,6 +21,23 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-539ab9ce-b0b-ai-pet-portrait.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+# The site's own project id; the Worker tags its Stripe products and webhook
+# events with it (metadata shipsite_project_id), never a literal or a default.
+SHIPSITE_PROJECT_ID = "prj_539ab9ce-b0b"
+# The public sales switch: "false" pauses sales everywhere (release_authority).
+SHIPSITE_PUBLIC_SALES = "true"
+# Which price id each tier's checkout charges (JSON object of tier id -> price
+# id), decided by the environment: [env.preview] test prices, production live.
+PAYMENT_TEST_SECRET_KEY = ""
+PAYMENT_SECRET_KEY = ""
+PAYMENT_WEBHOOK_SECRET = ""
+PAYMENT_TEST_WEBHOOK_SECRET = ""
+PAYMENT_PRODUCTS_TEST = "{}"
+PAYMENT_PRODUCTS_LIVE = "{}"
+PAYMENT_INTRO_COUPON = ""
+PAYMENT_INTRO_COUPON_LIVE = ""
+# The numeric limits GET /api/pay/plan lists per tier (tier id -> label -> value).
+PAYMENT_PLAN_LIMITS = "{}"
 
 [env.preview]
 name = "aipetportraitgenerator-net-preview"
@@ -61,6 +78,17 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://aipetportraitgenerator.net"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_539ab9ce-b0b"
+SHIPSITE_PUBLIC_SALES = "true"
+PAYMENT_TEST_SECRET_KEY = ""
+PAYMENT_SECRET_KEY = ""
+PAYMENT_WEBHOOK_SECRET = ""
+PAYMENT_TEST_WEBHOOK_SECRET = ""
+PAYMENT_PRODUCTS_TEST = "{}"
+PAYMENT_PRODUCTS_LIVE = "{}"
+PAYMENT_INTRO_COUPON = ""
+PAYMENT_INTRO_COUPON_LIVE = ""
+PAYMENT_PLAN_LIMITS = "{}"
 
 [[env.preview.d1_databases]]
 binding = "DB"

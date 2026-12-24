@@ -32,7 +32,7 @@ export function SiteHeader({ config }: ChromeProps) {
           ))}
         </nav>
         <Link className="pet-header-action" href="/#editor">{strings.openEditor}</Link>
-        <AccountArea pricingHref="" />
+        <AccountArea pricingHref="" portalHref="/api/pay/portal" />
         <details className="pet-menu">
           <summary aria-label={strings.menu}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">

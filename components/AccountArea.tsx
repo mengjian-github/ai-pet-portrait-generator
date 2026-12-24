@@ -211,8 +211,11 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
+      {/* The manage control always ships with its hook and label; until the
+          Worker answers that a subscriber can be managed it is not a
+          visitable address, only a disabled control with the label. */}
       {subscription
-        ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
+        ? <a href={ready && portalHref ? portalHref : "#"} data-shipsite-billing-portal="true" aria-disabled={!ready || !portalHref} style={look.item}>{words.manage}</a>
         : pricingHref && plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>

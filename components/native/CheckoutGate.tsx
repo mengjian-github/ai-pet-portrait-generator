@@ -19,8 +19,20 @@ export default function CheckoutGate({ note, children }: { note?: string; childr
     if (!box) return;
     const links = box.querySelectorAll<HTMLAnchorElement>("a[data-shipsite-checkout]");
     links.forEach((link) => {
-      if (ready) link.removeAttribute("aria-disabled");
-      else link.setAttribute("aria-disabled", "true");
+      if (ready) {
+        // Ready: the control is a real link to the site's checkout route.
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("data-shipsite-pending");
+      } else {
+        // Not ready: no visitable address. The markup keeps the hook and the
+        // plan id, but the href is dropped so a click cannot open a raw
+        // error; the coming-soon note below says what happened.
+        link.setAttribute("aria-disabled", "true");
+        link.setAttribute("data-shipsite-pending", "true");
+        link.setAttribute("href", "#");
+        link.setAttribute("role", "button");
+        link.setAttribute("tabindex", "0");
+      }
     });
     setPending(!ready && links.length > 0);
   }, [ready]);
@@ -32,7 +44,17 @@ export default function CheckoutGate({ note, children }: { note?: string; childr
       onClickCapture={(event) => {
         if (ready) return;
         const target = event.target as HTMLElement | null;
-        if (target?.closest?.("a[data-shipsite-checkout]")) event.preventDefault();
+        const link = target?.closest?.("a[data-shipsite-checkout]");
+        if (link) {
+          event.preventDefault();
+          if (!link.hasAttribute("aria-disabled")) link.setAttribute("aria-disabled", "true");
+        }
+      }}
+      onKeyDownCapture={(event) => {
+        if (ready) return;
+        if ((event.key === "Enter" || event.key === " ") && (event.target as HTMLElement | null)?.closest?.("a[data-shipsite-checkout]")) {
+          event.preventDefault();
+        }
       }}
     >
       {children}
