@@ -864,9 +864,9 @@
       "Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false

@@ -1,4 +1,5 @@
-import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
+import { Faq, HeroTool, PlanCard, Plans, Points, Section, inline } from "@/components/Layout";
+import CheckoutGate from "@/components/native/CheckoutGate";
 import PortraitEditor from "@/components/native/PortraitEditor";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -19,6 +20,26 @@ type HomeSection = {
   action?: string;
   items?: { image?: string; title: string; body: string }[];
   steps?: { title: string; body: string }[];
+  periods?: { month: string; year: string };
+  checkoutPending?: string;
+  plans?: {
+    name: string;
+    price: string;
+    period: string;
+    terms: string;
+    features: string[];
+    action: string;
+    billing?: "month" | "year";
+    featured?: boolean;
+  }[];
+  packs?: {
+    name: string;
+    price: string;
+    period: string;
+    terms: string;
+    features: string[];
+    actions: { label: string }[];
+  };
 };
 
 export default function HomePage({ content, config, route }: NativeRouteProps) {
@@ -41,7 +62,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           {body.map((section) => (
             <Section className="ss-full" key={section.id} id={section.id} title={section.title} lead={inline(section.body)}
               aside={section.id === "sample-and-photo-choice" ? (
-                <img loading="lazy" src="/images/sample-dog.jpg" width="200" height="300" alt="A dog looking toward the camera with both eyes clearly visible" />
+                <img loading="eager" fetchPriority="high" src="/images/sample-dog.jpg" width="200" height="300" alt="A dog looking toward the camera with both eyes clearly visible" />
               ) : section.id === "likeness" ? (
                 <img loading="lazy" src="/images/likeness.webp" width="302" height="300" alt="Same dog and crop: original photo on the left, painted portrait on the right" />
               ) : section.id === "print-and-export" ? (
@@ -81,6 +102,47 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 </>
               )}
               {section.steps?.length ? <Points ordered items={section.steps.map(({ title, body }) => ({ title, text: body }))} /> : null}
+              {section.plans?.length ? (
+                <CheckoutGate note={section.checkoutPending}>
+                  <Plans periods={section.periods ? { month: section.periods.month, year: section.periods.year } : undefined}>
+                    {section.plans.map((plan) => (
+                      <PlanCard
+                        key={plan.billing ?? "free"}
+                        name={plan.name}
+                        price={plan.price}
+                        period={plan.period}
+                        terms={plan.terms}
+                        features={plan.features}
+                        billing={plan.billing}
+                        featured={plan.featured}
+                        action={plan.billing === "month" ? (
+                          <a className="pet-closing-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio">{plan.action}</a>
+                        ) : plan.billing === "year" ? (
+                          <a href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">{plan.action}</a>
+                        ) : (
+                          <a href="#editor">{plan.action}</a>
+                        )}
+                      />
+                    ))}
+                    {section.packs ? (
+                      <PlanCard
+                        name={section.packs.name}
+                        price={section.packs.price}
+                        period={section.packs.period}
+                        terms={section.packs.terms}
+                        features={section.packs.features}
+                        action={
+                          <>
+                            <a href="/api/pay/checkout?plan=pack-10" data-shipsite-checkout data-product="pack-10">{section.packs.actions[0]?.label}</a>
+                            <a href="/api/pay/checkout?plan=pack-25" data-shipsite-checkout data-product="pack-25">{section.packs.actions[1]?.label}</a>
+                            <a href="/api/pay/checkout?plan=pack-60" data-shipsite-checkout data-product="pack-60">{section.packs.actions[2]?.label}</a>
+                          </>
+                        }
+                      />
+                    ) : null}
+                  </Plans>
+                </CheckoutGate>
+              ) : null}
             </Section>
           ))}
 

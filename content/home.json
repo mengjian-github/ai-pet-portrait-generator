@@ -147,6 +147,85 @@
       "body": "Turn a dog photo into a painting with the editor above: choose your dog's photo or the dog sample, pick a portrait style, and export a print-ready PNG in square or 4:5. Everything runs in your browser — the photo never leaves it — and it's free, with no sign-up."
     },
     {
+      "id": "plans",
+      "title": "Free local editing, paid Cloud AI painting",
+      "body": "Everything above runs in your browser and stays free. Studio and the one-time credit packs add Cloud AI painting, 4K print-ready files, batch export and commercial rights.",
+      "periods": {
+        "month": "Monthly",
+        "year": "Yearly"
+      },
+      "checkoutPending": "Checkout coming soon. The free editor above keeps working without it.",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "period": "forever",
+          "terms": "No account, no upload, no watermark.",
+          "features": [
+            "Local painted, ink and soft pastel finishes",
+            "10 watermark-free PNG exports a month, 2400 × 2400 or 2400 × 3000",
+            "Personal use"
+          ],
+          "action": "Open the editor"
+        },
+        {
+          "name": "Studio",
+          "price": "$6.99",
+          "period": "per month",
+          "billing": "month",
+          "featured": true,
+          "terms": "$2 first month for new customers, then $6.99 a month. Cancel any time.",
+          "features": [
+            "20 Cloud AI portraits a month",
+            "4K print-ready PNG up to 3600 × 4500",
+            "Batch export up to 10 photos at once",
+            "200 local exports a month",
+            "Commercial and gift licence",
+            "30-day gallery saved to your account"
+          ],
+          "action": "Get Studio — $2 first month"
+        },
+        {
+          "name": "Studio",
+          "price": "$69",
+          "period": "per year",
+          "billing": "year",
+          "terms": "$5.75 a month billed yearly, 18% below paying monthly. Cancel any time.",
+          "features": [
+            "240 Cloud AI portraits a year",
+            "4K print-ready PNG up to 3600 × 4500",
+            "Batch export up to 10 photos at once",
+            "2,400 local exports a year",
+            "Commercial and gift licence",
+            "30-day gallery saved to your account"
+          ],
+          "action": "Get Studio yearly — $69"
+        }
+      ],
+      "packs": {
+        "name": "Cloud AI credit packs",
+        "price": "From $6.49",
+        "period": "one-time",
+        "terms": "Credits never expire. No subscription and no renewal.",
+        "features": [
+          "One credit is one Cloud AI portrait",
+          "4K print-ready export and commercial licence included",
+          "Made for a single memorial portrait or a gift"
+        ],
+        "actions": [
+          {
+            "label": "Buy 10 credits — $6.49"
+          },
+          {
+            "label": "Buy 25 credits — $14.99"
+          },
+          {
+            "label": "Buy 60 credits — $33.99"
+          }
+        ]
+      }
+    },
+    {
       "id": "closing",
       "title": "Make your pet’s portrait",
       "body": "Start with the expression you want to remember. You can try another finish on the same photo before saving your favorite."
@@ -180,6 +259,10 @@
     {
       "question": "Can I come back to my edits later?",
       "answer": "Save your PNG before leaving. The editor works in your browser and doesn’t keep a gallery of projects. To start again later, choose the original photo. See the [Privacy Policy](/privacy/) for details."
+    },
+    {
+      "question": "How do I cancel, and can I get a refund?",
+      "answer": "Cancel anytime: your Studio plan stays active until the end of the period you already paid for, then stops with no further charge. The one-time credit packs do not renew, so there is nothing to cancel. If a charge does not match what you ordered, reply to your receipt and we will make it right."
     }
   ],
   "schema": {

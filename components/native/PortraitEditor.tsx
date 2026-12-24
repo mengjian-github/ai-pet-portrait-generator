@@ -14,6 +14,7 @@ import {
 } from "@/lib/portrait-renderer";
 import {detectPet, placement, type Selection, type Stroke} from '@/lib/pet-mask';
 import type { UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type EditorState = "idle" | "working" | "success" | "error";
 
@@ -119,6 +120,9 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
         });
         setProgress(100);
         setState("success");
+        // Measurement: the owner's step "used the tool" — the first time this
+        // visit reaches a rendered portrait. Fires once; the kit dedupes by name.
+        track("used_the_tool", { step: "used_the_tool", tool: "portrait-editor" });
         setStatus(strings.readyStatus);
       } catch {
         setError(strings.canvasError);
@@ -289,7 +293,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
               </svg>
               <span className="pet-file-copy">
                 <strong>{fileName || strings.choosePhoto}</strong>
-                <span>{strings.photoHint} · {strings.dropHint}</span>
+                <span>{strings.photoHint}{strings.fileSeparator}{strings.dropHint}</span>
               </span>
               <span className="pet-choose">{strings.chooseFile}</span>
               <input

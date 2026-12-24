@@ -9,6 +9,7 @@ export const uiStrings = {
     choosePhoto: "Choose a pet photo",
     photoLabel: "Dog or cat photo",
     photoHint: "JPG, PNG or WebP · up to 15 MB",
+    fileSeparator: " · ",
     dropHint: "or drop it here",
     useSample: "Try a sample",
     styleLabel: "Portrait style",

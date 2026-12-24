@@ -19,7 +19,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--pet-paper); }
+/* Anchor scrolling: the site header is sticky, so a jump link (#editor,
+   #pricing …) must stop below it instead of sliding under it. */
+html { scroll-behavior: smooth; background: var(--pet-paper); scroll-padding-block-start: var(--pet-header-h, 64px); }
 body {
   margin: 0;
   background: var(--pet-paper);
@@ -428,6 +430,12 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+/* The header sits at the top of every page, so an in-page anchor (#editor,
+   #sample, …) scrolled flush to the viewport top lands under it and reads as
+   a dead click — the exact "Open editor did nothing" defect (2026-12-23).
+   Anchor the scroll to the top edge's height; the same offset applies to
+   every heading and section so no control ever hides behind the header. */
+html { scroll-padding-block-start: var(--pet-header-h, 64px); }
 .pet-info { --page-space:clamp(32px,4vw,64px); row-gap:var(--page-space); padding-bottom:var(--page-space); }
 .policy-heading { background:var(--pet-green); color:var(--pet-white); padding-block:var(--page-space); row-gap:16px; text-align:center; }
 .policy-heading h1 { font-size:clamp(38px,5vw,72px); line-height:1.05; font-weight:700; letter-spacing:-.045em; text-wrap:balance; }
