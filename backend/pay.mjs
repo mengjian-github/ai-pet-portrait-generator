@@ -225,11 +225,28 @@ async function paidReturn(request, env, url, cfg) {
 
 async function portal(request, env, url, cfg) {
   const user = await sessionUser(request, env);
-  if (!user) return json({ error: 'sign_in_required' }, 401, env);
+  const h = headers(env);
+  const browser = browserNavigation(request);
+  const page = (status, reason) => new Response(payRefusalPage(reason), {
+    status,
+    headers: { ...h, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+  if (!user) {
+    // Coming here while signed out is not a failure of the route: a visitor is
+    // sent to sign in and back to this account view, never to a dead page.
+    if (browser) return page(401, 'Sign in to manage your plan.');
+    return json({ error: 'sign_in_required' }, 401, env);
+  }
   const order = await env.DB.prepare("SELECT * FROM portrait_orders WHERE subject=? AND status='paid' AND provider_subscription IS NOT NULL ORDER BY created_at DESC LIMIT 1").bind(user.subject).first();
-  if (!order?.provider_customer || !cfg.ready) return json({ error: 'no_subscription' }, 404, env);
+  if (!order?.provider_customer || !cfg.ready) {
+    if (browser) return page(404, 'There is no active plan to manage on this account yet.');
+    return json({ error: 'no_subscription' }, 404, env);
+  }
   const session = await stripe(cfg.key, 'billing_portal/sessions', 'POST', { customer: order.provider_customer, return_url: url.origin + '/#plans' });
-  if (!session.ok || typeof session.data?.url !== 'string') return json({ error: 'portal_failed' }, 502, env);
+  if (!session.ok || typeof session.data?.url !== 'string') {
+    if (browser) return page(503, 'The billing portal is not reachable right now. Please try again in a moment.');
+    return json({ error: 'portal_failed' }, 502, env);
+  }
   return new Response(null, { status: 303, headers: { Location: session.data.url, 'Cache-Control': 'no-store' } });
 }
 

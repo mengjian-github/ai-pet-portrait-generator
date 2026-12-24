@@ -193,6 +193,11 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
+  // The plan view knows what the signed-in account has; the menu only knows
+  // that the Worker's sign-in endpoint answers. Both gate the billing portal
+  // on the Worker answering that sign-in is configured — one condition for
+  // every AccountArea layout, so no menu ships a link it cannot keep.
+  const portalReady = ready || account.status === "signed-in";
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
@@ -215,7 +220,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
           Worker answers that a subscriber can be managed it is not a
           visitable address, only a disabled control with the label. */}
       {subscription
-        ? <a href={ready && portalHref ? portalHref : "#"} data-shipsite-billing-portal="true" aria-disabled={!ready || !portalHref} style={look.item}>{words.manage}</a>
+        ? <a href={portalReady && portalHref ? portalHref : "#"} data-shipsite-billing-portal="true" aria-disabled={!portalReady || !portalHref} style={look.item}>{words.manage}</a>
         : pricingHref && plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
