@@ -1,20 +1,13 @@
 import { Plans, PlanCard, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
+import CheckoutLink from "./PricingCheckoutLink";
 
 // The pricing contract (.shipsite/plan/pricing.md) fixes the tiers, prices,
 // intro offer and entitlements; this page only lays them out. Paid tiers
 // check out through the Worker's /api/pay/checkout with their contract tier
 // id; the free tier has no checkout ("checkout": "disabled") and its action
 // returns to the editor.
-
-function CheckoutLink({ plan, children }: { plan: string; children: string }) {
-  return (
-    <a href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan}>
-      {children}
-    </a>
-  );
-}
 
 const studioFeatures = [
   "Turn your pet photo into true Cloud AI gallery-quality oil, painted, watercolor, ink, and soft-pastel portraits rendered fast without waiting on your device",
