@@ -179,6 +179,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/before-and-after/",
+      "contentKey": "before-and-after",
+      "role": "guide",
+      "title": "Pet Portrait Before and After: From Photo to Painting",
+      "description": "How to judge a pet portrait before and after: crop your dog or cat photo, compare painted, ink and soft pastel styles, then export a watermark-free PNG.",
+      "index": true,
+      "navLabel": "Before & after",
+      "lastModified": "2026-12-25",
+      "canonical": "/before-and-after/"
     }
   ],
   "nav": [
@@ -188,9 +199,13 @@
     },
     {
       "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+   "href": "/pricing/"
+  },
+  {
+   "label": "Before & after",
+   "href": "/before-and-after/"
+  }
+ ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -943,12 +958,16 @@
   "footerGroups": [
     {
       "title": "Editor",
-      "links": [
-        {
-          "label": "Home",
-          "href": "/"
-        }
-      ]
+   "links": [
+    {
+     "label": "Home",
+     "href": "/"
+    },
+    {
+     "label": "Before & after",
+     "href": "/before-and-after/"
+    }
+   ]
     },
     {
       "title": "Trust",
