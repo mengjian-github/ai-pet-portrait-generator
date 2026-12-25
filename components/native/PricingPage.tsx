@@ -1,7 +1,7 @@
 import { Plans, PlanCard, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
-import { PricingCheckoutLink as CheckoutLink } from "./PricingCheckoutLink";
+import CheckoutLink from "./PricingCheckoutLink";
 
 // The pricing contract (.shipsite/plan/pricing.md) fixes the tiers, prices,
 // intro offer and entitlements; this page only lays them out. Paid tiers
