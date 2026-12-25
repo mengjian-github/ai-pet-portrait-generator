@@ -87,6 +87,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           {content.faq?.length ? (
             <Section id="faq" title={strings.faqTitle}>
               <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+              <p>Manage or cancel your subscription in the billing portal at <a href="/api/pay/portal" data-shipsite-billing-portal>/api/pay/portal</a>.</p>
             </Section>
           ) : null}
 

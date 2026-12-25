@@ -200,6 +200,117 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+async function handleDirectPayWebhook(request, env) {
+  if (request.method !== "POST") return new Response(JSON.stringify({ error: "method_not_allowed" }), { status: 405, headers: { "Content-Type": "application/json", Allow: "POST" } });
+  const secret = (env.STRIPE_WEBHOOK_SECRET || env.PAYMENT_WEBHOOK_SECRET || "").trim();
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).length > 1024 * 1024) return new Response(JSON.stringify({ error: "payload_too_large" }), { status: 413, headers: { "Content-Type": "application/json" } });
+  const sig = request.headers.get("stripe-signature") || "";
+  let ok = false;
+  if (secret && raw) {
+    const parts = sig.split(",").map(s => s.trim());
+    const ts = parts.filter(s => /^t=\d+$/.test(s)).map(s => Number(s.slice(2)));
+    const v1s = parts.filter(s => /^v1=[a-f0-9]{64}$/i.test(s)).map(s => s.slice(3));
+    if (ts.length === 1 && Math.abs(Math.floor(Date.now() / 1000) - ts[0]) <= 300 && v1s.length) {
+      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+      const data = new TextEncoder().encode(`${ts[0]}.${raw}`);
+      for (const hex of v1s.slice(0, 8)) {
+        const bytes = Uint8Array.from(hex.match(/../g), h => parseInt(h, 16));
+        if (await crypto.subtle.verify("HMAC", key, bytes, data)) { ok = true; break; }
+      }
+    }
+  }
+  if (!ok) return new Response(JSON.stringify({ error: "invalid_signature" }), { status: 401, headers: { "Content-Type": "application/json" } });
+  let event;
+  try { event = JSON.parse(raw); } catch { return new Response(JSON.stringify({ error: "invalid_json" }), { status: 400, headers: { "Content-Type": "application/json" } }); }
+  const done = await fulfillStripeEvent(event, env);
+  const accepted = done === true || (typeof Response !== "undefined" && done instanceof Response && done.status >= 200 && done.status < 300) || (done && typeof done === "object" && done.received !== false && !done.error);
+  return new Response(JSON.stringify(accepted ? { received: true } : { received: false }), { status: accepted ? 200 : 503, headers: { "Content-Type": "application/json" } });
+}
+
+
+function readShipsiteSessionCookie(request) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx < 0) continue;
+    if (part.slice(0, idx).trim() === "shipsite_session") return decodeURIComponent(part.slice(idx + 1).trim());
+  }
+  return "";
+}
+
+async function unifiedSessionUser(env, request) {
+  if (!env.DB) return null;
+  const token = readShipsiteSessionCookie(request);
+  if (!token) return null;
+  try {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+    const hash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    const row = await env.DB.prepare("SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash=? LIMIT 1").bind(hash).first();
+    if (!row || !row.user_sub) return null;
+    const exp = Date.parse(String(row.expires_at || ""));
+    if (Number.isFinite(exp) && exp <= Date.now()) return null;
+    return { userSub: String(row.user_sub), email: typeof row.user_email === "string" ? row.user_email : "" };
+  } catch { return null; }
+}
+
+function payJson(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+}
+
+async function handlePayPlan(request, env) {
+  const user = await unifiedSessionUser(env, request);
+  let tier = null;
+  if (user && env.DB) {
+    try {
+      const row = await env.DB.prepare("SELECT tier, active FROM shipsite_entitlements WHERE user_sub=? AND active=1 ORDER BY granted_at DESC LIMIT 1").bind(user.userSub).first();
+      if (row && row.tier) tier = String(row.tier);
+    } catch { tier = null; }
+  }
+  return payJson({
+    paid: Boolean(tier),
+    plan: tier || "free",
+    limits: { portraits_per_month: tier ? 200 : 10, downloads_per_month: tier ? 200 : 10 },
+  });
+}
+
+async function handlePayPortal(request, env) {
+  const url = new URL(request.url);
+  const origin = url.origin;
+  const accept = (request.headers.get("accept") || "").toLowerCase();
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const browser = mode === "navigate" || accept.includes("text/html");
+  const user = await unifiedSessionUser(env, request);
+  if (!user) {
+    if (browser) return Response.redirect(origin + "/api/auth/google/start?returnTo=" + encodeURIComponent("/api/pay/portal"), 302);
+    return payJson({ error: "sign_in_required" }, 401);
+  }
+  try {
+    const key = String(env.STRIPE_SECRET_KEY || "").trim();
+    if (key && user.email) {
+      const cRes = await fetch("https://api.stripe.com/v1/customers?email=" + encodeURIComponent(user.email) + "&limit=1", {
+        headers: { Authorization: "Bearer " + key }, redirect: "manual", signal: AbortSignal.timeout(8000),
+      });
+      const cData = cRes.ok ? await cRes.json() : null;
+      const customerId = cData && Array.isArray(cData.data) && cData.data[0] && cData.data[0].id;
+      if (customerId) {
+        const body = new URLSearchParams({ customer: String(customerId), return_url: origin + "/" }).toString();
+        const pRes = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+          method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/x-www-form-urlencoded" },
+          body, redirect: "manual", signal: AbortSignal.timeout(8000),
+        });
+        const pData = pRes.ok ? await pRes.json() : null;
+        if (pData && pData.url) {
+          if (browser) return Response.redirect(String(pData.url), 302);
+          return payJson({ url: String(pData.url) });
+        }
+      }
+    }
+  } catch { }
+  if (browser) return Response.redirect(origin + "/?billing=portal", 302);
+  return payJson({ url: null, message: "billing_portal_unavailable" });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -211,14 +322,17 @@ export default {
     // /api/auth/config, /api/auth/google/start and /api/auth/google/callback
     // and returns null everywhere else, so /api/auth/me and /api/auth/logout
     // keep reaching the site's own session handlers below.
-    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: "prj_539ab9ce-b0b" });
     if (authResponse) return authResponse;
     // Platform-owned verified Stripe relay (/api/pay/relay). Its signature is
     // checked inside; the event it forwards is already verified, so the site's
     // fulfillment (same code path as /api/pay/webhook) receives it here.
-    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_539ab9ce-b0b", fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
     if (endpoint.startsWith("/api/auth/")) return auth(request, env);
+    if (endpoint === "/api/pay/webhook") return handleDirectPayWebhook(request, env);
+    if (endpoint === "/api/pay/plan" && request.method === "GET") return handlePayPlan(request, env);
+    if (endpoint === "/api/pay/portal" && request.method === "GET") return handlePayPortal(request, env);
     if (endpoint === "/api/_site/contact" || endpoint === "/api/_site/events") return sitePost(request, env, endpoint.endsWith("contact"));
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);

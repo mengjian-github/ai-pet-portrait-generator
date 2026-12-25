@@ -30,6 +30,7 @@ export function SiteHeader({ config }: ChromeProps) {
               {item.label}
             </Link>
           ))}
+          <a href="/api/pay/portal" data-shipsite-billing-portal>Billing</a>
         </nav>
         <Link className="pet-header-action" href="/#editor">{strings.openEditor}</Link>
         <AccountArea pricingHref="" />
@@ -46,6 +47,7 @@ export function SiteHeader({ config }: ChromeProps) {
               </Link>
             ))}
             <Link href="/#editor">{strings.openEditor}</Link>
+            <a href="/api/pay/portal" data-shipsite-billing-portal>Billing portal</a>
           </nav>
         </details>
       </div>
