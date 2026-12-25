@@ -45,6 +45,33 @@
       "lastModified": "2026-12-23"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Pet Portrait Generator Pricing — Studio & Cloud AI Credit Packs",
+      "description": "Simple pricing for AI pet portraits: a free on-device editor, the Studio plan with 20 Cloud AI generations a month, and credit packs that never expire.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "choose_plan",
+        "start_checkout"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-25"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "AI Pet Portrait Generator | Photo Privacy",
@@ -158,6 +185,10 @@
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [],
@@ -864,9 +895,9 @@
       "Edit one dog or cat photo on-device, keeping its face, fur and eyes: crop, adjust focus and background, apply painted, ink or pastel styles, add name and frame, compare, export a watermark-free 2400x2400 or 2400x3000 PNG."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
