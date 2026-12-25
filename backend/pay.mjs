@@ -34,7 +34,10 @@ const refundCents = event => toUsdMinor(cents(event.data?.object?.amount), event
 const amountCents = paymentIntent => Number(paymentIntent?.amount_received || paymentIntent?.amount || 0);
 
 async function stripeKey(env) {
-  const key = typeof env.STRIPE_SECRET_KEY === "string" ? env.STRIPE_SECRET_KEY.trim() : "";
+  // The Worker picks its key by environment, not by what it finds: the live
+  // key exists only on production, the test key only on the preview.
+  const raw = env.PAYMENT_SECRET_KEY ?? env.PAYMENT_TEST_SECRET_KEY ?? env.STRIPE_SECRET_KEY;
+  const key = typeof raw === "string" ? raw.trim() : "";
   if (!key) return null;
   const live = key.startsWith("sk_live_") || key.startsWith("rk_live_");
   return { key, mode: live ? "live" : "test" };
@@ -355,12 +358,81 @@ export async function payStatus(env) {
   const stripe = await stripeKey(env);
   const key = stripe?.key ?? "";
   const mode = stripe?.mode ?? null;
-  if (!env?.DB) return { provider: "stripe", mode: mode || "unset", keysBound: false, project: String(env?.SHIPSITE_PROJECT_ID || ""), products: {} };
+  if (!env?.DB) return { provider: "stripe", mode: mode || "unset", keysBound: false, checkoutReady: false, project: String(env?.SHIPSITE_PROJECT_ID || ""), products: {} };
   let products = {};
   try {
     const rows = await env.DB.prepare("SELECT tier,price_id FROM shipsite_checkout_prices").all();
     products = Object.fromEntries((rows?.results || []).map(row => [row.tier, row.price_id]));
   } catch { products = {}; }
-  if (!key) return { provider: "stripe", mode: "setup", keysBound: false, project: String(env.SHIPSITE_PROJECT_ID || ""), products };
-  return { provider: "stripe", mode, keysBound: true, project: String(env.SHIPSITE_PROJECT_ID || ""), products };
+  if (!key) return { provider: "stripe", mode: "setup", keysBound: false, checkoutReady: false, project: String(env.SHIPSITE_PROJECT_ID || ""), products };
+  // Ready only with a real key in test or live mode AND at least one price row:
+  // otherwise the checkout cannot start and the page shows coming soon.
+  const checkoutReady = Boolean(mode) && mode !== "setup" && Object.keys(products).length > 0;
+  return { provider: "stripe", mode, keysBound: true, checkoutReady, project: String(env.SHIPSITE_PROJECT_ID || ""), products };
+}
+
+const CHECKOUT_TIERS = new Set(["studio", "studio-annual", "pack-10", "pack-25", "pack-60"]);
+const SUBSCRIPTION_TIERS = new Set(["studio", "studio-annual"]);
+
+async function checkoutPriceId(db, tier, livemode) {
+  try {
+    const row = await db.prepare("SELECT price_id FROM shipsite_checkout_prices WHERE tier=? AND livemode=? LIMIT 1").bind(tier, livemode ? 1 : 0).first();
+    return row?.price_id ? String(row.price_id) : null;
+  } catch { return null; }
+}
+
+/**
+ * GET /api/pay/checkout?plan=<tier>: create a Stripe Checkout Session for the
+ * tier's contract price and hand back its hosted checkout URL. The caller
+ * answers a browser navigation with the redirect and everything else with
+ * JSON; on any failure the browser lands on /pricing/?checkout=unavailable,
+ * never a 404.
+ */
+export async function startCheckout(env, request, user, origin) {
+  const tier = new URL(request.url).searchParams.get("plan") || "";
+  if (!CHECKOUT_TIERS.has(tier)) return { fail: "unknown_plan" };
+  const stripe = await stripeKey(env);
+  const priceId = env?.DB ? await checkoutPriceId(env.DB, tier, stripe.mode === "live") : null;
+  if (!stripe?.key) return { fail: "checkout_unavailable" };
+  if (!priceId) return { fail: "checkout_unavailable" };
+  if (!user) return { fail: "sign_in_required" };
+  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
+  const subscription = SUBSCRIPTION_TIERS.has(tier);
+  const params = new URLSearchParams({
+    mode: subscription ? "subscription" : "payment",
+    "line_items[0][price]": priceId,
+    "line_items[0][quantity]": "1",
+    client_reference_id: user.userSub,
+    success_url: origin + "/pricing/?checkout=success",
+    cancel_url: origin + "/pricing/?checkout=cancelled",
+    "metadata[shipsite_project_id]": projectId,
+    "metadata[shipsite_tier_id]": tier,
+    "metadata[shipsite_user_sub]": user.userSub,
+  });
+  if (subscription) {
+    for (const [k, v] of [["shipsite_project_id", projectId], ["shipsite_tier_id", tier], ["shipsite_user_sub", user.userSub]]) {
+      params.set(`subscription_data[metadata][${k}]`, v);
+    }
+  }
+  const init = {
+    method: "POST",
+    headers: { Authorization: `Bearer ${stripe.key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: params.toString(),
+    redirect: "manual",
+    signal: AbortSignal.timeout(10000),
+  };
+  const out = env.STRIPE_FETCH ? await env.STRIPE_FETCH("https://api.stripe.com/v1/checkout/sessions", init) : await fetch("https://api.stripe.com/v1/checkout/sessions", init);
+  const session = await out.json().catch(() => null);
+  if (!out.ok || !session?.url || !session?.id) throw new Error(`stripe_${out.status}_checkout_session`);
+  // Persist the opaque order before the redirect, bound to the buyer, project,
+  // tier and the session Stripe created (owner-accounts.md §Payments).
+  try {
+    await env.DB.prepare(`INSERT INTO shipsite_orders (checkout_session_id,order_id,user_sub,user_email,project_id,tier,amount_usd,currency,livemode,status,created_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(checkout_session_id) DO NOTHING`)
+      .bind(String(session.id), String(session.id), user.userSub, user.email || null, projectId, tier,
+        Number.isFinite(session.amount_total) ? Number(session.amount_total) / 100 : null,
+        String(session.currency || "usd").toLowerCase(), session.livemode === true ? 1 : 0, "pending", new Date().toISOString())
+      .run();
+  } catch { /* an order insert failure must not block the redirect to Stripe */ }
+  return { url: String(session.url), sessionId: String(session.id) };
 }

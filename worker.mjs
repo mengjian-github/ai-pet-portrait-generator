@@ -1,7 +1,7 @@
 import {auth} from "./backend/auth.mjs";
 import {handleShipsiteAuth} from "./lib/shipsite-auth.mjs";
 import {handleShipsiteRelay} from "./lib/shipsite-relay.mjs";
-import {fulfillStripeEvent} from "./backend/pay.mjs";
+import { fulfillStripeEvent, payStatus, startCheckout } from "./backend/pay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -311,6 +311,30 @@ async function handlePayPortal(request, env) {
   return payJson({ url: null, message: "billing_portal_unavailable" });
 }
 
+// GET /api/pay/checkout?plan=<tier>: create a Stripe Checkout Session and send
+// the browser to its hosted page. A browser navigation never lands on the 404
+// page: whatever fails (no key, no price id, no sign-in, Stripe error) falls
+// back to a redirect the visitor can follow; page fetches keep JSON answers.
+async function handlePayCheckout(request, env) {
+  const url = new URL(request.url);
+  const origin = url.origin;
+  const accept = (request.headers.get("accept") || "").toLowerCase();
+  const browser = (request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate" || accept.includes("text/html");
+  const user = await unifiedSessionUser(env, request);
+  try {
+    const out = await startCheckout(env, request, user, origin);
+    if (out && out.url) {
+      if (browser) return Response.redirect(String(out.url), 303);
+      return payJson({ url: String(out.url) });
+    }
+    if (out && out.fail === "sign_in_required" && browser) {
+      return Response.redirect(origin + "/api/auth/google/start?returnTo=" + encodeURIComponent(url.pathname + url.search), 302);
+    }
+  } catch { /* Stripe or database failure: fall through to the redirect */ }
+  if (browser) return Response.redirect(origin + "/pricing/?checkout=unavailable", 302);
+  return payJson({ url: null, message: "checkout_unavailable" }, 503);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -332,7 +356,9 @@ export default {
     if (endpoint.startsWith("/api/auth/")) return auth(request, env);
     if (endpoint === "/api/pay/webhook") return handleDirectPayWebhook(request, env);
     if (endpoint === "/api/pay/plan" && request.method === "GET") return handlePayPlan(request, env);
+    if ((endpoint === "/api/pay/status" || endpoint === "/api/pay/status/") && request.method === "GET") return payJson(await payStatus(env));
     if (endpoint === "/api/pay/portal" && request.method === "GET") return handlePayPortal(request, env);
+    if ((endpoint === "/api/pay/checkout" || endpoint === "/api/pay/checkout/") && request.method === "GET") return handlePayCheckout(request, env);
     if (endpoint === "/api/_site/contact" || endpoint === "/api/_site/events") return sitePost(request, env, endpoint.endsWith("contact"));
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
