@@ -4,6 +4,7 @@ import { AccountArea } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
@@ -14,6 +15,28 @@ type ChromeProps = { config: SiteConfig; currentPath?: string };
 export function SiteHeader({ config }: ChromeProps) {
   const currentPath = usePathname();
   const strings = uiStringsFor(config.language);
+  const menuRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const details = menuRef.current;
+    if (!details) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && details.open) {
+        details.open = false;
+        details.querySelector("summary")?.focus();
+      }
+    };
+    const onCollapse = () => {
+      if (window.innerWidth > 900 && details.open) details.open = false;
+    };
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onCollapse);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onCollapse);
+    };
+  }, []);
+
   return (
     <div className="pet-header-band ss-lines">
     <header className="pet-header ss-feature" aria-label="Site header">
@@ -34,7 +57,7 @@ export function SiteHeader({ config }: ChromeProps) {
         </nav>
         <Link className="pet-header-action" href="/#editor">{strings.openEditor}</Link>
         <AccountArea pricingHref="/pricing/" />
-        <details className="pet-menu">
+        <details className="pet-menu" ref={menuRef}>
           <summary aria-label={strings.menu}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
               <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
