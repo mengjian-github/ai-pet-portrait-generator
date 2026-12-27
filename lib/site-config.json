@@ -190,6 +190,17 @@
       "navLabel": "Before & after",
       "lastModified": "2026-12-25",
       "canonical": "/before-and-after/"
+    },
+    {
+      "path": "/pet-photo-tips-for-portraits/",
+      "contentKey": "pet-photo-tips-for-portraits",
+      "role": "guide",
+      "title": "How to Take a Pet Photo for a Portrait",
+      "description": "Learn how to take a pet photo for a portrait: soft window light, eye-level camera, sharp eyes, room around the ears, and the phone mistakes to avoid.",
+      "index": true,
+      "navLabel": "Photo tips",
+      "lastModified": "2026-12-27",
+      "canonical": "/pet-photo-tips-for-portraits/"
     }
   ],
   "nav": [
@@ -199,13 +210,17 @@
     },
     {
       "label": "Pricing",
-   "href": "/pricing/"
-  },
-  {
-   "label": "Before & after",
-   "href": "/before-and-after/"
-  }
- ],
+      "href": "/pricing/"
+    },
+    {
+      "label": "Before & after",
+      "href": "/before-and-after/"
+    },
+    {
+      "label": "Photo tips",
+      "href": "/pet-photo-tips-for-portraits/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -958,16 +973,16 @@
   "footerGroups": [
     {
       "title": "Editor",
-   "links": [
-    {
-     "label": "Home",
-     "href": "/"
-    },
-    {
-     "label": "Before & after",
-     "href": "/before-and-after/"
-    }
-   ]
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Before & after",
+          "href": "/before-and-after/"
+        }
+      ]
     },
     {
       "title": "Trust",

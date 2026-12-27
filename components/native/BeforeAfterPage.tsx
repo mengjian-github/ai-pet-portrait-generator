@@ -41,6 +41,9 @@ export default function BeforeAfterPage({ config, content, route }: NativeRouteP
             <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer, key: entry.question }))} />
           </Section>
         ) : null}
+        <p className="ss-prose">
+          {inline("Before you shoot, read [how to take a pet photo that turns into a good painted portrait](/pet-photo-tips-for-portraits/) — the photo you start from decides how much these comparisons have to judge.")}
+        </p>
         {finalSection ? (
           <Closing
             id={finalSection.id}
