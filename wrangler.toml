@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_539ab9ce-b0b"
 NEXT_PUBLIC_SITE_URL = "https://prj-539ab9ce-b0b-ai-pet-portrait.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 

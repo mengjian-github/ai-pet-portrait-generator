@@ -223,7 +223,19 @@ async function handleDirectPayWebhook(request, env) {
   if (!ok) return new Response(JSON.stringify({ error: "invalid_signature" }), { status: 401, headers: { "Content-Type": "application/json" } });
   let event;
   try { event = JSON.parse(raw); } catch { return new Response(JSON.stringify({ error: "invalid_json" }), { status: 400, headers: { "Content-Type": "application/json" } }); }
-  const done = await fulfillStripeEvent(event, env);
+  let done;
+  try {
+    done = await fulfillStripeEvent(event, env);
+  } catch (error) {
+    const reason = String(error?.message || error);
+    // A notification that is not this project's, or an order this Worker
+    // cannot verify, is acknowledged without side effects: Stripe must not
+    // retry it forever. A real transient failure still asks for a retry.
+    if (/project_mismatch|order_unverifiable|livemode_mismatch|project_id_missing/.test(reason)) {
+      return new Response(JSON.stringify({ received: true, ignored: reason }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+    return new Response(JSON.stringify({ error: "webhook_failed" }), { status: 503, headers: { "Content-Type": "application/json" } });
+  }
   const accepted = done === true || (typeof Response !== "undefined" && done instanceof Response && done.status >= 200 && done.status < 300) || (done && typeof done === "object" && done.received !== false && !done.error);
   return new Response(JSON.stringify(accepted ? { received: true } : { received: false }), { status: accepted ? 200 : 503, headers: { "Content-Type": "application/json" } });
 }

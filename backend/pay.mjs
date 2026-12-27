@@ -343,7 +343,7 @@ export async function fulfillStripeEvent(event, env) {
     const livemode = charge.livemode === true;
     if (order.livemode !== (livemode ? 1 : 0)) throw new Error("livemode_mismatch");
     return applyEffect(env, db, effect, eventId, order, {
-      kind: "refund", status: "refunded",
+      kind: "refund", status: "refunded", revoke: true,
       buyer: { sub: order.user_sub, email: order.user_email },
       amount, currency: order.currency, livemode,
     });

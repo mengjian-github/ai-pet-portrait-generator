@@ -12,10 +12,42 @@ import { uiStringsFor } from "@/lib/ui-strings";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
+/**
+ * The header's "Open editor" link: on the home page the workspace is already
+ * mounted, so the link scrolls to it, moves focus to it and flashes a ring
+ * so the click is always answered; on other routes it navigates home.
+ */
+function openEditorLinkProps(currentPath: string | null, flashTimer: React.MutableRefObject<number | undefined>) {
+  return {
+    href: currentPath === "/" ? "#portrait-workspace" : "/#editor",
+    onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {
+      const target = currentPath === "/" ? document.getElementById("portrait-workspace") : null;
+      if (!target) return; // non-home routes navigate to /#editor as before
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.focus({ preventScroll: true });
+      target.classList.add("pet-editor-flash");
+      if (flashTimer.current) window.clearTimeout(flashTimer.current);
+      flashTimer.current = window.setTimeout(() => {
+        target.classList.remove("pet-editor-flash");
+        flashTimer.current = undefined;
+      }, 1400);
+      const details = (event.currentTarget.closest("details")) as HTMLDetailsElement | null;
+      if (details) details.open = false;
+    },
+  };
+}
+
 export function SiteHeader({ config }: ChromeProps) {
   const currentPath = usePathname();
   const strings = uiStringsFor(config.language);
   const menuRef = useRef<HTMLDetailsElement>(null);
+  const flashTimer = useRef<number | undefined>(undefined);
+  const editorLink = openEditorLinkProps(currentPath, flashTimer);
+
+  useEffect(() => () => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+  }, []);
 
   useEffect(() => {
     const details = menuRef.current;
@@ -55,7 +87,7 @@ export function SiteHeader({ config }: ChromeProps) {
           ))}
           <a href="/api/pay/portal" data-shipsite-billing-portal>Billing</a>
         </nav>
-        <Link className="pet-header-action" href="/#editor">{strings.openEditor}</Link>
+        <a className="pet-header-action" {...editorLink}>{strings.openEditor}</a>
         <AccountArea pricingHref="/pricing/" />
         <details className="pet-menu" ref={menuRef}>
           <summary aria-label={strings.menu}>
@@ -69,7 +101,7 @@ export function SiteHeader({ config }: ChromeProps) {
                 {item.label}
               </Link>
             ))}
-            <Link href="/#editor">{strings.openEditor}</Link>
+            <a {...editorLink}>{strings.openEditor}</a>
             <a href="/api/pay/portal" data-shipsite-billing-portal>Billing portal</a>
           </nav>
         </details>

@@ -480,7 +480,22 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
   text-align: center;
   text-wrap: pretty;
 }
+.pet-editor {
+  scroll-margin-top: 96px;
+}
+
+.pet-editor:focus-visible,
+.pet-editor.pet-editor-flash {
+  outline: 3px solid var(--pet-brass);
+  outline-offset: 4px;
+}
+
+.pet-editor.pet-editor-flash {
+  box-shadow: 0 0 0 6px rgba(215, 177, 106, 0.25);
+}
+
 .pet-editor .pet-workbench { max-width: 1100px; margin-inline: auto; overflow: clip; gap: clamp(20px, 3vw, 40px); }
+
 .pet-editor .pet-input-col { gap: 14px; }
 .pet-editor .pet-dropzone { padding: 0; min-height: 0; }
 .pet-dropzone.ss-is-dragging { border-color: var(--pet-brass-dark); background: #eee4cd; }
