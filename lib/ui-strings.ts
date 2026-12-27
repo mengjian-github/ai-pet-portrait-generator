@@ -39,6 +39,8 @@ export const uiStrings = {
     loadedStatus: "Photo loaded. Pick a style, then export.",
     readyStatus: "Portrait ready — adjust it or export the PNG.",
     exportedStatus: "PNG saved. Your photo never left this device.",
+  exportFeedback: "Did it turn out the way you wanted?",
+  exportFeedbackLink: "Tell us — it takes a minute.",
     privacyNote: "Your photo stays in your browser",
     compare: "Compare original",
     before: "Original",

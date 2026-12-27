@@ -38,6 +38,9 @@ export default function PricingCheckoutLink({
       href={`/api/pay/checkout?plan=${plan}`}
       rel="nofollow"
       data-shipsite-checkout
+      data-shipsite-cta
+      data-shipsite-moment="plans"
+      data-shipsite-offer={plan}
       data-product={plan}
       className={className}
     >

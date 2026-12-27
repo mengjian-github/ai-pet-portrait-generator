@@ -1,9 +1,11 @@
-import { Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
+import { Faq, HeroTool, Plans, PlanCard, Points, Section, inline } from "@/components/Layout";
 import PortraitEditor from "@/components/native/PortraitEditor";
+import BillingFaq from "@/components/native/BillingFaq";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
+import CheckoutLink from "./PricingCheckoutLink";
 
 type HomeSection = {
   id: string;
@@ -38,6 +40,41 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         </HeroTool>
 
         <div className="pet-home-content ss-lines">
+          <Section id="plan-value" title="Plans at a glance" lead={inline("The editor above is free and anonymous, with watermark-free local exports. Paid plans only add Cloud AI rendering and larger print sizes — judge them on a result you made yourself first.")}>
+            <div data-shipsite-paywall="" data-shipsite-moment="plan-value" data-shipsite-offer="home-plans">
+            <Plans>
+              <PlanCard
+                name="Free"
+                price="$0"
+                terms="No account, nothing uploaded"
+                features={["Full on-device editor", "Local watermark-free PNG export", "Try the built-in dog sample"]}
+                action={<a href="#editor">Start free</a>}
+              />
+              <PlanCard
+                name="Studio"
+                price="$2"
+                period="first month, then $6.99/mo or $69/yr"
+                terms="$2 for your first month for new customers"
+                features={["20 Cloud AI portrait generations per month", "200 local exports per month", "4K PNG up to 3600 × 4500", "Commercial gift and print license"]}
+                featured
+                billing="month"
+                action={<CheckoutLink plan="studio">Get Studio</CheckoutLink>}
+              />
+              <PlanCard
+                name="Credit packs"
+                price="$6.49"
+                period="10 credits · packs of 25 and 60 also available"
+                terms="$6.49 / $14.99 / $33.99, one-time"
+                features={["Cloud AI portraits, no subscription", "Print or sell your finished artwork", "Credits do not expire monthly"]}
+                action={<CheckoutLink plan="pack-10">Buy 10 credits</CheckoutLink>}
+              />
+            </Plans>
+            </div>
+            <p>
+              Reproduce it yourself: load the dog sample in the editor above, choose Classic painted, and export at 2400 × 2400 px — compare the exported PNG with your original before considering a paid plan. Full plan details are on <a href="/pricing/">Pricing</a>.
+            </p>
+            <BillingFaq />
+          </Section>
           {body.map((section) => (
             <Section className="ss-full" key={section.id} id={section.id} title={section.title} lead={inline(section.body)}
               aside={section.id === "sample-and-photo-choice" ? (

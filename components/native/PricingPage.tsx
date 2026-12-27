@@ -2,6 +2,7 @@ import { Plans, PlanCard, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import CheckoutLink from "./PricingCheckoutLink";
+import BillingFaq from "./BillingFaq";
 
 // The pricing contract (.shipsite/plan/pricing.md) fixes the tiers, prices,
 // intro offer and entitlements; this page only lays them out. Paid tiers
@@ -39,6 +40,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main-content">
         <Section id="plans" title={content.h1 || "Pricing"} lead={content.heroText}>
+          {/* Funnel marks: paywall_shown for the plans grid (moment/position
+              so no paid offer is unlabelled); each paid card's own CTA carries
+              its tier id via CheckoutLink. */}
+          <div data-shipsite-paywall="" data-shipsite-moment="plans" data-shipsite-offer="plans-grid">
           <Plans periods={{ month: "Monthly", year: "Yearly" }} defaultPeriod="month">
             <PlanCard
               name="Free"
@@ -92,13 +97,19 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               action={<CheckoutLink plan="pack-60">Buy 60 credits</CheckoutLink>}
             />
           </Plans>
+          </div>
         </Section>
         <Section id="billing-help" title="Managing your plan" level={2}>
+          <p>
+            Judge the paid plans on a result you made yourself first:{" "}
+            <a href="/#plan-value">reproduce the worked example</a> on the home page — load the dog sample, choose Classic painted, and export at 2400 × 2400 px — and compare the exported PNG with your original before paying.
+          </p>
           <p>
             {inline(
               "Signed in? Manage or cancel your subscription any time from the Billing link in the header, or at /api/pay/portal. Credit packs never expire, and unused credits stay on your account."
             )}
           </p>
+          <BillingFaq />
         </Section>
       </main>
       <SiteFooter config={config} />

@@ -14,6 +14,7 @@ import {
 } from "@/lib/portrait-renderer";
 import {detectPet, placement, type Selection, type Stroke} from '@/lib/pet-mask';
 import type { UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type EditorState = "idle" | "working" | "success" | "error";
 
@@ -41,7 +42,38 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
   const stroke = useRef<Stroke|null>(null);
   const detecting = useRef<AbortController|null>(null);
   const loadId = useRef(0);
+  const taskSource = useRef<"upload" | "sample" | "edit">("upload");
+  const taskStarted = useRef(false);
+  // Conversion step 1 (measure the truth): one explicit task_start per task
+  // session, tagged with its source so a real upload/drop and a deliberate
+  // sample run stay distinguishable. Never fired on page load or on a passive
+  // re-render; the manual-tasks tag on the root tells the SiteEvents watcher
+  // this tool reports its own task events.
+  const startTask = (source: "upload" | "sample" | "edit") => {
+    taskSource.current = source;
+    if (taskStarted.current) return;
+    taskStarted.current = true;
+    track("task_start", { source });
+  };
+  // Only a failure inside a started task session reports task_error; a file
+  // rejected before any task began reports only its inline error.
+  const failTask = () => {
+    if (taskStarted.current) track("task_error", { source: taskSource.current });
+  };
   useEffect(()=>()=>detecting.current?.abort(),[]);
+  // Arriving from another page at /#editor: scroll the editor into view, move
+  // keyboard focus to the editor group and flash it briefly so the header's
+  // "Open editor" action never reads as a dead click.
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash !== "#editor") return;
+    const el = document.getElementById("portrait-workspace");
+    if (!el) return;
+    el.scrollIntoView({ block: "start", behavior: "smooth" });
+    el.focus({ preventScroll: true });
+    el.classList.add("pet-editor-flash");
+    const timer = setTimeout(() => el.classList.remove("pet-editor-flash"), 1600);
+    return () => clearTimeout(timer);
+  }, []);
   function draw(event: React.PointerEvent<HTMLCanvasElement>) {
     if (!brush || !photo || compare || exporting) return;
     const canvas=event.currentTarget;
@@ -61,21 +93,24 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
   const dimensions = exportDimensions(settings.format);
   const caption = `${dimensions.width} × ${dimensions.height} px · PNG`;
 
-  const openPhoto = useCallback((file: File) => {
+  const openPhoto = useCallback((file: File, source: "upload" | "sample") => {
     if(exporting) return;
     const id=++loadId.current;
     detecting.current?.abort(); setFinding(false); setPhoto(null); setFileName(''); setStatus('');setBrush(null);
     select({base:null,strokes:[]});
     if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+      failTask();
       setError(strings.fileTypeError);
       setState("error");
       return;
     }
     if (file.size > MAX_PHOTO_BYTES) {
+      failTask();
       setError(strings.fileTooLarge);
       setState("error");
       return;
     }
+    startTask(source);
     setError("");
     setState("working");
     setProgress(15);
@@ -99,6 +134,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
     image.onerror = () => {
       URL.revokeObjectURL(url);
       if(loadId.current!==id) return;
+      failTask();
       setError(strings.imageDecode);
       setState("error");
     };
@@ -133,14 +169,14 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
 
   const onFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) openPhoto(file);
+    if (file) openPhoto(file, "upload");
   };
 
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragging(false);
     const file = event.dataTransfer.files?.[0];
-    if (file) openPhoto(file);
+    if (file) openPhoto(file, "upload");
   };
 
   const loadSample = async () => {
@@ -150,8 +186,10 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       const response = await fetch("/images/sample-dog.jpg");
       if (!response.ok) throw new Error("sample_missing");
       const blob = await response.blob();
-      openPhoto(new File([blob], "sample-dog.jpg", { type: "image/jpeg" }));
+      openPhoto(new File([blob], "sample-dog.jpg", { type: "image/jpeg" }), "sample");
     } catch {
+      taskSource.current = "sample";
+      failTask();
       setError(strings.sampleError);
       setState("error");
     } finally {
@@ -181,6 +219,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
           setProgress(85);
           output.toBlob((blob) => {
             if (!blob) {
+              failTask();
               setExporting(false);
               setError(strings.exportError);
               setState("error");
@@ -199,8 +238,10 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
             setProgress(100);
             setState("success");
             setStatus(strings.exportedStatus);
+            track("task_complete", { source: taskSource.current });
           }, "image/png");
         } catch {
+          failTask();
           setExporting(false);
           setError(strings.exportError);
           setState("error");
@@ -270,6 +311,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       data-error={error ? (error===strings.fileTypeError?'invalid_type':error===strings.exportError?'export_failed':'image_error') : undefined}
       data-tool="portrait-editor"
       data-preview-live
+      data-shipsite-manual-tasks="true"
     >
       <div className="pet-workbench">
         <div className="pet-input-col">
@@ -416,6 +458,11 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
           <p className="pet-status" role="status" aria-live="polite" data-status>
             {working ? status : photo && status!==strings.exportedStatus ? finding ? strings.detecting : selection.base ? strings.auto : strings.manual : status}
           </p>
+          {!working && photo && status === strings.exportedStatus ? (
+            <p className="pet-feedback">
+              {strings.exportFeedback} <a href="/contact/">{strings.exportFeedbackLink}</a>
+            </p>
+          ) : null}
         </div>
 
         <div className="pet-stage-col">
