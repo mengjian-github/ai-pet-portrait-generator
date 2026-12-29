@@ -39,7 +39,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main-content">
-        <Section id="plans" title={content.h1 || "Pricing"} lead={content.heroText}>
+        {/* The plans section's title is this page's single h1 (Section renders
+            its title at level 2 by default). */}
+        <Section id="plans" title={content.h1 || "Pricing"} lead={content.heroText} level={1}>
           {/* Funnel marks: paywall_shown for the plans grid (moment/position
               so no paid offer is unlabelled); each paid card's own CTA carries
               its tier id via CheckoutLink. */}
