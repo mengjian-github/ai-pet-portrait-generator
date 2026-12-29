@@ -9,6 +9,7 @@ import { useEffect, useRef } from "react";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { EDITOR_ID, cancelEditorFlash, revealEditor } from "@/lib/editor-anchor";
 
 type ChromeProps = { config: SiteConfig; currentPath?: string };
 
@@ -17,23 +18,15 @@ type ChromeProps = { config: SiteConfig; currentPath?: string };
  * mounted, so the link scrolls to it, moves focus to it and flashes a ring
  * so the click is always answered; on other routes it navigates home.
  */
-function openEditorLinkProps(currentPath: string | null, flashTimer: React.MutableRefObject<number | undefined>) {
+function openEditorLinkProps(currentPath: string | null) {
   return {
-    href: currentPath === "/" ? "#portrait-workspace" : "/#editor",
+    href: currentPath === "/" ? `#${EDITOR_ID}` : "/#editor",
     onClick: (event: React.MouseEvent<HTMLAnchorElement>) => {
-      const target = currentPath === "/" ? document.getElementById("portrait-workspace") : null;
-      if (!target) return; // non-home routes navigate to /#editor as before
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      target.focus({ preventScroll: true });
-      target.classList.add("pet-editor-flash");
-      if (flashTimer.current) window.clearTimeout(flashTimer.current);
-      flashTimer.current = window.setTimeout(() => {
-        target.classList.remove("pet-editor-flash");
-        flashTimer.current = undefined;
-      }, 1400);
       const details = (event.currentTarget.closest("details")) as HTMLDetailsElement | null;
       if (details) details.open = false;
+      // non-home routes navigate to /#editor as before
+      if (currentPath !== "/" || !revealEditor()) return;
+      event.preventDefault();
     },
   };
 }
@@ -42,12 +35,9 @@ export function SiteHeader({ config }: ChromeProps) {
   const currentPath = usePathname();
   const strings = uiStringsFor(config.language);
   const menuRef = useRef<HTMLDetailsElement>(null);
-  const flashTimer = useRef<number | undefined>(undefined);
-  const editorLink = openEditorLinkProps(currentPath, flashTimer);
+  const editorLink = openEditorLinkProps(currentPath);
 
-  useEffect(() => () => {
-    if (flashTimer.current) window.clearTimeout(flashTimer.current);
-  }, []);
+  useEffect(() => () => cancelEditorFlash(), []);
 
   useEffect(() => {
     const details = menuRef.current;

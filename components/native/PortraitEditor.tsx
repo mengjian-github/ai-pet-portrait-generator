@@ -15,6 +15,7 @@ import {
 import {detectPet, placement, type Selection, type Stroke} from '@/lib/pet-mask';
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { cancelEditorFlash, editorAnchorFor, isEditorHash, revealEditor } from "@/lib/editor-anchor";
 
 type EditorState = "idle" | "working" | "success" | "error";
 
@@ -61,18 +62,36 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
     if (taskStarted.current) track("task_error", { source: taskSource.current });
   };
   useEffect(()=>()=>detecting.current?.abort(),[]);
-  // Arriving from another page at /#editor: scroll the editor into view, move
-  // keyboard focus to the editor group and flash it briefly so the header's
-  // "Open editor" action never reads as a dead click.
+  // Every way a visitor can ask for the editor on this page is answered the
+  // same way, through the shared helper the header's "Open editor" uses:
+  // arriving at /#editor from another page, an in-page "#editor" or
+  // "#portrait-workspace" link, and a back/forward move to either hash.
+  // A link clicked before hydration only changes the hash, so the mount check
+  // below answers it once the editor is mounted.
   useEffect(() => {
-    if (typeof window === "undefined" || window.location.hash !== "#editor") return;
-    const el = document.getElementById("portrait-workspace");
-    if (!el) return;
-    el.scrollIntoView({ block: "start", behavior: "smooth" });
-    el.focus({ preventScroll: true });
-    el.classList.add("pet-editor-flash");
-    const timer = setTimeout(() => el.classList.remove("pet-editor-flash"), 1600);
-    return () => clearTimeout(timer);
+    if (typeof window === "undefined") return;
+    // The click handler calls preventDefault, so a click it answers never
+    // changes the hash and never reaches the mount or hashchange path below.
+    const onClick = (event: MouseEvent) => {
+      const anchor = editorAnchorFor(event);
+      if (!anchor) return;
+      // From another route "/#editor" keeps navigating home; only on the home
+      // page itself does a link to the editor scroll to the mounted editor.
+      if (window.location.pathname !== "/") return;
+      event.preventDefault();
+      revealEditor();
+    };
+    const onHashChange = () => {
+      if (isEditorHash(window.location.hash)) revealEditor();
+    };
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", onHashChange);
+    if (isEditorHash(window.location.hash)) revealEditor();
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("hashchange", onHashChange);
+      cancelEditorFlash();
+    };
   }, []);
   function draw(event: React.PointerEvent<HTMLCanvasElement>) {
     if (!brush || !photo || compare || exporting) return;
