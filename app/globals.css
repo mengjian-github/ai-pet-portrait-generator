@@ -37,6 +37,7 @@ img, canvas { max-width: 100%; }
 p, li { text-wrap: pretty; }
 p, h3 { max-inline-size: var(--ss-lead); }
 h1, h2, h3, .ss-lead { text-wrap: balance; }
+:where(h1#plans-title) { font-size: var(--step-3); }
 
 .pet-skip {
   position: fixed;
