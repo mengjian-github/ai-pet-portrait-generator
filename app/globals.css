@@ -495,6 +495,8 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
   box-shadow: 0 0 0 6px rgba(215, 177, 106, 0.25);
 }
 
+.pet-closing-actions { display: flex; flex-wrap: wrap; gap: var(--ss-related, 14px); align-items: center; }
+
 .pet-editor .pet-workbench { max-width: 1100px; margin-inline: auto; overflow: clip; gap: clamp(20px, 3vw, 40px); }
 
 .pet-editor .pet-input-col { gap: 14px; }

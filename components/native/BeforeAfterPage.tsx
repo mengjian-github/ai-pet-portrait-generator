@@ -1,4 +1,4 @@
-import { Cards, Closing, Faq, Section, inline } from "@/components/Layout";
+import { Cards, Faq, Section, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
@@ -45,16 +45,18 @@ export default function BeforeAfterPage({ config, content, route }: NativeRouteP
           {inline("Before you shoot, read [how to take a pet photo that turns into a good painted portrait](/pet-photo-tips-for-portraits/) — the photo you start from decides how much these comparisons have to judge.")}
         </p>
         {finalSection ? (
-          <Closing
+          <Section
             id={finalSection.id}
             title={finalSection.title}
-            line={finalSection.body}
-            action={
+            lead={finalSection.body}
+            className="ss-closing"
+          >
+            <div className="ss-closing-action">
               <a className="ss-button ss-button-primary" href={content.ctas?.[0]?.href ?? "/"}>
                 {content.ctas?.[0]?.label ?? "Open the editor"}
               </a>
-            }
-          />
+            </div>
+          </Section>
         ) : null}
       </main>
       <SiteFooter config={config} currentPath={route.path} />

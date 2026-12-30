@@ -388,6 +388,49 @@ async function checkoutPriceId(db, tier, livemode) {
  * JSON; on any failure the browser lands on /pricing/?checkout=unavailable,
  * never a 404.
  */
+/**
+ * The studio intro offer from the approved pricing contract: $2 for the first
+ * month instead of $6.99, first-time customers only, never granted again to a
+ * buyer who has already paid. Realized the platform's own way as a Stripe
+ * coupon ($4.99 off, duration=once → a $2.00 first month) applied to the first invoice, and
+ * only when this customer has no paid order yet in shipsite_orders.
+ */
+async function customerHasPaidBefore(db, userSub) {
+  try {
+    const row = await db.prepare(`SELECT 1 AS x FROM shipsite_orders WHERE user_sub = ? AND status = 'paid' LIMIT 1`).bind(userSub).first();
+    return row?.x === 1;
+  } catch { return false; }
+}
+
+async function ensureIntroCoupon(env, stripe, projectId) {
+  const db = env.DB;
+  try { await db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_intro_coupons (tier TEXT NOT NULL, livemode INTEGER NOT NULL, coupon_id TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (tier, livemode))`).run(); } catch { /* cache miss then */ }
+  const cached = await db.prepare(`SELECT coupon_id FROM shipsite_intro_coupons WHERE tier = 'studio' AND livemode = ?`).bind(stripe.mode === "live" ? 1 : 0).first().catch(() => null);
+  if (cached?.coupon_id) return String(cached.coupon_id);
+  // Look before creating: a coupon from an earlier run with this project's
+  // tags is the one (payments rules).
+  const list = await stripeFetch(env, "v1/coupons?limit=100", stripe.key).catch(() => null);
+  const found = (list?.data || []).find(c => c.metadata?.[PROJECT_META_KEY] === projectId && c.metadata?.shipsite_intro_tier === "studio");
+  let couponId = found?.id || null;
+  if (!couponId) {
+    const made = await stripePost(env, "v1/coupons", {
+      name: "Studio first month $2 intro",
+      amount_off: "499",
+      currency: "usd",
+      duration: "once",
+      "metadata[shipsite_project_id]": projectId,
+      "metadata[shipsite_intro_tier]": "studio",
+    }, stripe.key).catch(() => null);
+    if (!made?.id) return null;
+    couponId = String(made.id);
+  }
+  try {
+    await db.prepare(`INSERT INTO shipsite_intro_coupons (tier, livemode, coupon_id, created_at) VALUES ('studio', ?, ?, ?) ON CONFLICT(tier, livemode) DO NOTHING`)
+      .bind(stripe.mode === "live" ? 1 : 0, couponId, new Date().toISOString()).run();
+  } catch { /* the session still charges correctly without the cache row */ }
+  return couponId;
+}
+
 export async function startCheckout(env, request, user, origin) {
   const tier = new URL(request.url).searchParams.get("plan") || "";
   if (!CHECKOUT_TIERS.has(tier)) return { fail: "unknown_plan" };
@@ -398,6 +441,12 @@ export async function startCheckout(env, request, user, origin) {
   if (!user) return { fail: "sign_in_required" };
   const projectId = String(env.SHIPSITE_PROJECT_ID || "");
   const subscription = SUBSCRIPTION_TIERS.has(tier);
+  // Intro offer: studio's first month at $2, first-time customers only.
+  let introCoupon = null;
+  if (tier === "studio" && env.DB) {
+    const paidBefore = await customerHasPaidBefore(env.DB, user.userSub);
+    if (!paidBefore) introCoupon = await ensureIntroCoupon(env, stripe, projectId);
+  }
   const params = new URLSearchParams({
     mode: subscription ? "subscription" : "payment",
     "line_items[0][price]": priceId,
@@ -414,6 +463,7 @@ export async function startCheckout(env, request, user, origin) {
       params.set(`subscription_data[metadata][${k}]`, v);
     }
   }
+  if (introCoupon) params.set("discounts[0][coupon]", introCoupon);
   const init = {
     method: "POST",
     headers: { Authorization: `Bearer ${stripe.key}`, "Content-Type": "application/x-www-form-urlencoded" },
