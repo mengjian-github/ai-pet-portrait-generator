@@ -251,6 +251,7 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
             anchor.download = `${slug || "pet"}-portrait-${dimensions.width}x${dimensions.height}.png`;
             document.body.appendChild(anchor);
             anchor.click();
+            track("export", { format: "png", source: taskSource.current });
             anchor.remove();
             setTimeout(() => URL.revokeObjectURL(url), 4000);
             setExporting(false);

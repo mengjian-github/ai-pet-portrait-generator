@@ -37,11 +37,11 @@
         },
         {
           "title": "Ink — keeps the white nose stripe as a hard edge",
-          "body": "Alt text: Before-and-after close-up of a cat's nose and muzzle; the original shows a white stripe down the nose, the Ink version renders the same stripe as a clean light shape between dark strokes. Ink reduces the face to line and contrast, so strong light-dark boundaries — the white nose stripe, the outline of the ears — come through crispest here. What softens is subtlety: faint tabby shading and gentle colour transitions flatten, and eye colour carries less than in the painted styles."
+          "body": "Ink reduces the face to line and contrast, so strong light-dark boundaries — the white nose stripe, the outline of the ears — come through crispest here. What softens is subtlety: faint tabby shading and gentle colour transitions flatten, and eye colour carries less than in the painted styles."
         },
         {
           "title": "Soft pastel — keeps whisker tufts as gentle texture",
-          "body": "Alt text: Before-and-after close-up of a cat's cheek; the original shows fine whisker tufts against fur, the Soft pastel version keeps the whiskers as soft light strokes over a muted coat. Soft pastel is the gentlest rendering: whisker tufts survive as delicate strokes, and the overall tone suits a memorial print. What softens is intensity — high-contrast markings mute, so check the eye patches and nose stripe are still readable beside the original before choosing it."
+          "body": "Soft pastel is the gentlest rendering: whisker tufts survive as delicate strokes, and the overall tone suits a memorial print. What softens is intensity — high-contrast markings mute, so check the eye patches and nose stripe are still readable beside the original before choosing it."
         }
       ]
     },
@@ -156,10 +156,6 @@
     {
       "question": "Is the finished portrait an AI-generated image of my pet?",
       "answer": "No. The AI only produces the automatic pet outline; the three styles are on-device effects applied to your original photo, so the after is your photo, styled — never a repaint or a new generated image."
-    },
-    {
-      "question": "Do I need an account, and does my photo get uploaded?",
-      "answer": "No sign-up and no uploads: the editor runs in your browser, and your photo and your pet's name stay on your device."
     },
     {
       "question": "Is there a watermark on the exported file?",

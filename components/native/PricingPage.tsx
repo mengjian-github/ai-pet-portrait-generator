@@ -60,9 +60,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             />
             <PlanCard
               name="Studio"
-              price="$6.99"
+              price={<><span>$2</span> <s>$6.99</s></>}
               period="/ month"
-              terms="$2 for your first month for new customers, then $6.99/mo"
+              terms="then $6.99/mo"
               features={studioFeatures}
               action={<CheckoutLink plan="studio">Get Studio</CheckoutLink>}
               featured
@@ -73,7 +73,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               price="$69"
               period="/ year"
               terms="Everything in Studio, billed once a year — two months free"
-              features={studioFeatures}
               action={<CheckoutLink plan="studio-annual">Get Studio yearly</CheckoutLink>}
               billing="year"
             />
