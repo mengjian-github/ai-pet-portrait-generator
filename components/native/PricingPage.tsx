@@ -1,14 +1,8 @@
-import { Plans, PlanCard, Section, inline } from "@/components/Layout";
+import { Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
-import CheckoutLink from "./PricingCheckoutLink";
+import PricingPlanColumns, { type PricingOption } from "./PricingPlanColumns";
 import BillingFaq from "./BillingFaq";
-
-// The pricing contract (.shipsite/plan/pricing.md) fixes the tiers, prices,
-// intro offer and entitlements; this page only lays them out. Paid tiers
-// check out through the Worker's /api/pay/checkout with their contract tier
-// id; the free tier has no checkout ("checkout": "disabled") and its action
-// returns to the editor.
 
 const studioFeatures = [
   "Turn your pet photo into true Cloud AI gallery-quality oil, painted, watercolor, ink, and soft-pastel portraits rendered fast without waiting on your device",
@@ -16,88 +10,101 @@ const studioFeatures = [
   "Includes 20 Cloud AI portrait generations per month, 200 local exports per month, 4K PNG up to 3600x4500, up to 10 photos per batch, commercial gift and print license, and 30-day saved portrait gallery",
 ];
 
-const packFeatures: Record<string, string[]> = {
-  "pack-10": [
-    "Honor a beloved pet or make a meaningful gift with true Cloud AI gallery-quality art right away, no monthly subscription needed",
-    "Save crisp print-ready portraits and freely print or sell your finished artwork",
-    "Includes 10 Cloud AI portrait credits that never expire, valid for 4K PNG export up to 3600x4500 and commercial use",
-  ],
-  "pack-25": [
-    "Bring every family pet and heartfelt gift idea to life in true Cloud AI gallery quality whenever you need them",
-    "Keep and print crisp keepsakes for friends, family, or customers without ever losing your unused credits",
-    "Includes 25 Cloud AI portrait credits that never expire, valid for 4K PNG export up to 3600x4500 and commercial use",
-  ],
-  "pack-60": [
-    "Create a whole collection of treasured gallery-quality pet portraits across many pets and gift designs without monthly billing",
-    "Save crisp print-ready artwork with full freedom to print and sell every portrait you create",
-    "Includes 60 Cloud AI portrait credits that never expire, valid for 4K PNG export up to 3600x4500 and commercial use",
+const freeOption: PricingOption = {
+  id: "free",
+  name: "Free",
+  tagline: "Private, on-device editing with no account",
+  generations: "10 local exports / month",
+  price: "$0",
+  rowPrice: "$0",
+  priceSuffix: "",
+  unitPrice: "$0.00 / export",
+  action: "Choose a pet photo",
+  features: [
+    "Full on-device pet portrait editor with no sign-in and no photo upload",
+    "Crop, focus and background controls, plus on-device foreground segmentation with manual fallback",
+    "3 original local styles (Classic Painted, Ink, Soft Pastel), pet name and tasteful frame",
+    "Before and after comparison and 10 watermark-free 2400x2400 or 2400x3000 PNG exports per month for personal use (local effects, not Cloud AI generation)",
   ],
 };
+
+const studioOptions: PricingOption[] = [
+  {
+    id: "studio",
+    name: "Studio monthly",
+    tagline: "Cloud AI portraits with monthly billing",
+    generations: "20 Cloud AI generations / month",
+    price: "$2",
+    rowPrice: "$2 first month, then $6.99 / month",
+    regularPrice: "$6.99",
+    priceSuffix: " / month",
+    unitPrice: "$0.10 first month; then $0.35 / generation",
+    terms: "$2 intro for new customers; then $6.99 monthly",
+    action: "Get Studio",
+    features: studioFeatures,
+  },
+  {
+    id: "studio-annual",
+    name: "Studio annual",
+    tagline: "Cloud AI portraits with annual billing",
+    generations: "20 Cloud AI generations / month",
+    price: "$69",
+    rowPrice: "$69 / year",
+    priceSuffix: " / year",
+    unitPrice: "$0.29 / generation",
+    terms: "Everything in Studio, billed once a year — two months free",
+    action: "Get Studio yearly",
+    features: studioFeatures,
+  },
+];
+
+const packOptions: PricingOption[] = [
+  {
+    id: "pack-10",
+    name: "10 Cloud AI Credits",
+    tagline: "A one-time pack for a portrait or gift",
+    generations: "10 Cloud AI generations",
+    price: "$6.49",
+    rowPrice: "$6.49 one-time",
+    priceSuffix: " one-time",
+    unitPrice: "$0.65 / generation",
+    action: "Buy 10 credits",
+    features: ["Honor a beloved pet or make a meaningful gift with true Cloud AI gallery-quality art right away, no monthly subscription needed"],
+  },
+  {
+    id: "pack-25",
+    name: "25 Cloud AI Credits",
+    tagline: "A one-time pack for several pets and gifts",
+    generations: "25 Cloud AI generations",
+    price: "$14.99",
+    rowPrice: "$14.99 one-time",
+    priceSuffix: " one-time",
+    unitPrice: "$0.60 / generation",
+    action: "Buy 25 credits",
+    features: ["Bring every family pet and heartfelt gift idea to life in true Cloud AI gallery quality whenever you need them"],
+  },
+  {
+    id: "pack-60",
+    name: "60 Cloud AI Credits",
+    tagline: "The largest one-time pack for a collection",
+    generations: "60 Cloud AI generations",
+    price: "$33.99",
+    rowPrice: "$33.99 one-time",
+    priceSuffix: " one-time",
+    unitPrice: "$0.57 / generation",
+    action: "Buy 60 credits",
+    features: ["Create a whole collection of treasured gallery-quality pet portraits across many pets and gift designs without monthly billing"],
+  },
+];
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main-content">
-        {/* The plans section's title is this page's single h1 (Section renders
-            its title at level 2 by default). */}
         <Section id="plans" title={content.h1 || "Pricing"} lead={content.heroText} level={1}>
-          {/* Funnel marks: paywall_shown for the plans grid (moment/position
-              so no paid offer is unlabelled); each paid card's own CTA carries
-              its tier id via CheckoutLink. */}
           <div data-shipsite-paywall="" data-shipsite-moment="plans" data-shipsite-offer="plans-grid">
-          <Plans periods={{ month: "Monthly", year: "Yearly" }} defaultPeriod="month">
-            <PlanCard
-              name="Free"
-              price="$0"
-              features={[
-                "Full on-device pet portrait editor with no sign-in and no photo upload",
-                "Crop, focus and background controls, plus on-device foreground segmentation with manual fallback",
-                "3 original local styles (Classic Painted, Ink, Soft Pastel), pet name and tasteful frame",
-                "Before and after comparison and 10 watermark-free 2400x2400 or 2400x3000 PNG exports per month for personal use (local effects, not Cloud AI generation)",
-              ]}
-              action={<a href="/#editor">Start free</a>}
-            />
-            <PlanCard
-              name="Studio"
-              price={<><span>$2</span> <s>$6.99</s></>}
-              period="/ month"
-              terms="then $6.99/mo"
-              features={studioFeatures}
-              action={<CheckoutLink plan="studio">Get Studio</CheckoutLink>}
-              featured
-              billing="month"
-            />
-            <PlanCard
-              name="Studio"
-              price="$69"
-              period="/ year"
-              terms="Everything in Studio, billed once a year — two months free"
-              action={<CheckoutLink plan="studio-annual">Get Studio yearly</CheckoutLink>}
-              billing="year"
-            />
-            <PlanCard
-              name="10 Cloud AI Credits"
-              price="$6.49"
-              period="one-time"
-              features={packFeatures["pack-10"]}
-              action={<CheckoutLink plan="pack-10">Buy 10 credits</CheckoutLink>}
-            />
-            <PlanCard
-              name="25 Cloud AI Credits"
-              price="$14.99"
-              period="one-time"
-              features={packFeatures["pack-25"]}
-              action={<CheckoutLink plan="pack-25">Buy 25 credits</CheckoutLink>}
-            />
-            <PlanCard
-              name="60 Cloud AI Credits"
-              price="$33.99"
-              period="one-time"
-              features={packFeatures["pack-60"]}
-              action={<CheckoutLink plan="pack-60">Buy 60 credits</CheckoutLink>}
-            />
-          </Plans>
+            <PricingPlanColumns free={freeOption} studio={studioOptions} packs={packOptions} />
           </div>
         </Section>
         <Section id="billing-help" title="Managing your plan" level={2}>
@@ -106,9 +113,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <a href="/#plan-value">reproduce the worked example</a> on the home page — load the dog sample, choose Classic painted, and export at 2400 × 2400 px — and compare the exported PNG with your original before paying.
           </p>
           <p>
-            {inline(
-              "Signed in? Manage or cancel your subscription any time from the Billing link in the header, or at /api/pay/portal. Credit packs never expire, and unused credits stay on your account."
-            )}
+            {inline("Signed in? Manage or cancel your subscription any time from the Billing link in the header, or at /api/pay/portal. Credit packs never expire, and unused credits stay on your account.")}
           </p>
           <BillingFaq />
         </Section>

@@ -643,3 +643,20 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
   .pet-header-inner .pet-brand { flex: 1 0 calc(100% - 158px); }
   .pet-header-inner .pet-menu { margin-left: 0; }
 }
+
+/* Selectable pricing sizes keep each plan's choice and single action together. */
+.plan-options { min-width: 0; margin: 0; padding: 0; border: 0; }
+.plan-options legend { margin-bottom: 8px; color: var(--ink-2); font-size: 0.85rem; font-weight: 600; }
+.plan-option-list { display: grid; gap: 8px; }
+.plan-option { position: relative; display: block; cursor: pointer; }
+.plan-option-input { position: absolute; inset: 10px auto auto 12px; width: 16px; height: 16px; margin: 0; accent-color: var(--brand); }
+.plan-option-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; align-items: center; min-height: 62px; padding: 10px 12px 10px 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.plan-option[data-selected="true"] .plan-option-copy { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.plan-option:focus-within .plan-option-copy { outline: 2px solid var(--brand); outline-offset: 2px; }
+.plan-option-generations { font-size: 0.9rem; font-weight: 600; }
+.plan-option-price { grid-row: span 2; text-align: right; white-space: nowrap; }
+.plan-option-unit { color: var(--ink-2); font-size: 0.78rem; }
+@media (max-width: 420px) {
+  .plan-option-copy { grid-template-columns: minmax(0, 1fr); }
+  .plan-option-price { grid-row: auto; text-align: left; white-space: normal; }
+}

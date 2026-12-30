@@ -48,13 +48,13 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 price="$0"
                 terms="No account, nothing uploaded"
                 features={["Full on-device editor", "Local watermark-free PNG export", "Try the built-in dog sample"]}
-                action={<a href="#editor">Start free</a>}
+                action={<a href="#editor">Choose a pet photo</a>}
               />
               <PlanCard
                 name="Studio"
                 price="$2"
                 period="first month, then $6.99/mo or $69/yr"
-                terms="$2 for your first month for new customers"
+                terms="Intro price for new customers"
                 features={["20 Cloud AI portrait generations per month", "200 local exports per month", "4K PNG up to 3600 × 4500", "Commercial gift and print license"]}
                 featured
                 billing="month"
@@ -63,8 +63,8 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               <PlanCard
                 name="Credit packs"
                 price="$6.49"
-                period="10 credits · packs of 25 and 60 also available"
-                terms="$6.49 / $14.99 / $33.99, one-time"
+                period="10 credits · one-time"
+                terms="25 credits $14.99 · 60 credits $33.99"
                 features={["Cloud AI portraits, no subscription", "Print or sell your finished artwork", "Credits do not expire monthly"]}
                 action={<CheckoutLink plan="pack-10">Buy 10 credits</CheckoutLink>}
               />
