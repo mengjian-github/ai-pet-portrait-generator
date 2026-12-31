@@ -63,7 +63,7 @@ const packOptions: PricingOption[] = [
     id: "pack-10",
     name: "10 Cloud AI Credits",
     tagline: "A one-time pack for a portrait or gift",
-    generations: "10 Cloud AI generations",
+    generations: "10 Cloud AI Credits",
     price: "$6.49",
     rowPrice: "$6.49 one-time",
     priceSuffix: " one-time",
@@ -75,7 +75,7 @@ const packOptions: PricingOption[] = [
     id: "pack-25",
     name: "25 Cloud AI Credits",
     tagline: "A one-time pack for several pets and gifts",
-    generations: "25 Cloud AI generations",
+    generations: "25 Cloud AI Credits",
     price: "$14.99",
     rowPrice: "$14.99 one-time",
     priceSuffix: " one-time",
@@ -87,7 +87,7 @@ const packOptions: PricingOption[] = [
     id: "pack-60",
     name: "60 Cloud AI Credits",
     tagline: "The largest one-time pack for a collection",
-    generations: "60 Cloud AI generations",
+    generations: "60 Cloud AI Credits",
     price: "$33.99",
     rowPrice: "$33.99 one-time",
     priceSuffix: " one-time",
@@ -113,7 +113,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <a href="/#plan-value">reproduce the worked example</a> on the home page — load the dog sample, choose Classic painted, and export at 2400 × 2400 px — and compare the exported PNG with your original before paying.
           </p>
           <p>
-            {inline("Signed in? Manage or cancel your subscription any time from the Billing link in the header, or at /api/pay/portal. Credit packs never expire, and unused credits stay on your account.")}
+            {inline("Buying takes three steps: press a plan's button above, sign in with Google if you are not signed in yet (a paid plan is tied to your account), and pay on Stripe's checkout page; the plan or credits are added to your account once Stripe confirms the payment. Credit packs never expire, and unused credits stay on your account.")}
           </p>
           <BillingFaq />
         </Section>
