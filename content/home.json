@@ -2,7 +2,7 @@
   "title": "AI Pet Portrait Generator — Free Dog & Cat Portraits",
   "description": "Turn a dog or cat photo into a printable portrait in your browser. Free, no sign-up, no uploads. Painted, ink and soft pastel styles.",
   "h1": "AI Pet Portrait Generator",
-  "heroText": "AI Pet Portrait Generator turns one dog or cat photo into a portrait for a gift or a keepsake. It’s free, with no sign-up. Editing and export happen in your browser without sending the photo anywhere. See [Photo Privacy](/privacy/) for what happens when you leave the editor. Got a dog? [Try the dog sample](/#sample) and see the painted style on it right away.",
+  "heroText": "AI Pet Portrait Generator turns one dog or cat photo into a portrait for a gift or a keepsake. It’s free, with no sign-up. Editing and export happen in your browser without sending the photo anywhere. See [Photo Privacy](/privacy/) for what happens when you leave the editor. To try the dog photo, go to the [sample button](/#sample) and choose Try a sample.",
   "ctas": [
     {
       "label": "Choose a photo",
@@ -28,6 +28,18 @@
         {
           "title": "Leave room around the ears",
           "body": "Start with the tips of both ears and the whole chin in view. Extra space makes it easier to switch from a square picture to a taller print without clipping a whisker."
+        },
+        {
+          "title": "Choose between two similar shots",
+          "body": "If you have a burst of photos, open the first and last ones side by side on your phone. Look for the instant just before your dog reached for the treat. You may see the same alert expression in both, but in one the nose is closer to the camera and hides the mouth. Start with the other frame in the AI pet portrait generator. A little empty space above the head is easy to crop away. A smile hidden by a nose is much harder to recover."
+        },
+        {
+          "title": "Make a dark coat stand out",
+          "body": "A black cat on a charcoal blanket can look like a single shape in a small print. Try laying a pale towel across the back of the chair and photographing the cat in the same spot. Stand beside a window so the light catches one side of the face. Look at the outline of the far ear against the towel. If you can tell where it ends without brightening the screen, you have a clear edge for the portrait."
+        },
+        {
+          "title": "Work with an older photo",
+          "body": "An old print may be the only picture you have. Lay it on a flat surface near a window, switch off the flash and hold your phone parallel to the print. If a bright patch crosses the eyes, move the print a little farther from the window. Crop out the table and the paper border before opening the photo in the AI pet portrait generator. Keep the original scan as well. A small crease on the paper can look like a new whisker in Ink."
         }
       ]
     },
@@ -98,6 +110,10 @@
         {
           "title": "Place the name",
           "body": "Type a short name in Pet name or leave it blank. Try Classic frame and check the space below the chin. If the lettering covers a favorite detail on the collar, shift the crop or leave the name off."
+        },
+        {
+          "title": "Test the frame at a smaller size",
+          "body": "Hold the preview at arm’s length and cover the lower edge with your thumb. If the chin or the name disappears, a mat could hide it too. Leave a little more space below the jaw, then look again at the top edge. A spaniel and a German shepherd usually need different amounts of space above their eyes. For two dogs in matching frames, try to line up their eyes across the pair of prints even if one portrait shows more chest."
         }
       ]
     },
@@ -113,6 +129,14 @@
         {
           "title": "Follow the fur markings",
           "body": "Trace the edge of a white bib where it meets a dark chest. If the edge looks too soft, check the brush selection before changing the style. A smaller brush helps around tufts of fur."
+        },
+        {
+          "title": "Keep a familiar asymmetry",
+          "body": "Imagine a terrier with a pale eyebrow on the left and a small notch in the right ear. Those two marks can be enough to recognize her across the room. When you compare finishes in the AI pet portrait generator, cover the collar with your hand. Can you still pick out both marks? If Ink makes the notch look like a dark stripe, check the same ear in Classic painted before changing the crop. That way you can tell which change helped."
+        },
+        {
+          "title": "Check a busy background",
+          "body": "A thin chair leg behind a whisker can look like part of the face once the lines are darkened. Trace the line back to its starting point in the photo. If it continues above the ear, check that area in Refine edges. If the line actually crosses the muzzle, choose a different shot. The local styles in the AI pet portrait generator work from the details in your picture, including a lead, a hand or a toy in front of the face."
         }
       ]
     },
@@ -128,13 +152,21 @@
         {
           "title": "4:5: 2400 × 3000 pixels",
           "body": "This fits an 8 × 10 inch portrait at 300 pixels per inch. If you see a small-crop warning, reduce Zoom or start with a larger photo. A larger export can’t recover missing fur detail."
+        },
+        {
+          "title": "Fit a 5 × 7 inch opening",
+          "body": "A 4:5 portrait scaled to seven inches tall is 5.6 inches wide. A centered five-inch opening will hide about three tenths of an inch on each side. Cut a five-by-seven window in scrap paper and place it over a test print. If it clips a whisker on one side, shift the print behind the paper first. If both sides feel cramped, open More options in the AI pet portrait generator. Lower Zoom toward 100%. Already at 100%? Choose a wider photo or print the whole portrait a little smaller with a border."
+        },
+        {
+          "title": "Read the name on paper",
+          "body": "Print a small strip containing the name and a patch of the darkest fur on the paper you plan to use. A thin letter can disappear into a dark coat, especially on textured stock. Look at the strip under the light near the intended frame. If the name is difficult to read, compare a version with the name left blank. For a gift, you can write the name and date on the back of the print instead."
         }
       ]
     },
     {
       "id": "dog-coat-match",
       "title": "Match the finish to your dog's coat",
-      "body": "Match the finish to your dog's coat. A short, smooth coat reads best in Classic painted, where brush strokes follow the fur direction. Ink suits a brindle or spotted coat because it turns markings into bold strokes. Soft pastel fluffs out a curly or wiry coat for a gentler, keepsake look. Then try the same dog photo in each finish before you settle on one."
+      "body": "Match the finish to your dog's coat. For a short, smooth coat, try Classic painted and check whether the change in colour between cheek and muzzle is still clear. Ink suits a brindle or spotted coat because it turns markings into bold strokes. Soft pastel fluffs out a curly or wiry coat for a gentler, keepsake look. Then try the same dog photo in each finish before you settle on one."
     },
     {
       "id": "dog-gift-memorial",

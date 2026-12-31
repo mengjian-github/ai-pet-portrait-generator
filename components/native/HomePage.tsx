@@ -42,7 +42,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         </HeroTool>
 
         <div className="pet-home-content ss-lines">
-          <Section id="plan-value" title="Plans at a glance" lead={inline("The editor above is free and anonymous, with watermark-free local exports. Paid plans only add Cloud AI rendering and larger print sizes — judge them on a result you made yourself first.")}>
+          <Section id="plan-value" title="Plans at a glance" lead={inline("Use the local editor without an account. The free plan includes 10 watermark-free PNG exports per month for personal use. See Pricing for commercial use, export limits and Cloud AI options.")}>
             <DelayedPaywall moment="plan-value" offer="home-plans">
             <Plans>
               <PlanCard

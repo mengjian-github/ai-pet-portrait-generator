@@ -42,7 +42,7 @@
       "copyContractRef": "copy:fd9bd7af5e9cd4130e1c1b93314eb2b4e1e36b2fc539e406823ac297a62ecb94",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -188,7 +188,7 @@
       "description": "How to judge a pet portrait before and after: crop your dog or cat photo, compare painted, ink and soft pastel styles, then export a watermark-free PNG.",
       "index": true,
       "navLabel": "Before & after",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-31",
       "canonical": "/before-and-after/"
     },
     {

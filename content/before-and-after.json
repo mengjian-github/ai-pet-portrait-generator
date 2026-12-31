@@ -2,7 +2,7 @@
   "title": "Pet Portrait Before and After: From Photo to Painting",
   "description": "How to judge a pet portrait before and after: crop your dog or cat photo, compare painted, ink and soft pastel styles, then export a watermark-free PNG.",
   "h1": "Pet portrait before and after: from photo to painted portrait",
-  "heroText": "A portrait is only good if it still looks like your pet. This guide shows the same photo beside its finished portrait, walks through crop, style, edges, name and frame, and ends with a checklist you can run on your own before-and-after pair. Everything happens in your browser — the tool is free, needs no sign-up, and your photo never leaves your device.",
+  "heroText": "A portrait is only good if it still looks like your pet. Open [One photo, three finishes](/#styles-and-edits) on the home page to see the original dog photo and the three styles. To work with that photo yourself, choose Try a sample in the editor. Use this guide to check the crop, markings and print details. Everything happens in your browser — the tool is free, needs no sign-up, and your photo never leaves your device.",
   "ctas": [
     {
       "label": "Make your before-and-after",
@@ -14,26 +14,26 @@
     {
       "id": "what-a-good-portrait-keeps",
       "title": "What a good portrait keeps",
-      "body": "The test of a pet portrait is simple: put the original photo and the finished portrait side by side, at the same crop, and ask what survived. Three things must survive. First, the face shape — the length of the muzzle, the width of the skull, the set of the ears. Second, the fur markings — the blaze down the nose, the mask around the eyes, the white socks. Third, the eye colour — a golden-eyed cat should still have golden eyes, a blue-eyed dog still blue.\n\nIf any of those three has drifted, the portrait has become a painting of a different animal. That is why this editor works from your original photo rather than inventing a new image: the before is the after's source, not its inspiration. When you compare, always compare at the same crop — a zoomed-in portrait against a zoomed-out photo will look different for reasons that have nothing to do with quality.",
+      "body": "To compare a pet portrait before and after editing, match the size of the face in both images. Look for three things. First, the face shape — the length of the muzzle, the width of the skull, the set of the ears. Second, the fur markings — the blaze down the nose, the mask around the eyes, the white socks. Third, the eye colour — a golden-eyed cat should still have golden eyes, a blue-eyed dog still blue.\n\nIf any of those three has drifted, the portrait has become a painting of a different animal. That is why this editor works from your original photo rather than inventing a new image: the before is the after's source, not its inspiration. When you compare, always compare at the same crop — a zoomed-in portrait against a zoomed-out photo will look different for reasons that have nothing to do with quality.",
       "items": [
         {
           "title": "Before: the original photo",
-          "body": "A sharp, well-lit photo of a dog's face, both ears in frame, taken at the dog's eye level. This is the input — the source of truth every judgement below is made against."
+          "body": "In the home page gallery, start with the original dog photo. Pick one detail you know you could find again, such as the point where the white stripe narrows between the eyes. Use that point to line up the two views."
         },
         {
           "title": "After: the finished portrait",
-          "body": "The same face, same crop, rendered in the Classic painted style. Face shape, the dark eye patches and the warm eye colour are unchanged; the rendering is smoother and the background is softened into the frame."
+          "body": "Now find the same point in Classic painted. Compare the width of the stripe and the shape of the dark patches on each side. If you try this with your own photo, use Compare original to switch views without changing the crop."
         }
       ]
     },
     {
       "id": "detail-zooms",
       "title": "Zoom in: what each style keeps and softens",
-      "body": "Style is where before-and-after pairs earn their keep. The same photo rendered three ways keeps different details, so compare each style against the original at a zoom before you commit. Below, the same cat photo is paired with each of the three styles.",
+      "body": "When you zoom in on a pet portrait before and after applying Ink, follow a single whisker from root to tip. In the editor, switch between the three styles without moving the crop. Compare original lets you check the source photo at the same scale. If you are working with a cat, look closely at the eyes, nose stripe and whisker tufts.",
       "items": [
         {
           "title": "Classic painted — keeps the eye patches, softens single stray hairs",
-          "body": "Alt text: Before-and-after close-up of a cat's eyes; the original shows dark eye patches and a few stray hairs, the Classic painted version keeps the patch shapes and eye colour while smoothing individual hairs into the coat. The bold patch shapes around the eyes are preserved as shapes, which is what makes the portrait recognisable. What softens is the noise: single flyaway hairs and uneven lighting merge into the coat. If your pet's identity lives in bold markings, Classic keeps them."
+          "body": "On a cat with dark patches around the eyes, check where the darker fur meets the pale bridge of the nose. A few stray hairs can blend into the coat without changing the expression. A shadow that joins two separate patches is harder to overlook. Switch back to the original to see whether the shadow was there in the first place."
         },
         {
           "title": "Ink — keeps the white nose stripe as a hard edge",
@@ -48,7 +48,7 @@
     {
       "id": "photo-choice-and-crop",
       "title": "Choose and crop the photo",
-      "body": "The before half of your before-and-after is decided before any style is applied. Pick a photo where the face is big, sharp and evenly lit, then crop it in the editor so the portrait reads as a portrait, not a snapshot.\n\nUse the editor's own controls: keep both ear tips and the whole chin in view before anything else. Choose your aspect ratio first — Square or 4:5 — because the crop behaves differently in each. Then open More options and adjust Zoom, and nudge the framing with Left / right and Up / down rather than re-uploading. One habit worth learning: leave more space in the direction of a turned head, so the nose points into the frame instead of into the crop line. If the ear tips or chin are clipped at the edge, the finished portrait will look cropped, not composed.\n\nMost of these problems are decided before the editor ever opens. [How to take a pet photo that turns into a good painted portrait](/pet-photo-tips-for-portraits/) walks through the light, the eye-level angle and the framing that keep the ears complete in the first place.",
+      "body": "To judge a pet portrait before and after a style change, keep the crop fixed. Pick a photo where the face is big, sharp and evenly lit, then crop it in the editor so the portrait reads as a portrait, not a snapshot.\n\nUse the editor's own controls: keep both ear tips and the whole chin in view before anything else. Choose your aspect ratio first — Square or 4:5 — because the crop behaves differently in each. Open More options. If you have already zoomed in, reduce Zoom toward its minimum of 100% to recover more of the image. Left / right and Up / down move the crop where the photo extends beyond the frame. One habit worth learning: leave more space in the direction of a turned head, so the nose points into the frame instead of into the crop line. If the ear tips or chin are clipped at the edge, the finished portrait will look cropped, not composed.\n\nMost of these problems are decided before the editor ever opens. [How to take a pet photo that turns into a good painted portrait](/pet-photo-tips-for-portraits/) walks through the light, the eye-level angle and the framing that keep the ears complete in the first place.",
       "items": [
         {
           "title": "Ear-tip rule",
@@ -67,7 +67,7 @@
     {
       "id": "how-the-portrait-is-made",
       "title": "What the AI does — and what it doesn't",
-      "body": "Only one step here uses AI: the automatic pet outline, which finds where your pet ends and the background begins. Everything after that — Classic painted, Ink and Soft pastel — is an on-device effect applied to your original photo. Your portrait is never a repaint and never a generated new image; the face you see in the after is your photo, styled. That is why the before-and-after comparison is meaningful at all: nothing was invented between the two.\n\nThe outline is automatic, not infallible, which is why the editor shows a Refine edges check. Use Add to pet to pull a missed ear back into the selection — the classic failure is one ear left out with the background. Use Erase over a patch of carpet that was wrongly included. Fix the outline once and all three styles inherit the correction, because every style draws from the same original photo and the same selection.",
+      "body": "Only one step here uses AI: the automatic pet outline, which finds where your pet ends and the background begins. Everything after that — Classic painted, Ink and Soft pastel — is an on-device effect applied to your original photo. Your portrait is never a repaint and never a generated new image; the face you see in the after is your photo, styled. That is why the before-and-after comparison is meaningful at all: nothing was invented between the two.\n\nIf the automatic outline misses part of the pet or the editor falls back to soft focus, open More options and check Refine edges. Use Add to pet to pull a missed ear back into the selection — the classic failure is one ear left out with the background. Use Erase over a patch of carpet that was wrongly included. Fix the outline once and all three styles inherit the correction, because every style draws from the same original photo and the same selection.",
       "items": [
         {
           "title": "Add to pet: a missed ear",
@@ -75,7 +75,7 @@
         },
         {
           "title": "Erase: a patch of carpet",
-          "body": "Brush Erase over background that got included — a rug corner, a sofa arm — so the portrait keeps the pet, not the furniture."
+          "body": "Use Erase on the part of a rug or sofa that the selection picked up. Choose Finish brushing to hide the green overlay. The rug stays in the picture. Check Background softness if its texture still competes with the face."
         }
       ]
     },
@@ -101,11 +101,11 @@
     {
       "id": "name-frame-export",
       "title": "Name, frame, and export",
-      "body": "Add your pet's name and choose a frame option last, once the crop and style are settled — both changes are cheap to redo before they're placed, annoying after. The rule for placement: nothing covers the eyes or the muzzle. Those are the two features your before-and-after is judged on, so the name belongs along an edge or below the face, and the frame should thicken toward the border, not intrude inward.\n\nThen export. You get a watermark-free PNG in your chosen aspect ratio, square or 4:5. Run the reproducible check before you consider it done: reopen the exported file on your device and confirm the crop, the edges, the colour, the name and the frame all match the preview you approved. If the reopened file looks like the preview, what you print or frame will too. Judge the reopened file the same way you judged the portrait itself — beside the original photo.",
+      "body": "After you settle on a crop and style, type a short name in Pet name. The lettering sits near the bottom of the portrait. Check the space under the chin with and without Classic frame. A collar tag that is easy to see in the square preview can land behind the name in a tighter crop.\n\nChoose Export PNG and reopen the saved file on your device. Check the crop, edges, colour, name and frame against the preview. For a gift, print a small proof on the paper you intend to use. Compare the darkest patch of fur with the screen and check that you can still read the name at the intended size.",
       "items": [
         {
           "title": "Placement rule",
-          "body": "Name and frame may touch the border, never the eyes or the muzzle. If either is covered, move the name or switch frame before exporting."
+          "body": "If the lettering covers the muzzle or collar, adjust the crop or clear Pet name. Switch to No frame to see how much room the border takes up."
         },
         {
           "title": "The reopen check",
@@ -116,7 +116,7 @@
     {
       "id": "worked-example",
       "title": "A worked example, end to end",
-      "body": "Here is the whole path on one photo, with the real differences at each step. Input: a photo of a brown-and-white spaniel, taken slightly above eye level, one ear tip grazing the frame edge, a strip of carpet visible behind the head.\n\nSteps taken, in order: aspect ratio set to 4:5; Zoom raised until the face filled most of the frame, nudged with Up / down so both ear tips cleared the edge; the automatic pet outline included a patch of carpet, fixed with Erase in Refine edges; style set to Classic painted because the coat is multicolored; name added below the muzzle with a simple frame. Output: the exported 4:5 PNG.\n\nVerification — and the honest differences worth knowing: the reopened file matched the preview on all five checks. Against the original, the spaniel's white chest blaze and warm brown patches survived unchanged, and the eye colour held. What genuinely differs: individual flyaway hairs along the ear edges smoothed into the coat, and the carpet, correctly erased, is replaced by the style's softened background. Troubleshooting on the first attempt failed the ear-tip rule — the left ear tip was clipped — and was fixed by lowering Zoom one step and re-nudging the crop. You can reproduce this whole sequence on your own photo in the editor."
+      "body": "Imagine comparing a pet portrait before and after cropping a photo of a brown-and-white spaniel taken from just above eye level. One ear tip grazes the edge of the photo. A strip of carpet shows behind the head.\n\nChoose 4:5 and start at 100% Zoom. Check the ear nearest the edge before enlarging the face. When the image extends above and below the crop, use Up / down to leave a little room above the ear. If moving the picture reveals the ear but cuts off the chin, switch to Square and check both edges again.\n\nSuppose a patch of carpet appears green along with the ear while you are brushing. Use Erase on the carpet, then Finish brushing. The carpet remains visible, but you can soften it without softening the ear. Choose Classic painted and compare the white chest blaze against the original. Check where the white fur meets brown at the throat. Is the edge still distinct at the size of a small print?\n\nTry a name and Classic frame. If the border covers the ear tip, choose No frame and check again. Save the PNG and open it beside the source photo. A missing tip in both files calls for another photo. A tip missing only in the export calls for a closer look at the crop and border."
     },
     {
       "id": "privacy-and-price",
@@ -126,11 +126,11 @@
     {
       "id": "judge-it-yourself",
       "title": "Judge it yourself: the final checklist",
-      "body": "Run this on your own before-and-after pair, original beside finished portrait at the same crop. Each failure has a fix inside the editor.",
+      "body": "View your pet portrait before and after the final crop at the size you intend to print. If something looks different, use these checks to decide which control to adjust.",
       "items": [
         {
           "title": "Eyes — right colour, right shape",
-          "body": "Fail: eye colour shifted or the eyes look repainted. Fix: nothing needs fixing, because the styles are effects on your original photo — if the eyes look wrong, the source photo's eyes are unclear. Reshoot in even light and start again."
+          "body": "If the eyes look dull, use Compare original. When the colour is clear in the photo, try another finish before reshooting. If both views show glare across the pupils, choose a photo taken in even light."
         },
         {
           "title": "Markings — patches and stripes survived",
@@ -138,11 +138,11 @@
         },
         {
           "title": "Ear crop — both tips in frame",
-          "body": "Fail: an ear tip is clipped or missing. Fix: lower Zoom in More options and re-nudge with Left / right and Up / down, or brush Add to pet in Refine edges if the outline cut it."
+          "body": "If the frame clips the ear, reduce Zoom if it is above 100% or try the other aspect ratio. If the whole ear is visible but blurred, use Add to pet in Refine edges. An ear outside the original photo needs another shot."
         },
         {
-          "title": "Edges — pet only, background gone",
-          "body": "Fail: fur edges ragged or a patch of carpet inside the portrait. Fix: return to Refine edges and brush Add to pet over lost fur, Erase over included background."
+          "title": "Edges — sharp fur, softer background",
+          "body": "If a strip of carpet is as sharp as the fur, check the selection in Refine edges. Use Add to pet over missed fur and Erase over the carpet. Finish brushing and check the boundary again."
         }
       ]
     },
