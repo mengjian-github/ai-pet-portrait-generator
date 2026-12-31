@@ -6,6 +6,8 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import CheckoutLink from "./PricingCheckoutLink";
+import DelayedPaywall from "./DelayedPaywall";
+import LikenessExample from "./LikenessExample";
 
 type HomeSection = {
   id: string;
@@ -41,7 +43,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
 
         <div className="pet-home-content ss-lines">
           <Section id="plan-value" title="Plans at a glance" lead={inline("The editor above is free and anonymous, with watermark-free local exports. Paid plans only add Cloud AI rendering and larger print sizes — judge them on a result you made yourself first.")}>
-            <div data-shipsite-paywall="" data-shipsite-moment="plan-value" data-shipsite-offer="home-plans">
+            <DelayedPaywall moment="plan-value" offer="home-plans">
             <Plans>
               <PlanCard
                 name="Free"
@@ -69,7 +71,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 action={<CheckoutLink plan="pack-10">Buy 10 credits</CheckoutLink>}
               />
             </Plans>
-            </div>
+            </DelayedPaywall>
             <p>
               Reproduce it yourself: load the dog sample in the editor above, choose Classic painted, and export at 2400 × 2400 px — compare the exported PNG with your original before considering a paid plan. Full plan details are on <a href="/pricing/">Pricing</a>.
             </p>
@@ -80,7 +82,15 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               aside={section.id === "sample-and-photo-choice" ? (
                 <img loading="lazy" src="/images/sample-dog.jpg" width="200" height="300" alt="A dog looking toward the camera with both eyes clearly visible" />
               ) : section.id === "likeness" ? (
-                <img loading="lazy" src="/images/likeness.webp" width="302" height="300" alt="Same dog and crop: original photo on the left, painted portrait on the right" />
+                <LikenessExample
+                  src="/images/likeness.webp"
+                  alt="Same dog and crop: original photo on the left, painted portrait on the right"
+                  width={302}
+                  height={300}
+                  enlargeLabel={strings.enlargeExample}
+                  closeLabel={strings.closeExample}
+                  sampleLabel={strings.useSample}
+                />
               ) : section.id === "print-and-export" ? (
                 <img loading="lazy" src="/images/frame-study.png" width="312" height="184" alt="Square and 4:5 portrait openings in matching frames" />
               ) : undefined}>

@@ -281,7 +281,7 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
 }
 .pet-primary:hover { background: var(--pet-green-raised); border-color: var(--pet-green-raised); }
 .pet-primary:active { background: var(--pet-green-deep); border-color: var(--pet-green-deep); transform: translateY(2px); }
-.pet-primary:focus-visible, .pet-secondary:focus-visible, .pet-text-button:focus-visible, .pet-compare:focus-visible {
+.pet-primary:focus-visible, .pet-secondary:focus-visible, .pet-text-button:focus-visible, .pet-compare:focus-visible, .pet-likeness-trigger:focus-visible, .pet-lightbox-close:focus-visible {
   outline: 3px solid var(--pet-brass);
   outline-offset: 3px;
 }
@@ -659,4 +659,65 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
 @media (max-width: 420px) {
   .plan-option-copy { grid-template-columns: minmax(0, 1fr); }
   .plan-option-price { grid-row: auto; text-align: left; white-space: normal; }
+}
+
+/* Before-and-after example: the picture is a control that opens it larger. */
+.pet-likeness {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pet-likeness-trigger {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+.pet-likeness-trigger img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.pet-likeness-trigger:hover img { opacity: 0.92; }
+.pet-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(18, 26, 22, 0.78);
+}
+.pet-lightbox-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: min(92vw, 900px);
+  max-height: 92vh;
+}
+.pet-lightbox-panel img {
+  display: block;
+  width: min(92vw, 900px);
+  height: auto;
+  max-height: calc(92vh - 68px);
+  object-fit: contain;
+  border-radius: 10px;
+}
+.pet-lightbox-close {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid var(--pet-white, #ffffff);
+  border-radius: 10px;
+  background: var(--pet-white, #ffffff);
+  color: var(--pet-ink, #16211b);
+  font: inherit;
+  font-weight: 680;
+  cursor: pointer;
 }

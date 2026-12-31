@@ -16,6 +16,7 @@ import {detectPet, placement, type Selection, type Stroke} from '@/lib/pet-mask'
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 import { cancelEditorFlash, editorAnchorFor, isEditorHash, revealEditor } from "@/lib/editor-anchor";
+import { LOAD_SAMPLE_EVENT, PHOTO_LOADED_EVENT, dispatchEditorEvent } from "@/lib/editor-events";
 
 type EditorState = "idle" | "working" | "success" | "error";
 
@@ -149,6 +150,8 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       setCompare(false);
       setSettings((current) => ({ ...current, name: current.name }));
       setStatus(strings.loadedStatus);
+      // The visitor has started a portrait; the page may now show the paid offer.
+      dispatchEditorEvent(PHOTO_LOADED_EVENT);
     };
     image.onerror = () => {
       URL.revokeObjectURL(url);
@@ -215,6 +218,17 @@ export default function PortraitEditor({ strings }: { strings: UiStrings }) {
       sampleBusy.current = false;
     }
   };
+
+  // A "Try a sample" button elsewhere on the page asks for the same sample
+  // through a window event; it runs the very same loading path, errors and
+  // status strings as the editor's own button above.
+  const loadSampleRef = useRef(loadSample);
+  loadSampleRef.current = loadSample;
+  useEffect(() => {
+    const onLoadSample = () => { void loadSampleRef.current(); };
+    window.addEventListener(LOAD_SAMPLE_EVENT, onLoadSample);
+    return () => window.removeEventListener(LOAD_SAMPLE_EVENT, onLoadSample);
+  }, []);
 
   const set = <K extends keyof PortraitSettings>(key: K, value: PortraitSettings[K]) =>
     setSettings((current) => ({ ...current, [key]: value }));

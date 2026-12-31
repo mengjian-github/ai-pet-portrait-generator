@@ -11,6 +11,8 @@ export const uiStrings = {
     photoHint: "JPG, PNG or WebP · up to 15 MB",
     dropHint: "or drop it here",
     useSample: "Try a sample",
+    enlargeExample: "Enlarge the before and after example",
+    closeExample: "Close",
     styleLabel: "Portrait style",
     styles: { painted: "Classic painted", ink: "Ink", pastel: "Soft pastel" },
     formatLabel: "Export format",
