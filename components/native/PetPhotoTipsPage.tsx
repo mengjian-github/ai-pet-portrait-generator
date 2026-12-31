@@ -37,6 +37,9 @@ export default function PetPhotoTipsPage({ config, content, route }: NativeRoute
             ) : null}
           </Section>
         ))}
+        <p className="ss-prose">
+          {inline("Using the Soft pastel style? [Soft pastel pet portrait](/new-page/) shows the preset, a reproducible 2400 × 2400 sample and the checks to run before printing.")}
+        </p>
         {finalSection ? (
           <Closing
             id={finalSection.id}

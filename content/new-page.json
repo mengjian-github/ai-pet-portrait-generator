@@ -1,0 +1,219 @@
+{
+  "title": "Soft Pastel Pet Portrait: Printable Dog or Cat Portrait",
+  "description": "Make a printable soft pastel pet portrait from one dog or cat photo in your browser. Reproducible 2400 × 2400 sample, pre-print checks, and which photos suit.",
+  "eyebrow": "Soft pastel style",
+  "h1": "Soft pastel pet portrait from your own photo",
+  "heroText": "Upload one dog or cat photo. Soft pastel is already selected; export a print-ready PNG when the preview looks right.",
+  "ctas": [
+    { "label": "Open the editor with all three styles", "href": "/#editor" }
+  ],
+  "sections": [
+    {
+      "id": "three-steps",
+      "title": "Three steps: choose the photo, confirm the style, export",
+      "body": "The whole job runs in the editor above, on this page. You bring the photo; the style is already set and only needs a check.",
+      "steps": [
+        {
+          "title": "Choose the photo",
+          "body": "Drop a JPG, PNG or WebP of up to 15 MB on the upload area, or press **Try a sample** to load the built-in dog. The editor finds the pet and draws an outline around it. If the outline misses an ear or a tail, switch the outline to manual and paint the missing part in."
+        },
+        {
+          "title": "Confirm the style",
+          "body": "Soft pastel is preselected here. It keeps fewer tone steps than Classic painted and lightens every colour, so the picture reads as chalk on paper rather than as a photograph. Look at the eyes and the fur edge in the preview, and compare with the original whenever you are not sure the likeness is still there."
+        },
+        {
+          "title": "Export",
+          "body": "Choose Square (2400 × 2400) or 4:5 (2400 × 3000), add a frame or the pet's name if you want them, then press **Export PNG**. The file is rendered on your device and saved to your downloads."
+        }
+      ]
+    },
+    {
+      "id": "reproducible-example",
+      "title": "Reproducible example: the dog sample, Soft pastel, 2400 × 2400",
+      "body": "Every figure on this page can be reproduced with the built-in sample, with no photo of your own. Press Try a sample in the editor above, leave Soft pastel and Square as they are, and press Export PNG. The sample is a dog, but nothing in the style is dog-specific: a pastel cat portrait from your own photo is made with the same preset, the same sizes and the same checks.",
+      "intro": "These are the settings behind the result shown below.",
+      "table": {
+        "caption": "Settings for the sample soft pastel dog portrait",
+        "head": ["Setting", "Value"],
+        "rows": [
+          ["Input", "Built-in dog sample, the photo the editor loads"],
+          ["Style", "Soft pastel"],
+          ["Format", "Square"],
+          ["Export size", "2400 × 2400 px PNG"],
+          ["Frame", "None"],
+          ["Pet name", "Empty"],
+          ["Outline", "Automatic, no manual brush"]
+        ]
+      },
+      "figure": {
+        "original": "/images/dog-original.webp",
+        "result": "/images/dog-pastel.webp",
+        "originalAlt": "The sample dog photo in a square crop, before the Soft pastel style",
+        "resultAlt": "The same square crop rendered in the Soft pastel style",
+        "caption": "The same dog and the same square crop: the photo on the left, the Soft pastel render on the right."
+      },
+      "note": "What the preset does to this photo: it reduces the tone steps and lightens the colours, softens everything outside the outline, and fills the area around the pet with the background tone. The face keeps more of the original detail than the rest of the body. The same dog in the other two styles is shown on [Before & after](/before-and-after/)."
+    },
+    {
+      "id": "finished-check",
+      "title": "Check the finished piece: fur edges, eyes, background tone",
+      "body": "Judge the exported PNG, not the preview. Three things decide whether a pastel portrait holds up on paper, and each one has a control that fixes it.",
+      "items": [
+        {
+          "title": "Fur edges",
+          "body": "The outline should follow the outside of the fur. A good edge leaves a thin, even band of background tone along the silhouette, with no rim of the old room or garden. A rim means the outline sits inside the fur: paint it outward with the manual brush."
+        },
+        {
+          "title": "Eyes",
+          "body": "Both eyes need a clear highlight. Soft pastel lowers contrast, so eyes that were small or in shadow in the photo turn into flat dark dots. Click an eye in the preview to move the focus there, then raise Face detail until the highlight is back. If it does not come back, the photo is the limit."
+        },
+        {
+          "title": "Background tone",
+          "body": "The background takes the tone you choose, not the colour of the original room. Keep it a step lighter than the pet's fur: a dark dog separates from a pale paper tone, and a white cat still reads against a warm cream."
+        }
+      ]
+    },
+    {
+      "id": "photos-that-dont-suit",
+      "title": "What kinds of photo don't suit the tool",
+      "body": "This editor makes one portrait from one photo of one dog or cat. It is a local render of your own pixels, not a generator: it cannot invent a face the photo does not show, relight a dark room or sharpen a blurred one. These inputs will disappoint, so change the photo before you spend time on the settings.",
+      "items": [
+        {
+          "title": "More than one animal",
+          "body": "The outline follows a single pet. A second dog or cat, or a person holding the pet, is treated as background: it is softened and tinted, not removed."
+        },
+        {
+          "title": "A face turned away, or eyes hidden",
+          "body": "The eyes carry the likeness in a pastel portrait. A profile, a sleeping pet or a face behind a toy gives the render nothing to keep sharp."
+        },
+        {
+          "title": "Black fur against a dark background",
+          "body": "Lightening a dark photo lifts the fur and the background together, so the silhouette disappears. Use a photo with a bright background, or set the lightest background tone."
+        },
+        {
+          "title": "A tiny pet in a wide shot",
+          "body": "The crop has to be at least as large as the export to stay crisp. When the crop is smaller than the PNG, the editor warns that fine detail may look soft in print."
+        },
+        {
+          "title": "Strong colour casts",
+          "body": "Soft pastel keeps the hue of the original pixels. Tungsten light, sunset or a coloured blanket prints as a tint in the fur; correct the white balance on the photo first."
+        },
+        {
+          "title": "Screenshots, memes and text images",
+          "body": "The editor looks for a pet and refuses pictures that do not contain one, so a screenshot of a portrait or an image with a caption is rejected rather than rendered."
+        },
+        {
+          "title": "Watermarks, date stamps and heavy filters",
+          "body": "A watermark, a date stamp or a strong phone filter is part of the picture, so it stays in the portrait. Use the original file from the camera roll."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: grey edges, background colour cast, face too dark",
+      "body": "Each of these is a setting, not a defect of the style. Fix them in this order: outline first, background second, face last.",
+      "table": {
+        "caption": "Common problems with a soft pastel portrait and what to change",
+        "head": ["Symptom", "Why it happens", "What to do"],
+        "rows": [
+          [
+            "A grey or dirty band along the fur",
+            "The outline sits a little inside the fur, so dark fur and bright background are mixed along the edge, and the mix reads as grey.",
+            "Switch the outline to manual and paint outward over the soft fur, then raise Background softness one step."
+          ],
+          [
+            "The background keeps a colour the room had",
+            "Soft pastel keeps the hue of the original pixels; where the outline is too tight, the old colour survives around the pet.",
+            "Widen the outline, then set Background tone to the paper colour you want instead of the colour the photo had."
+          ],
+          [
+            "The face is too dark",
+            "Shadows on the face fall below the tone steps the style keeps, and lightening stops short of black.",
+            "Click the eyes to move the focus onto the face and raise Face detail. If the face stays dark, choose a brighter photo: the editor does not relight an underexposed one."
+          ],
+          [
+            "The eyes are flat dots",
+            "Contrast is reduced everywhere, and most of all outside the focus area.",
+            "Move the focus to the eyes, raise Face detail, and keep the face large in the crop."
+          ],
+          [
+            "The export looks softer than the preview",
+            "The crop is smaller than the export size, so its pixels are enlarged to fill the PNG.",
+            "Use a photo with more pixels on the pet, or print the file at a smaller size."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "print-sizes",
+      "title": "Print sizes and export format",
+      "body": "Every export is a PNG at a resolution that prints cleanly at 300 pixels per inch, the standard for photographic prints. Pick the format by the frame you already own, not by the photo.",
+      "table": {
+        "caption": "Export sizes and the print size each one gives at 300 ppi",
+        "head": ["Format", "Pixels", "Print size at 300 ppi", "Common frame"],
+        "rows": [
+          ["Square", "2400 × 2400", "8 × 8 in (20.3 × 20.3 cm)", "8 × 8 in square frame"],
+          ["4:5", "2400 × 3000", "8 × 10 in (20.3 × 25.4 cm)", "8 × 10 in frame"]
+        ]
+      },
+      "items": [
+        {
+          "title": "One opaque file",
+          "body": "The PNG has no transparent area: the space outside the pet is filled with the background tone, so the file prints as a full rectangle."
+        },
+        {
+          "title": "Print at actual size",
+          "body": "Choose 100% or actual size rather than fit to page when the frame opening matches the format. Borderless lab prints trim the outer edge, so keep a frame or a name a little inside it."
+        },
+        {
+          "title": "Paper",
+          "body": "Soft pastel suits matte or lightly textured paper. On glossy paper the reduced tone steps show as bands in the background."
+        },
+        {
+          "title": "Enough pixels in the crop",
+          "body": "A 2400 px export needs a crop of about 2400 px on its short side to stay sharp. A phone photo is usually large enough for a head-and-shoulders crop; when it is not, the editor warns before you export."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "Short answers about the Soft pastel style, the export and the photos it suits."
+    },
+    {
+      "id": "closing",
+      "title": "Make your own soft pastel portrait",
+      "body": "The editor above is the same one, with the preset loaded. Change the photo, keep the style, check the three points, and export."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my photo leave my device?",
+      "answer": "No. The Soft pastel render runs in your browser: the photo is read on your device and the PNG is written to your downloads. Signing in is optional and is not needed to make or export a portrait here."
+    },
+    {
+      "question": "Is a soft pastel portrait a drawing or a filter?",
+      "answer": "It is a render of your own photo. The editor reduces the tone steps, lightens the colours, softens everything outside the pet outline and fills the background with the tone you choose. It does not generate a new animal, so the likeness is the likeness of your photo."
+    },
+    {
+      "question": "Why is Soft pastel already selected?",
+      "answer": "Because this page is about that one style. The same editor, with Classic painted and Ink outline beside it, is on the [home page](/#editor)."
+    },
+    {
+      "question": "Can I print it larger than 8 × 10 inches?",
+      "answer": "The 2400 × 3000 export gives 8 × 10 in at 300 ppi. At 200 ppi the same file reaches 12 × 15 in, which is acceptable for a soft pastel look on a wall but not for viewing from close up."
+    },
+    {
+      "question": "My dog is black. Will pastel work?",
+      "answer": "Yes, with a bright background in the photo or the lightest background tone. Soft pastel lightens shadows, but it does not separate black fur from a black sofa."
+    },
+    {
+      "question": "How many portraits can I export?",
+      "answer": "The free plan includes 10 watermark-free PNG exports a month for personal use. The allowance of each plan is listed on [Pricing](/pricing/)."
+    },
+    {
+      "question": "What should I photograph if I don't have a suitable photo yet?",
+      "answer": "One pet, face toward the camera, eyes visible, bright even light, a plain background, and the pet filling about half the frame. The full checklist is on [Photo tips for portraits](/pet-photo-tips-for-portraits/)."
+    }
+  ]
+}

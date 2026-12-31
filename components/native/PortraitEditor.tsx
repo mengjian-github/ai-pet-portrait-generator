@@ -22,10 +22,15 @@ type EditorState = "idle" | "working" | "success" | "error";
 
 const PREVIEW_WIDTH = 600;
 
-export default function PortraitEditor({ strings }: { strings: UiStrings }) {
+export default function PortraitEditor({ strings, initialStyle }: { strings: UiStrings; initialStyle?: PortraitStyle }) {
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [fileName, setFileName] = useState("");
-  const [settings, setSettings] = useState<PortraitSettings>({ ...DEFAULT_PORTRAIT_SETTINGS });
+  // A style page preselects its own style; without the prop the editor keeps
+  // the shared default, so the home page and its samples are unchanged.
+  const [settings, setSettings] = useState<PortraitSettings>({
+    ...DEFAULT_PORTRAIT_SETTINGS,
+    ...(initialStyle ? { style: initialStyle } : {}),
+  });
   const [state, setState] = useState<EditorState>("idle");
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState("");

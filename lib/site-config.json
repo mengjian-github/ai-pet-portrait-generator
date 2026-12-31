@@ -201,6 +201,16 @@
       "navLabel": "Photo tips",
       "lastModified": "2026-12-27",
       "canonical": "/pet-photo-tips-for-portraits/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "guide",
+      "title": "Soft Pastel Pet Portrait: Printable Dog or Cat Portrait",
+      "description": "Make a printable soft pastel pet portrait from one dog or cat photo in your browser. Reproducible 2400 × 2400 sample, pre-print checks, and which photos suit.",
+      "index": true,
+      "navLabel": "Soft pastel",
+      "lastModified": "2026-12-31"
     }
   ],
   "nav": [
@@ -981,6 +991,10 @@
         {
           "label": "Before & after",
           "href": "/before-and-after/"
+        },
+        {
+          "label": "Soft pastel portrait",
+          "href": "/new-page/"
         }
       ]
     },

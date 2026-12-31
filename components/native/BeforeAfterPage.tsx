@@ -42,7 +42,7 @@ export default function BeforeAfterPage({ config, content, route }: NativeRouteP
           </Section>
         ) : null}
         <p className="ss-prose">
-          {inline("Before you shoot, read [how to take a pet photo that turns into a good painted portrait](/pet-photo-tips-for-portraits/) — the photo you start from decides how much these comparisons have to judge.")}
+          {inline("Before you shoot, read [how to take a pet photo that turns into a good painted portrait](/pet-photo-tips-for-portraits/) — the photo you start from decides how much these comparisons have to judge. For the Soft pastel preset with a reproducible sample, see [Soft pastel pet portrait](/new-page/).")}
         </p>
         {finalSection ? (
           <Section
