@@ -120,7 +120,7 @@ export function SiteFooter({ config }: ChromeProps) {
         </div>
         <p className="pet-footer-note">{config.footerNote}</p>
         <div className="pet-footer-small">
-          <span>© {new Date().getFullYear()} {config.brandName}</span>
+          <span>© {config.brandName}</span>
           <a href="https://shipsite.ai" rel="noopener">{strings.madeWith}</a>
         </div>
       </div>

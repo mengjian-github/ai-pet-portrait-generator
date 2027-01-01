@@ -118,7 +118,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                   <div className="ss-repel" data-nowrap="true">
                     {section.crops.map(({ format, title, alt, body }) => (
                       <figure key={format} className="ss-flow">
-                        <img loading="lazy" src={`/images/cat-${format}.webp`} alt={alt} width="600" />
+                        <img loading="lazy" src={`/images/cat-${format}.webp`} alt={alt} width="600" height={format === "portrait" ? 750 : 600} />
                         <figcaption><strong>{title}</strong><p>{body}</p></figcaption>
                       </figure>
                     ))}

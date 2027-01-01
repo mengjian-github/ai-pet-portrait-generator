@@ -724,3 +724,31 @@ h1, h2, h3, .ss-lead { text-wrap: balance; }
   font-weight: 680;
   cursor: pointer;
 }
+@media (max-width: 900px) {
+  .pet-header .pet-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  .pet-header [data-shipsite-account] {
+    font-size: .875rem;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 480px) {
+  .pet-header-inner:has(> [data-shipsite-account] > button:disabled) .pet-brand { gap: .25rem; }
+  .pet-header .pet-brand-name {
+    font-size: 14px;
+  }
+}
+@media (max-width: 383px) {
+  .pet-header [data-shipsite-account]:has(> button:disabled) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: center;
+    width: 100%;
+  }
+  .pet-header [data-shipsite-account]:has(> button:disabled) + .pet-menu {
+    grid-column: 3;
+  }
+}

@@ -5,7 +5,10 @@
   "h1": "Soft pastel pet portrait from your own photo",
   "heroText": "Upload one dog or cat photo. Soft pastel is already selected; export a print-ready PNG when the preview looks right.",
   "ctas": [
-    { "label": "Open the editor with all three styles", "href": "/#editor" }
+    {
+      "label": "Open the editor with all three styles",
+      "href": "/#editor"
+    }
   ],
   "sections": [
     {
@@ -34,15 +37,39 @@
       "intro": "These are the settings behind the result shown below.",
       "table": {
         "caption": "Settings for the sample soft pastel dog portrait",
-        "head": ["Setting", "Value"],
+        "head": [
+          "Setting",
+          "Value"
+        ],
         "rows": [
-          ["Input", "Built-in dog sample, the photo the editor loads"],
-          ["Style", "Soft pastel"],
-          ["Format", "Square"],
-          ["Export size", "2400 × 2400 px PNG"],
-          ["Frame", "None"],
-          ["Pet name", "Empty"],
-          ["Outline", "Automatic, no manual brush"]
+          [
+            "Input",
+            "Built-in dog sample, the photo the editor loads"
+          ],
+          [
+            "Style",
+            "Soft pastel"
+          ],
+          [
+            "Format",
+            "Square"
+          ],
+          [
+            "Export size",
+            "2400 × 2400 px PNG"
+          ],
+          [
+            "Frame",
+            "None"
+          ],
+          [
+            "Pet name",
+            "Empty"
+          ],
+          [
+            "Outline",
+            "Automatic, no manual brush"
+          ]
         ]
       },
       "figure": {
@@ -50,7 +77,7 @@
         "result": "/images/dog-pastel.webp",
         "originalAlt": "The sample dog photo in a square crop, before the Soft pastel style",
         "resultAlt": "The same square crop rendered in the Soft pastel style",
-        "caption": "The same dog and the same square crop: the photo on the left, the Soft pastel render on the right."
+        "caption": "The first image shows the original dog photo. The second shows the same square crop in Soft pastel."
       },
       "note": "What the preset does to this photo: it reduces the tone steps and lightens the colours, softens everything outside the outline, and fills the area around the pet with the background tone. The face keeps more of the original detail than the rest of the body. The same dog in the other two styles is shown on [Before & after](/before-and-after/)."
     },
@@ -114,7 +141,11 @@
       "body": "Each of these is a setting, not a defect of the style. Fix them in this order: outline first, background second, face last.",
       "table": {
         "caption": "Common problems with a soft pastel portrait and what to change",
-        "head": ["Symptom", "Why it happens", "What to do"],
+        "head": [
+          "Symptom",
+          "Why it happens",
+          "What to do"
+        ],
         "rows": [
           [
             "A grey or dirty band along the fur",
@@ -150,10 +181,25 @@
       "body": "Every export is a PNG at a resolution that prints cleanly at 300 pixels per inch, the standard for photographic prints. Pick the format by the frame you already own, not by the photo.",
       "table": {
         "caption": "Export sizes and the print size each one gives at 300 ppi",
-        "head": ["Format", "Pixels", "Print size at 300 ppi", "Common frame"],
+        "head": [
+          "Format",
+          "Pixels",
+          "Print size at 300 ppi",
+          "Common frame"
+        ],
         "rows": [
-          ["Square", "2400 × 2400", "8 × 8 in (20.3 × 20.3 cm)", "8 × 8 in square frame"],
-          ["4:5", "2400 × 3000", "8 × 10 in (20.3 × 25.4 cm)", "8 × 10 in frame"]
+          [
+            "Square",
+            "2400 × 2400",
+            "8 × 8 in (20.3 × 20.3 cm)",
+            "8 × 8 in square frame"
+          ],
+          [
+            "4:5",
+            "2400 × 3000",
+            "8 × 10 in (20.3 × 25.4 cm)",
+            "8 × 10 in frame"
+          ]
         ]
       },
       "items": [
