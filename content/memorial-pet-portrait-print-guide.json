@@ -9,7 +9,7 @@
   "ctas": [
     {
       "label": "Open the memorial preset in the editor",
-      "href": "/#editor",
+      "href": "#portrait-workspace",
       "primary": true
     }
   ],
@@ -17,7 +17,7 @@
     {
       "id": "memorial-preset",
       "title": "The memorial preset: Classic painted, Classic frame, 4:5",
-      "body": "The editor on the [home page](/#editor) loads this page's memorial settings: the Classic painted finish, the Classic frame, the 4:5 portrait shape and an empty Pet name field ready for your dog or cat's name. Memorial frames are usually portrait shapes, so the 4:5 export is set before you fine-tune anything. Change the photo, keep the preset, and check the likeness before you export."
+      "body": "The editor on this page loads the memorial settings: the Classic painted finish, the Classic frame, the 4:5 portrait shape and an empty Pet name field ready for your dog or cat's name. Memorial frames are usually portrait shapes, so the 4:5 export is set before you fine-tune anything. Change the photo, keep the preset, and check the likeness before you export."
     },
     {
       "id": "export-size",
@@ -37,7 +37,7 @@
     {
       "id": "closing",
       "title": "Make your pet's memorial portrait",
-      "body": "Open the [free editor on the home page](/#editor) with the memorial preset loaded, choose the photo you want to remember, check the likeness, and export the 4:5 PNG."
+      "body": "The editor above already has the memorial preset loaded: choose the photo you want to remember, check the likeness, and export the 4:5 PNG. The same [free editor on the home page](/#editor) runs without the preset, so you can start there too."
     }
   ],
   "faq": [
