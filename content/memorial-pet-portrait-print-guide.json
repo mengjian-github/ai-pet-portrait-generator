@@ -1,0 +1,65 @@
+{
+  "title": "Pet Memorial Portrait: Print Guide for Dogs & Cats",
+  "description": "Turn one photo of a dog or cat who has passed into a pet memorial portrait. Classic painted style, Classic frame with a name plate, and a 4:5 (2400 × 3000) print-ready PNG.",
+  "canonical": "https://aipetportraitgenerator.net/memorial-pet-portrait-print-guide/",
+  "robots": "index, follow",
+  "eyebrow": "Memorial portrait",
+  "h1": "Pet memorial portrait from the photo you already have",
+  "heroText": "Upload one photo of your dog or cat. Classic painted, the Classic frame and a 4:5 portrait shape are already set for a memorial print; add the pet's name and export a print-ready PNG when the preview looks right.",
+  "ctas": [
+    {
+      "label": "Open the memorial preset in the editor",
+      "href": "/#editor",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "memorial-preset",
+      "title": "The memorial preset: Classic painted, Classic frame, 4:5",
+      "body": "The editor on the [home page](/#editor) loads this page's memorial settings: the Classic painted finish, the Classic frame, the 4:5 portrait shape and an empty Pet name field ready for your dog or cat's name. Memorial frames are usually portrait shapes, so the 4:5 export is set before you fine-tune anything. Change the photo, keep the preset, and check the likeness before you export."
+    },
+    {
+      "id": "export-size",
+      "title": "Export size: 4:5 at 2400 × 3000 pixels",
+      "body": "The 4:5 format exports a PNG of 2400 × 3000 pixels, which fits an 8 × 10 inch memorial frame at 300 pixels per inch. The file is rendered on your device and saved to your downloads, watermark-free on the free plan."
+    },
+    {
+      "id": "name-plate",
+      "title": "Where the name sits in the Classic frame",
+      "body": "In the Classic frame, the pet's name is drawn on a name plate in the mat area below the portrait, under the chin. If the lettering sits close to the pet or covers a detail you want to keep visible, leave a little more space below the jaw in the crop, or leave the name off and write it on the back of the print instead."
+    },
+    {
+      "id": "memorial-use",
+      "title": "A portrait for remembering",
+      "body": "For a portrait of a dog or cat who has passed, keep the expression you remember. The editor changes the finish of the photo, not the face: the eyes, markings and proportions are the ones your picture already has. An older print or a scan works as the starting photo too. If you are choosing which picture to use, the guide on [how to take a pet photo for a portrait](/pet-photo-tips-for-portraits/) explains the light, framing and sharpness the editor relies on — most of it applies to older photos when you reshoot a print."
+    },
+    {
+      "id": "closing",
+      "title": "Make your pet's memorial portrait",
+      "body": "Open the [free editor on the home page](/#editor) with the memorial preset loaded, choose the photo you want to remember, check the likeness, and export the 4:5 PNG."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my photo leave my device?",
+      "answer": "No. The render runs in your browser: the photo is read on your device and the PNG is written to your downloads. Signing in is optional and is not needed to make or export a memorial portrait."
+    },
+    {
+      "question": "Can I use an old photo or a scan of a print?",
+      "answer": "Yes. Lay the print flat near a window, avoid glare across the face, and photograph or scan it before opening it in the editor. The portrait keeps the features the photo already shows."
+    },
+    {
+      "question": "What size does the memorial print export at?",
+      "answer": "The 4:5 format on this page exports 2400 × 3000 pixels, which is an 8 × 10 inch print at 300 pixels per inch."
+    },
+    {
+      "question": "Where is the pet's name placed?",
+      "answer": "In the Classic frame, the name is drawn on a plate in the mat below the portrait. You can also leave the name empty."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "The free plan includes 10 watermark-free PNG exports a month for personal use; plan allowances are listed on [Pricing](/pricing/)."
+    }
+  ]
+}
