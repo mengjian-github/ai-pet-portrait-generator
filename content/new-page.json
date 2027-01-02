@@ -103,7 +103,7 @@
     {
       "id": "photos-that-dont-suit",
       "title": "What kinds of photo don't suit the tool",
-      "body": "This editor makes one portrait from one photo of one dog or cat. It is a local render of your own pixels, not a generator: it cannot invent a face the photo does not show, relight a dark room or sharpen a blurred one. These inputs will disappoint, so change the photo before you spend time on the settings.",
+      "body": "This editor makes one portrait from one photo of one dog or cat. It is a local render of your own pixels, not a generator: it cannot invent a face the photo does not show, relight a dark room or sharpen a blurred one. These inputs will disappoint, so change the photo before you spend time on the settings. If you are choosing what to shoot next, the guide on [how to take a pet photo for a portrait](/pet-photo-tips-for-portraits/) covers the light, framing and camera habits this editor relies on.",
       "items": [
         {
           "title": "More than one animal",
