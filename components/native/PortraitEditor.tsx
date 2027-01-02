@@ -22,14 +22,27 @@ type EditorState = "idle" | "working" | "success" | "error";
 
 const PREVIEW_WIDTH = 600;
 
-export default function PortraitEditor({ strings, initialStyle }: { strings: UiStrings; initialStyle?: PortraitStyle }) {
+export default function PortraitEditor({
+  strings,
+  initialStyle,
+  initialFrame,
+  initialFormat,
+}: {
+  strings: UiStrings;
+  initialStyle?: PortraitStyle;
+  initialFrame?: PortraitFrame;
+  initialFormat?: PortraitFormat;
+}) {
   const [photo, setPhoto] = useState<HTMLImageElement | null>(null);
   const [fileName, setFileName] = useState("");
-  // A style page preselects its own style; without the prop the editor keeps
-  // the shared default, so the home page and its samples are unchanged.
+  // A style page preselects its own style; a page like the memorial guide may
+  // also preselect the frame and export format. Without the props the editor
+  // keeps the shared default, so the home page and its samples are unchanged.
   const [settings, setSettings] = useState<PortraitSettings>({
     ...DEFAULT_PORTRAIT_SETTINGS,
     ...(initialStyle ? { style: initialStyle } : {}),
+    ...(initialFrame ? { frame: initialFrame } : {}),
+    ...(initialFormat ? { format: initialFormat } : {}),
   });
   const [state, setState] = useState<EditorState>("idle");
   const [progress, setProgress] = useState(0);

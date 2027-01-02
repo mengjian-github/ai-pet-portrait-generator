@@ -20,5 +20,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // Pages the build exports from their own app segments instead of
+  // siteConfig.routes (the memorial guide's dedicated route): appended here,
+  // deduplicated against the configured and locale URLs, so the sitemap
+  // ships every indexable URL the site serves.
+  const authored: MetadataRoute.Sitemap = [
+    {
+      url: absoluteSiteUrl("/memorial-pet-portrait-print-guide/"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+  const known = new Set([...primary, ...locales].map((entry) => entry.url));
+  return [...primary, ...locales, ...authored.filter((entry) => !known.has(entry.url))];
 }
